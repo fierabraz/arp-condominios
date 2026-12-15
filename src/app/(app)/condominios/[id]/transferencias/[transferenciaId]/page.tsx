@@ -286,7 +286,7 @@ export default async function TransferenciaPage({ params }: PageProps<"/condomin
             ) : (
               <ol className="space-y-2 text-sm">
                 {historial.map((h) => (
-                  <li key={h.id} className="border-l-2 border-convive/40 pl-3">
+                  <li key={h.id} className="border-l-2 border-turquesa/40 pl-3">
                     <span className="font-semibold">{h.accion}</span> · {h.usuarioNombre}
                     <span className="block text-xs text-texto-suave">{formatoFechaHora(h.creadoEn)} · {h.detalle}</span>
                   </li>

@@ -201,7 +201,7 @@ export async function invitarPersona(
     para: persona.correo,
     asunto: `Te invitamos a la app de ${propiedad}`,
     texto: `Hola, ${primer}:\n\nTe invitamos a ${MARCA.nombre}, la app de ${propiedad}, donde puedes ver tus gastos comunes, tus pagos, los avisos y las votaciones.\n\nCrea tu contraseña con este enlace (sirve una sola vez y durante ${DIAS_INVITACION} días):\n\n${enlace}\n\nTu usuario es este correo: ${persona.correo}`,
-    html: `<p>Hola, ${escaparHtml(primer)}:</p><p>Te invitamos a ${escaparHtml(MARCA.nombre)}, la app de <strong>${escaparHtml(propiedad)}</strong>, donde puedes ver tus gastos comunes, tus pagos, los avisos y las votaciones.</p><p><a href="${enlace}" style="display:inline-block;padding:12px 20px;background:#00666A;color:#fff;border-radius:12px;text-decoration:none;font-weight:600">Crear mi contraseña</a></p><p>El enlace sirve una sola vez y durante ${DIAS_INVITACION} días. Tu usuario es este correo: ${escaparHtml(persona.correo)}</p>`,
+    html: `<p>Hola, ${escaparHtml(primer)}:</p><p>Te invitamos a ${escaparHtml(MARCA.nombre)}, la app de <strong>${escaparHtml(propiedad)}</strong>, donde puedes ver tus gastos comunes, tus pagos, los avisos y las votaciones.</p><p><a href="${enlace}" style="display:inline-block;padding:12px 20px;background:#026A6C;color:#fff;border-radius:12px;text-decoration:none;font-weight:600">Crear mi contraseña</a></p><p>El enlace sirve una sola vez y durante ${DIAS_INVITACION} días. Tu usuario es este correo: ${escaparHtml(persona.correo)}</p>`,
   });
   await registrar(
     autor,

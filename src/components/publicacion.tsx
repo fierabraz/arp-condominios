@@ -32,7 +32,7 @@ export function TarjetaPublicacion({
   const base = `/condominios/${p.condominio.id}/muro/${p.id}`;
   const texto = `${p.titulo}\n\n${p.contenido}\n\n— ${p.condominio.nombre}`;
   return (
-    <article className="sombra-convive rounded-2xl border border-borde bg-white p-5">
+    <article className="sombra-marca rounded-2xl border border-borde bg-white p-5">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-sm">
         <span className="flex items-center gap-2 text-texto">
           {p.condominio.nombre}

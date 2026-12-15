@@ -98,14 +98,14 @@ export async function guardarApertura(condominioId: string, _: EstadoForm, formD
       data: { administradoraId: a.administradoraId, condominioId, fechaCorte: corte, observaciones, preparadoPor: a.usuario.nombre },
     });
   }
-  // Cobros que Convive ya emitió dentro del sistema anterior: se avisa (no se cambia nada).
+  // Cobros que Ayllukuna ya emitió dentro del sistema anterior: se avisa (no se cambia nada).
   const cobros = await db.periodo.count({ where: { condominioId, OR: [{ anio: { lt: corte.getUTCFullYear() } }, { anio: corte.getUTCFullYear(), mes: { lte: corte.getUTCMonth() + 1 } }] } });
   await registrar(a.usuario, a.apertura ? "Cambió la fecha de corte de la apertura" : "Inició la apertura financiera", `${a.condominio.nombre}: corte ${corte.toISOString().slice(0, 10)}`, condominioId);
   refrescar(condominioId);
   return {
     ok: true,
     mensaje: cobros
-      ? `Guardado. Ojo: Convive ya tiene ${cobros} ${cobros === 1 ? "período" : "períodos"} de cobro hasta esa fecha; revisa que no se cobre dos veces.`
+      ? `Guardado. Ojo: Ayllukuna ya tiene ${cobros} ${cobros === 1 ? "período" : "períodos"} de cobro hasta esa fecha; revisa que no se cobre dos veces.`
       : "Fecha de corte guardada.",
   };
 }
@@ -182,7 +182,7 @@ export async function agregarCredito(condominioId: string, _: EstadoForm, formDa
   const datos = CreditoSchema.safeParse(Object.fromEntries(formData));
   if (!datos.success) return erroresDe(datos.error);
   const d = datos.data;
-  if (d.fecha && d.fecha > a.apertura.fechaCorte) return { errores: { fecha: ["Es posterior al corte: ese pago lo registra Convive."] } };
+  if (d.fecha && d.fecha > a.apertura.fechaCorte) return { errores: { fecha: ["Es posterior al corte: ese pago lo registra Ayllukuna."] } };
   const unidad = d.unidadId ? await db.unidad.findFirst({ where: { id: d.unidadId, condominioId }, select: { numero: true } }) : null;
   if (d.unidadId && !unidad) return { errores: { unidadId: ["Elige una unidad de esta propiedad."] } };
   await db.creditoApertura.create({ data: { ...d, aperturaId: a.apertura.id, creadoPor: a.usuario.nombre } });
@@ -272,7 +272,7 @@ export async function agregarObligacion(condominioId: string, _: EstadoForm, for
   const datos = ObligacionSchema.safeParse(Object.fromEntries(formData));
   if (!datos.success) return erroresDe(datos.error);
   const d = datos.data;
-  if (d.fecha && d.fecha > a.apertura.fechaCorte) return { errores: { fecha: ["Es posterior al corte: esa factura la registra Convive como gasto."] } };
+  if (d.fecha && d.fecha > a.apertura.fechaCorte) return { errores: { fecha: ["Es posterior al corte: esa factura la registra Ayllukuna como gasto."] } };
   if (d.proveedorId && !(await db.proveedor.count({ where: { id: d.proveedorId, administradoraId: a.administradoraId } }))) {
     return { errores: { proveedorId: ["Elige un proveedor del catálogo."] } };
   }

@@ -29,8 +29,8 @@ export function BotonCopiar({ valor, etiqueta }: { valor: string; etiqueta: stri
       type="button"
       onClick={copiar}
       aria-label={`Copiar ${etiqueta}`}
-      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-convive ${
-        copiado ? "border-exito/40 bg-exito-suave text-exito" : "border-borde bg-white text-convive-oscuro hover:border-convive hover:bg-convive-suave"
+      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border px-3 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-turquesa ${
+        copiado ? "border-exito/40 bg-exito-suave text-exito" : "border-borde bg-white text-turquesa-oscuro hover:border-turquesa hover:bg-turquesa-suave"
       }`}
     >
       {copiado ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}

@@ -75,7 +75,7 @@ export function FormularioReserva({
         <Input name="observaciones" maxLength={500} placeholder="Ej.: cumpleaños, unas 15 personas" />
       </Campo>
       {normas && (
-        <label className="flex items-start gap-3 rounded-xl bg-convive-suave/50 p-3 text-sm">
+        <label className="flex items-start gap-3 rounded-xl bg-turquesa-suave/50 p-3 text-sm">
           <input type="checkbox" name="aceptaNormas" required className="mt-0.5 h-4 w-4 accent-marca" />
           <span>Leí y acepto las normas de uso del espacio.</span>
         </label>

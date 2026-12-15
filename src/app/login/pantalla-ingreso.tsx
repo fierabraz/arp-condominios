@@ -37,7 +37,7 @@ const DESTACADOS: Record<"administracion" | "residentes", { titulo: string; text
   },
 };
 
-/** Marco común de las pantallas de ingreso, recuperación y nueva contraseña (diseño Convive). */
+/** Marco común de las pantallas de ingreso, recuperación y nueva contraseña (diseño Ayllukuna). */
 export function PantallaIngreso({
   titulo,
   descripcion,
@@ -55,17 +55,17 @@ export function PantallaIngreso({
 }) {
   const d = DESTACADOS[publico];
   return (
-    <main className="fondo-convive flex min-h-screen items-center justify-center p-4 md:p-8">
+    <main className="fondo-marca flex min-h-screen items-center justify-center p-4 md:p-8">
       <div className="grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
         <section aria-label={`Bienvenida a ${MARCA.nombre}`} className="hidden lg:block">
-          <LogoCompleto className="h-28" />
-          <h2 className="mt-8 max-w-md text-4xl leading-tight font-bold tracking-tight text-convive-oscuro">{d.titulo}</h2>
+          <LogoCompleto className="w-full max-w-md" />
+          <h2 className="mt-8 max-w-md text-4xl leading-tight font-bold tracking-tight text-turquesa-oscuro">{d.titulo}</h2>
           <p className="mt-3 max-w-md text-lg text-texto-suave">{d.texto}</p>
           <ul className="mt-8 grid max-w-md gap-3">
             {d.items.map((it, i) => (
               <li
                 key={it.titulo}
-                className={`sombra-convive flex items-center gap-4 rounded-2xl border p-4 ${
+                className={`sombra-marca flex items-center gap-4 rounded-2xl border p-4 ${
                   i === d.items.length - 1 && publico === "residentes"
                     ? "border-naranja/40 bg-naranja-suave"
                     : "border-borde bg-white/90"
@@ -74,13 +74,13 @@ export function PantallaIngreso({
                 <span
                   aria-hidden="true"
                   className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${
-                    i === d.items.length - 1 && publico === "residentes" ? "bg-naranja text-white" : "bg-convive-suave text-convive-oscuro"
+                    i === d.items.length - 1 && publico === "residentes" ? "bg-naranja text-white" : "bg-turquesa-suave text-turquesa-oscuro"
                   }`}
                 >
                   <it.icono size={24} />
                 </span>
                 <span>
-                  <span className="block font-bold text-convive-oscuro">{it.titulo}</span>
+                  <span className="block font-bold text-turquesa-oscuro">{it.titulo}</span>
                   <span className="block text-sm text-texto-suave">{it.texto}</span>
                 </span>
               </li>
@@ -89,11 +89,11 @@ export function PantallaIngreso({
         </section>
 
         <div className="mx-auto w-full max-w-md">
-          <div className="sombra-convive rounded-3xl border border-borde bg-white p-6 sm:p-8">
+          <div className="sombra-marca rounded-3xl border border-borde bg-white p-6 sm:p-8">
             <div className="lg:hidden">
               <Logo tamano="lg" />
             </div>
-            <h1 className="mt-6 text-2xl font-bold tracking-tight text-convive-oscuro lg:mt-0">{titulo}</h1>
+            <h1 className="mt-6 text-2xl font-bold tracking-tight text-turquesa-oscuro lg:mt-0">{titulo}</h1>
             {descripcion && <p className="mt-1 text-texto-suave">{descripcion}</p>}
             {aviso && (
               <div className="mt-4">

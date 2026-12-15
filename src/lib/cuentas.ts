@@ -51,7 +51,7 @@ export const nuevoCodigoRegistro = () => `CV-${bloques(3)}`;
 export const nuevoCodigoComunidad = () => bloques(2);
 
 const boton = (href: string, texto: string) =>
-  `<p><a href="${href}" style="display:inline-block;padding:12px 20px;background:#00666A;color:#fff;border-radius:12px;text-decoration:none;font-weight:600">${escaparHtml(texto)}</a></p>`;
+  `<p><a href="${href}" style="display:inline-block;padding:12px 20px;background:#026A6C;color:#fff;border-radius:12px;text-decoration:none;font-weight:600">${escaparHtml(texto)}</a></p>`;
 
 const primerNombre = (nombre: string) => nombre.trim().split(/\s+/)[0] ?? nombre;
 
@@ -146,7 +146,7 @@ type DatosCuenta = { nombre: string; correo: string; telefono: string | null; cl
  */
 export async function registrarAdministrador(d: DatosCuenta & { codigo: string; administracion: string | null }): Promise<ResultadoRegistro> {
   const codigo = await buscarCodigoRegistro(d.codigo);
-  if (!codigo) return { ok: false, errores: { codigo: ["No encontramos ese código de acceso. Revísalo o pide uno a Convive."] } };
+  if (!codigo) return { ok: false, errores: { codigo: ["No encontramos ese código de acceso. Revísalo o pide uno a Ayllukuna."] } };
   const estado = estadoCodigo(codigo, d.correo, new Date());
   if (estado !== "VALIDO") return { ok: false, errores: { [estado === "OTRO_CORREO" ? "correo" : "codigo"]: [MENSAJE_CODIGO[estado]] } };
 
@@ -471,7 +471,7 @@ export async function invitarEquipo(
 ): Promise<ResultadoInvitacionEquipo> {
   if (!puede(autor, "cuentas.administrar")) return { ok: false, mensaje: "Solo el administrador principal invita al equipo." };
   if (await db.usuario.findUnique({ where: { correo: d.correo }, select: { id: true } })) {
-    return { ok: false, errores: { correo: ["Ese correo ya tiene una cuenta en Convive. Usa otro correo."] } };
+    return { ok: false, errores: { correo: ["Ese correo ya tiene una cuenta en Ayllukuna. Usa otro correo."] } };
   }
   const ids = (
     await db.condominio.findMany({ where: { administradoraId, id: { in: d.condominioIds } }, select: { id: true } })

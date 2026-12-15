@@ -14,7 +14,7 @@ export const TIPOS_VINCULO: Record<TipoVinculo, { texto: string; ayuda: string }
 export const ORDEN_TIPOS: TipoVinculo[] = ["PROPIETARIO", "COPROPIETARIO", "ARRENDATARIO", "RESIDENTE", "OCUPANTE"];
 
 /**
- * Qué relación da cada vínculo en el resto de Convive (cobros, votaciones y app de residentes).
+ * Qué relación da cada vínculo en el resto de Ayllukuna (cobros, votaciones y app de residentes).
  * El ocupante no da ninguna: no recibe acceso hasta que se decida otra cosa.
  */
 export function relacionDe(tipo: TipoVinculo): Relacion | null {

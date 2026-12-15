@@ -114,7 +114,7 @@ function activo(href: string, ruta: string, enlaces: EnlaceMenu[]) {
 
 const claseEnlace = (activo: boolean) =>
   `flex min-h-11 items-center gap-3 rounded-xl px-3 py-2 text-[15px] transition ${
-    activo ? "bg-marca-suave font-semibold text-marca" : "text-texto hover:bg-convive-suave/70"
+    activo ? "bg-marca-suave font-semibold text-marca" : "text-texto hover:bg-turquesa-suave/70"
   }`;
 
 function MenuPrincipal({ enlaces, ruta }: { enlaces: EnlaceMenu[]; ruta: string }) {
@@ -166,7 +166,7 @@ function MenuPropiedad({
           href={href}
           aria-current={actual ? "page" : undefined}
           className={`flex min-h-10 flex-1 items-center rounded-xl py-1.5 pr-2 text-[15px] transition ${sangria ? "pl-11" : "pl-3"} ${
-            actual ? "bg-marca-suave font-semibold text-marca" : "text-texto hover:bg-convive-suave/70"
+            actual ? "bg-marca-suave font-semibold text-marca" : "text-texto hover:bg-turquesa-suave/70"
           }`}
         >
           {m.texto}
@@ -198,7 +198,7 @@ function MenuPropiedad({
         </Link>
       )}
       <p className="px-3 pb-2 text-base font-bold">{propiedad.nombre}</p>
-      <label className="mx-1 mb-2 flex min-h-11 items-center gap-2 rounded-xl border border-borde bg-fondo px-3 text-sm focus-within:border-convive focus-within:bg-white">
+      <label className="mx-1 mb-2 flex min-h-11 items-center gap-2 rounded-xl border border-borde bg-fondo px-3 text-sm focus-within:border-turquesa focus-within:bg-white">
         <Search size={16} className="text-texto-suave" aria-hidden="true" />
         <input
           value={busqueda}
@@ -271,7 +271,7 @@ function MenuPropiedad({
               <ul className="mt-1 pb-1">
                 {proximos.map((m) => (
                   <li key={m.clave}>
-                    <Link href={rutaModulo(propiedad.id, m)} className="block rounded-lg px-2 py-1.5 text-texto hover:bg-convive-suave/70">
+                    <Link href={rutaModulo(propiedad.id, m)} className="block rounded-lg px-2 py-1.5 text-texto hover:bg-turquesa-suave/70">
                       {m.texto}
                     </Link>
                   </li>
@@ -322,7 +322,7 @@ export function MenuLateral({
         <button
           type="button"
           onClick={() => setAbierto(!abierto)}
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-borde text-texto hover:bg-convive-suave/70 md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-xl border border-borde text-texto hover:bg-turquesa-suave/70 md:hidden"
           aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={abierto}
         >
@@ -349,7 +349,7 @@ export function MenuLateral({
 
         <div className="mt-auto shrink-0 border-t border-borde p-4">
           <div className="flex items-center gap-3 px-2">
-            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-convive-suave text-sm font-bold text-convive-oscuro">
+            <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-full bg-turquesa-suave text-sm font-bold text-turquesa-oscuro">
               {iniciales(usuario)}
             </span>
             <span className="min-w-0">
@@ -359,12 +359,12 @@ export function MenuLateral({
           </div>
           <Link
             href="/contrasena"
-            className="mt-3 flex min-h-11 items-center gap-3 rounded-xl px-2 text-sm text-texto hover:bg-convive-suave/70"
+            className="mt-3 flex min-h-11 items-center gap-3 rounded-xl px-2 text-sm text-texto hover:bg-turquesa-suave/70"
           >
             <KeyRound size={16} /> Mi perfil y contraseña
           </Link>
           <form action={cerrarSesion}>
-            <button className="flex min-h-11 w-full items-center gap-3 rounded-xl px-2 text-sm text-texto hover:bg-convive-suave/70">
+            <button className="flex min-h-11 w-full items-center gap-3 rounded-xl px-2 text-sm text-texto hover:bg-turquesa-suave/70">
               <LogOut size={16} /> Cerrar sesión
             </button>
           </form>

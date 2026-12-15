@@ -142,7 +142,7 @@ export function EnlaceConfirmacion({
       </div>
     );
   }
-  const mensaje = `Hola, ${r.nombre.split(" ")[0]}. Confirma tu correo en Convive con este enlace: ${r.enlace}`;
+  const mensaje = `Hola, ${r.nombre.split(" ")[0]}. Confirma tu correo en Ayllukuna con este enlace: ${r.enlace}`;
   const numero = (r.telefono ?? "").replace(/\D/g, "");
   return (
     <div className="space-y-2 rounded-xl border border-marca-suave bg-marca-suave/40 p-3 text-sm">

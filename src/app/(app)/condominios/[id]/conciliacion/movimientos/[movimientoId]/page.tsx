@@ -203,7 +203,7 @@ export default async function MovimientoPage({ params }: PageProps<"/condominios
               <h2 className="mb-3 font-bold">Historial</h2>
               <ol className="space-y-2 text-sm">
                 {historial.map((h) => (
-                  <li key={h.id} className="border-l-2 border-convive/40 pl-3">
+                  <li key={h.id} className="border-l-2 border-turquesa/40 pl-3">
                     <span className="font-semibold">{h.accion}</span> · {h.usuarioNombre}
                     <span className="block text-xs text-texto-suave">{formatoFechaHora(h.creadoEn)} · {h.detalle}</span>
                   </li>
@@ -306,7 +306,7 @@ export default async function MovimientoPage({ params }: PageProps<"/condominios
               <h2 className="mb-1 font-bold">Sugerencias</h2>
               {sug.ambigua && sug.sugerencias.length > 0 && (
                 <p className="mb-3 rounded-xl bg-alerta-suave px-3 py-2 text-sm text-alerta">
-                  Hay más de una posibilidad o ninguna clara. Revisa antes de confirmar: Convive no decide solo.
+                  Hay más de una posibilidad o ninguna clara. Revisa antes de confirmar: Ayllukuna no decide solo.
                 </p>
               )}
               {sug.sugerencias.length === 0 ? (

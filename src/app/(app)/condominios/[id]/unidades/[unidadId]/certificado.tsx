@@ -1,6 +1,6 @@
 "use client";
 
-// PILOTO-001 · Botón para emitir el certificado de unidad al día. Convive valida la deuda vencida.
+// PILOTO-001 · Botón para emitir el certificado de unidad al día. Ayllukuna valida la deuda vencida.
 
 import { useActionState } from "react";
 import { Boton, Mensaje } from "@/components/ui";

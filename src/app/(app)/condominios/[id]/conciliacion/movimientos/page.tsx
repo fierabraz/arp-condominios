@@ -67,7 +67,7 @@ export default async function MovimientosPage({ params, searchParams }: PageProp
         }
       />
 
-      <form method="get" className="sombra-convive mb-4 grid gap-3 rounded-2xl border border-borde bg-white p-4 sm:grid-cols-2 lg:grid-cols-6">
+      <form method="get" className="sombra-marca mb-4 grid gap-3 rounded-2xl border border-borde bg-white p-4 sm:grid-cols-2 lg:grid-cols-6">
         <label className="block text-sm lg:col-span-2">
           <span className="mb-1 block font-semibold">Cuenta</span>
           <Select name="cuenta" defaultValue={filtro.cuenta ?? ""}>

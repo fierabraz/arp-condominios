@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { MARCA } from "@/lib/marca";
 
-/** Símbolo de la marca: la "C" Convive con su punto naranja (imagen del logo oficial). */
-export function SimboloConvive({ className = "h-10 w-10" }: { className?: string }) {
+/** Símbolo de la marca: el isotipo de Ayllukuna (cerro y casas), imagen del logo oficial. */
+export function SimboloMarca({ className = "h-10 w-10" }: { className?: string }) {
   return (
     <Image
       src={MARCA.simbolo.src}
@@ -34,17 +34,17 @@ function NombreMarca({ className }: { className: string }) {
 export function Logo({ subtitulo, tamano = "md" }: { subtitulo?: string; tamano?: "md" | "lg" }) {
   return (
     <div className="flex items-center gap-2.5">
-      <SimboloConvive className={tamano === "lg" ? "h-12 w-12" : "h-10 w-10"} />
+      <SimboloMarca className={tamano === "lg" ? "h-12 w-12" : "h-10 w-10"} />
       <div className="min-w-0">
-        <NombreMarca className={tamano === "lg" ? "h-8" : "h-6"} />
+        <NombreMarca className={tamano === "lg" ? "h-7" : "h-5"} />
         {subtitulo && <p className="mt-0.5 truncate text-sm text-texto-suave">{subtitulo}</p>}
       </div>
     </div>
   );
 }
 
-/** Logo vertical completo (como lo entregó la marca), para la pantalla de ingreso. */
-export function LogoCompleto({ className = "h-32" }: { className?: string }) {
+/** Logo horizontal completo (como lo entregó la marca), para la pantalla de ingreso. */
+export function LogoCompleto({ className = "w-96" }: { className?: string }) {
   return (
     <Image
       src={MARCA.logoCompleto.src}
@@ -52,7 +52,7 @@ export function LogoCompleto({ className = "h-32" }: { className?: string }) {
       height={MARCA.logoCompleto.alto}
       alt={MARCA.nombre}
       priority
-      className={`w-auto object-contain ${className}`}
+      className={`h-auto object-contain ${className}`}
     />
   );
 }

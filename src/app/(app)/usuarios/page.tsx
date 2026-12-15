@@ -31,7 +31,7 @@ export default async function UsuariosPage() {
     <>
       <PageHeader
         titulo="Equipo y permisos"
-        descripcion="Quién de tu equipo entra a Convive y qué puede ver y hacer. Cada persona recibe una invitación y crea su propia contraseña."
+        descripcion="Quién de tu equipo entra a Ayllukuna y qué puede ver y hacer. Cada persona recibe una invitación y crea su propia contraseña."
       />
       <Card className="mb-6">
         <h2 className="mb-4 text-lg font-bold">Invitar a alguien del equipo</h2>

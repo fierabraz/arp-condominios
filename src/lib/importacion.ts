@@ -44,9 +44,9 @@ export const COLUMNAS = [
 ] as const;
 
 export type ClaveColumna = (typeof COLUMNAS)[number]["clave"];
-/** Lo que se puede elegir al asignar una columna a mano: un dato de Convive o ignorarla. */
+/** Lo que se puede elegir al asignar una columna a mano: un dato de Ayllukuna o ignorarla. */
 export type Destino = ClaveColumna | "ignorar";
-/** Asignación de columnas: título normalizado de la planilla → dato de Convive. */
+/** Asignación de columnas: título normalizado de la planilla → dato de Ayllukuna. */
 export type Mapeo = Record<string, Destino>;
 
 /** "Alícuota (%)" → "alicuota": sin acentos, signos ni mayúsculas. */
@@ -161,7 +161,7 @@ export const celdaTexto = (v: unknown) => {
 };
 const texto = celdaTexto;
 
-/** Una columna de la planilla y el dato de Convive al que corresponde. */
+/** Una columna de la planilla y el dato de Ayllukuna al que corresponde. */
 export type ColumnaLeida = { indice: number; letra: string; titulo: string; clave?: ClaveColumna; ejemplos: string[] };
 
 export type Lectura = {
@@ -264,7 +264,7 @@ export function leerPlanilla(hoja: unknown[][], opciones: OpcionesLectura = {}):
         {
           fila: 1,
           hoja: enHoja,
-          mensaje: 'No encontré la columna de la unidad. Indica qué columna es cada dato o usa la planilla de Convive (columna "Unidad").',
+          mensaje: 'No encontré la columna de la unidad. Indica qué columna es cada dato o usa la planilla de Ayllukuna (columna "Unidad").',
         },
       ],
       avisos,

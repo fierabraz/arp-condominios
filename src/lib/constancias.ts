@@ -36,7 +36,7 @@ export type DatosConstancia = {
   historial: { version: number; estado: EstadoConstancia; emitidaEn: string }[];
 };
 
-/** Texto del estado tal como va en el documento (los mismos nombres que en todo Convive). */
+/** Texto del estado tal como va en el documento (los mismos nombres que en todo Ayllukuna). */
 export const ESTADO_CONSTANCIA: Record<EstadoConstancia, { titulo: string; aviso: string; color: string }> = {
   INFORMADA: {
     titulo: "PENDIENTE DE VERIFICACIÓN",

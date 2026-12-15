@@ -64,7 +64,7 @@ test("el informe sigue el orden de la propuesta y lleva la leyenda y el aviso de
   assert.equal(i.aviso, AVISO_BORRADOR);
   assert.equal(i.leyenda, LEYENDA_INFORME);
   const t = textoInforme(i);
-  assert.match(t, /1 de diciembre de 2026/); // inicio en Convive: el día siguiente al corte
+  assert.match(t, /1 de diciembre de 2026/); // inicio en Ayllukuna: el día siguiente al corte
   assert.match(t, /\$\s?177\.000/); // total de deudas
   assert.match(t, /\$\s?137\.000/); // cobrable: sin la discutida
   assert.match(t, /1 deuda discutida\./);

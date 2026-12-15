@@ -127,7 +127,7 @@ export default async function PanelPropiedadPage({ params }: PageProps<"/condomi
       )}
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-convive-oscuro md:text-[2rem]">{condominio.nombre}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-turquesa-oscuro md:text-[2rem]">{condominio.nombre}</h1>
           <p className="mt-1 text-sm text-texto-suave">
             {[condominio.rut && `RUT ${condominio.rut}`, `${resumen.unidades} unidades`, resumen.direccion].filter(Boolean).join(" · ")}
           </p>
@@ -162,13 +162,13 @@ export default async function PanelPropiedadPage({ params }: PageProps<"/condomi
       <section aria-labelledby="para-hoy" className="mb-8">
         {tareas.length === 0 ? (
           <>
-            <h2 id="para-hoy" className="mb-3 text-xl font-bold text-convive-oscuro">
+            <h2 id="para-hoy" className="mb-3 text-xl font-bold text-turquesa-oscuro">
               Para hoy
             </h2>
             <Vacio>No hay nada pendiente. Todo está al día.</Vacio>
           </>
         ) : (
-          <div className="sombra-convive overflow-hidden rounded-2xl bg-naranja p-2">
+          <div className="sombra-marca overflow-hidden rounded-2xl bg-naranja p-2">
             <h2 id="para-hoy" className="flex items-center gap-2 px-3 pt-2 pb-3 text-xl font-bold text-texto">
               <AlertTriangle size={22} aria-hidden="true" /> Para hoy
             </h2>
@@ -216,23 +216,23 @@ export default async function PanelPropiedadPage({ params }: PageProps<"/condomi
 
       <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
         <section aria-labelledby="accesos" className="min-w-0">
-          <h2 id="accesos" className="mb-3 text-xl font-bold text-convive-oscuro">
+          <h2 id="accesos" className="mb-3 text-xl font-bold text-turquesa-oscuro">
             Accesos rápidos
           </h2>
-          <div className="sombra-convive grid gap-2 rounded-2xl border border-borde bg-convive-suave/70 p-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <div className="sombra-marca grid gap-2 rounded-2xl border border-borde bg-turquesa-suave/70 p-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             {accesos
               .filter((a) => editable || !a.admin)
               .map((a) => (
                 <Link
                   key={a.texto}
                   href={a.href}
-                  className="group flex min-h-14 items-center gap-3 rounded-xl bg-white px-3 font-semibold text-texto transition hover:text-convive-oscuro hover:shadow-sm"
+                  className="group flex min-h-14 items-center gap-3 rounded-xl bg-white px-3 font-semibold text-texto transition hover:text-turquesa-oscuro hover:shadow-sm"
                 >
-                  <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-convive-suave text-convive-oscuro">
+                  <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-turquesa-suave text-turquesa-oscuro">
                     <a.icono size={19} />
                   </span>
                   <span className="min-w-0 flex-1">{a.texto}</span>
-                  <ChevronRight size={18} className="shrink-0 text-texto-suave group-hover:text-convive-oscuro" aria-hidden="true" />
+                  <ChevronRight size={18} className="shrink-0 text-texto-suave group-hover:text-turquesa-oscuro" aria-hidden="true" />
                 </Link>
               ))}
           </div>
@@ -240,7 +240,7 @@ export default async function PanelPropiedadPage({ params }: PageProps<"/condomi
 
         <section aria-labelledby="ultimos-avisos" className="min-w-0">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <h2 id="ultimos-avisos" className="text-xl font-bold text-convive-oscuro">
+            <h2 id="ultimos-avisos" className="text-xl font-bold text-turquesa-oscuro">
               Muro de la comunidad
             </h2>
             <Link href={`${base}/muro`} className="text-sm font-semibold text-marca hover:text-marca-oscuro">
@@ -252,7 +252,7 @@ export default async function PanelPropiedadPage({ params }: PageProps<"/condomi
               Aún no hay publicaciones. {editable && "Usa “Nueva publicación” para avisar algo a los residentes."}
             </Vacio>
           ) : (
-            <ul className="sombra-convive divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-white">
+            <ul className="sombra-marca divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-white">
               {publicaciones.map((p) => (
                 <li key={p.id}>
                   <Link href={`${base}/muro/${p.id}`} className="flex items-center gap-3 p-4 hover:bg-fondo">

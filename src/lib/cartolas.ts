@@ -6,7 +6,7 @@
 import { celdaTexto, columnasReconocidas, letraColumna, normalizarTitulo } from "./importacion";
 
 // ---------------------------------------------------------------------------
-// Campos de Convive
+// Campos de Ayllukuna
 
 export const CAMPOS_CARTOLA = [
   { clave: "fecha", titulo: "Fecha", ayuda: "Fecha del movimiento. Obligatoria." },
@@ -23,7 +23,7 @@ export const CAMPOS_CARTOLA = [
 
 export type CampoCartola = (typeof CAMPOS_CARTOLA)[number]["clave"];
 export type DestinoCartola = CampoCartola | "ignorar";
-/** Título de columna normalizado → campo de Convive. */
+/** Título de columna normalizado → campo de Ayllukuna. */
 export type MapeoCartola = Record<string, DestinoCartola>;
 
 export const tituloCampo = (c: DestinoCartola) => (c === "ignorar" ? "No utilizar" : CAMPOS_CARTOLA.find((x) => x.clave === c)!.titulo);
@@ -119,7 +119,7 @@ const SINONIMOS: Record<Exclude<CampoCartola, "otro">, string[]> = {
   ],
 };
 
-/** Columnas que no son un campo de Convive pero vale la pena guardar con el movimiento. */
+/** Columnas que no son un campo de Ayllukuna pero vale la pena guardar con el movimiento. */
 const OTROS = [
   "sucursal", "canal", "oficina", "tipomovimiento", "tipodemovimiento", "tipotransaccion", "categoria", "fechavalor",
   "bancoorigen", "bancodestino", "comentario", "observacion", "observaciones", "mensaje", "codigo",
@@ -137,7 +137,7 @@ const CONTIENE: [RegExp, CampoCartola][] = [
   [/^monto|^importe/, "monto"],
 ];
 
-/** Qué campo de Convive es una columna según su título; undefined si no se reconoce. */
+/** Qué campo de Ayllukuna es una columna según su título; undefined si no se reconoce. */
 export function campoDe(titulo: string): CampoCartola | undefined {
   const t = normalizarTitulo(titulo);
   if (!t) return undefined;

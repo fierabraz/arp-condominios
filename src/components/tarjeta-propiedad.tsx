@@ -60,7 +60,7 @@ export function TarjetaPropiedad({
             {enConfiguracion && editable && (
               <Link
                 href={`/condominios/${p.id}/configuracion`}
-                className="inline-flex min-h-11 items-center rounded-xl border border-borde px-4 text-sm font-semibold text-convive-oscuro hover:border-convive hover:bg-convive-suave"
+                className="inline-flex min-h-11 items-center rounded-xl border border-borde px-4 text-sm font-semibold text-turquesa-oscuro hover:border-turquesa hover:bg-turquesa-suave"
               >
                 Continuar configuración
               </Link>

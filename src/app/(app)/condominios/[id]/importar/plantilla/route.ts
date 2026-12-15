@@ -51,7 +51,7 @@ export async function GET(_: Request, { params }: RouteContext<"/condominios/[id
   }
 
   const ayuda = [
-    [{ value: "Planilla oficial de Convive", fontWeight: "bold" as const }, { value: `Versión ${VERSION_PLANILLA}. Unidades, porcentajes de prorrateo, propietarios y residentes.` }],
+    [{ value: "Planilla oficial de Ayllukuna", fontWeight: "bold" as const }, { value: `Versión ${VERSION_PLANILLA}. Unidades, porcentajes de prorrateo, propietarios y residentes.` }],
     [],
     [
       { value: "Columna", fontWeight: "bold" as const },
@@ -81,7 +81,7 @@ export async function GET(_: Request, { params }: RouteContext<"/condominios/[id
     { sheet: "Instrucciones", data: ayuda, columns: [{ width: 16 }, { width: 110 }] },
   ]).toBuffer();
 
-  const nombre = `planilla-oficial-convive-v${VERSION_PLANILLA}-${condominio.nombre.normalize("NFD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase()}.xlsx`;
+  const nombre = `planilla-oficial-ayllukuna-v${VERSION_PLANILLA}-${condominio.nombre.normalize("NFD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase()}.xlsx`;
   return new Response(new Uint8Array(buffer), {
     headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

@@ -38,7 +38,7 @@ export default async function PagarPage({ searchParams }: PageProps<"/mi-cuenta/
             <li key={u.id}>
               <Link
                 href={conUnidad("/mi-cuenta/pagar", u.id)}
-                className="sombra-convive flex items-center justify-between gap-3 rounded-2xl border border-borde bg-white p-5 hover:border-convive"
+                className="sombra-marca flex items-center justify-between gap-3 rounded-2xl border border-borde bg-white p-5 hover:border-turquesa"
               >
                 <span>
                   <span className="block text-sm text-texto-suave">{u.condominioNombre}</span>
@@ -82,8 +82,8 @@ export default async function PagarPage({ searchParams }: PageProps<"/mi-cuenta/
       )}
 
       {escaneado && (
-        <Card className="mb-6 border-convive/40">
-          <p className="mb-3 flex items-center gap-2 font-bold text-convive-oscuro">
+        <Card className="mb-6 border-turquesa/40">
+          <p className="mb-3 flex items-center gap-2 font-bold text-turquesa-oscuro">
             <QrCode size={20} aria-hidden="true" /> Aviso de {nombrePeriodo(escaneado.periodo.anio, escaneado.periodo.mes).toLowerCase()}
           </p>
           <dl className="grid gap-3 text-sm sm:grid-cols-3">
@@ -108,11 +108,11 @@ export default async function PagarPage({ searchParams }: PageProps<"/mi-cuenta/
       )}
 
       <section aria-labelledby="saldo" className="mb-8 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <Card className="bg-gradient-to-br from-white to-convive-suave/60">
+        <Card className="bg-gradient-to-br from-white to-turquesa-suave/60">
           <h2 id="saldo" className="text-sm font-semibold text-texto-suave">
             Total adeudado confirmado
           </h2>
-          <p className="mt-1 text-4xl font-bold tabular-nums text-convive-oscuro">{$(estado.deuda)}</p>
+          <p className="mt-1 text-4xl font-bold tabular-nums text-turquesa-oscuro">{$(estado.deuda)}</p>
           <p className="mt-1 text-sm text-texto-suave">
             {estado.deuda === 0
               ? "No tienes montos pendientes."
@@ -145,7 +145,7 @@ export default async function PagarPage({ searchParams }: PageProps<"/mi-cuenta/
             <p className="text-sm text-texto-suave">No tienes transferencias pendientes de verificación.</p>
           )}
           <p className="mt-3 text-xs text-texto-suave">
-            Convive no procesa pagos: la transferencia la haces desde tu banco, a la cuenta de tu comunidad.
+            Ayllukuna no procesa pagos: la transferencia la haces desde tu banco, a la cuenta de tu comunidad.
           </p>
         </Card>
       </section>
@@ -162,7 +162,7 @@ export default async function PagarPage({ searchParams }: PageProps<"/mi-cuenta/
               const vencido = a.vencimiento < ahora;
               const pagado = Number(a.total) - Number(a.saldo);
               return (
-                <li key={a.id} className={`sombra-convive rounded-2xl border bg-white p-4 ${escaneado?.id === a.id ? "border-convive" : "border-borde"}`}>
+                <li key={a.id} className={`sombra-marca rounded-2xl border bg-white p-4 ${escaneado?.id === a.id ? "border-turquesa" : "border-borde"}`}>
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <span className="font-bold">{nombrePeriodo(a.periodo.anio, a.periodo.mes)}</span>
                     {vencido ? <Insignia tono="peligro">Vencido</Insignia> : <Insignia tono="alerta">Por pagar</Insignia>}
@@ -219,7 +219,7 @@ export default async function PagarPage({ searchParams }: PageProps<"/mi-cuenta/
             {transferencias.map((t) => {
               const e = ESTADOS_TRANSFERENCIA[t.estado];
               return (
-                <li key={t.id} className="sombra-convive rounded-2xl border border-borde bg-white p-4">
+                <li key={t.id} className="sombra-marca rounded-2xl border border-borde bg-white p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-semibold tabular-nums">
                       {$(t.monto)} <span className="font-normal text-texto-suave">· transferida el {formatoFecha(t.fecha)}</span>
@@ -259,7 +259,7 @@ export default async function PagarPage({ searchParams }: PageProps<"/mi-cuenta/
         {estado.pagos.length === 0 ? (
           <Vacio>Sin pagos registrados.</Vacio>
         ) : (
-          <ul className="divide-y divide-borde sombra-convive rounded-2xl border border-borde bg-white">
+          <ul className="divide-y divide-borde sombra-marca rounded-2xl border border-borde bg-white">
             {estado.pagos.slice(0, 12).map((p) => (
               <li key={p.id} className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm ${p.anuladoEn ? "text-texto-suave" : ""}`}>
                 <span>

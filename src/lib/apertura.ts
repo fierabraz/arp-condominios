@@ -14,7 +14,7 @@ export type TipoObligacion = "PROVEEDOR" | "REMUNERACION" | "IMPUESTO" | "OTRO";
 export const ESTADOS_APERTURA: Record<EstadoApertura, { texto: string; ayuda: string }> = {
   BORRADOR: { texto: "Borrador", ayuda: "Se están registrando los saldos. Se puede cambiar todo." },
   EN_REVISION: { texto: "Lista para revisión", ayuda: "Quedó cerrada para revisarla. Para corregir algo, vuelve a borrador." },
-  INCORPORADA: { texto: "Incorporada", ayuda: "Sus saldos ya están en las finanzas de Convive. No se puede cambiar." },
+  INCORPORADA: { texto: "Incorporada", ayuda: "Sus saldos ya están en las finanzas de Ayllukuna. No se puede cambiar." },
 };
 
 export const ESTADOS_DEUDA: Record<EstadoDeuda, { texto: string; ayuda: string; tono: "exito" | "alerta" | "marca" | "neutro" }> = {
@@ -126,10 +126,10 @@ const ES_TOTAL = /^(total|saldo|saldoanterior|deudatotal|deudaacumulada|acumulad
 export function revisarDeuda(d: DeudaNueva, corte: Date): string | null {
   if (!Number.isInteger(d.saldo) || d.saldo <= 0) return "El saldo pendiente debe ser un monto mayor que 0, sin decimales.";
   if (d.periodo > corte.toISOString().slice(0, 7)) {
-    return `El período ${textoPeriodo(d.periodo)} es posterior a la fecha de corte: ese cobro lo emite Convive.`;
+    return `El período ${textoPeriodo(d.periodo)} es posterior a la fecha de corte: ese cobro lo emite Ayllukuna.`;
   }
   if (ES_TOTAL.test(normalizarTitulo(d.concepto))) {
-    return "Parece un total o saldo arrastrado: registra cada período y concepto por separado (el total lo calcula Convive).";
+    return "Parece un total o saldo arrastrado: registra cada período y concepto por separado (el total lo calcula Ayllukuna).";
   }
   for (const [n, v] of [["monto original", d.montoOriginal], ["abonos", d.abonos]] as const) {
     if (v !== null && v !== undefined && (!Number.isInteger(v) || v < 0)) return `El ${n} debe ser 0 o más, sin decimales.`;
@@ -250,7 +250,7 @@ export function revisarApertura(d: DatosApertura, r: Resumen) {
 // ── Deudas desde planilla ──────────────────────────────────────────────────
 
 export const COLUMNAS_DEUDA = [
-  { clave: "unidad", titulo: "Unidad", ayuda: "Número de la unidad, igual que en Convive (101, Casa 4). Obligatorio.", nombres: ["unidad", "depto", "departamento", "numero", "nro", "dpto", "casa"] },
+  { clave: "unidad", titulo: "Unidad", ayuda: "Número de la unidad, igual que en Ayllukuna (101, Casa 4). Obligatorio.", nombres: ["unidad", "depto", "departamento", "numero", "nro", "dpto", "casa"] },
   { clave: "periodo", titulo: "Período", ayuda: "Mes de origen de la deuda: 09-2026 o septiembre 2026. Obligatorio.", nombres: ["periodo", "mes", "periododeorigen", "mesdeorigen"] },
   { clave: "concepto", titulo: "Concepto", ayuda: `${CONCEPTOS.join(", ")}. Vacío = Gasto común. Nunca "Total" ni "Saldo anterior".`, nombres: ["concepto", "detalle", "glosa", "item"] },
   { clave: "montoOriginal", titulo: "Monto original", ayuda: "Lo que se cobró ese mes. Opcional.", nombres: ["montooriginal", "monto", "cobrado", "emitido", "original"] },
@@ -293,7 +293,7 @@ export function leerDeudas(hoja: unknown[][], corte: Date, nombreHoja?: string):
     return claves.includes("unidad") && claves.includes("saldo");
   });
   if (iTitulos === -1) {
-    return { filas: [], errores: [{ fila: 0, hoja: nombreHoja, mensaje: 'No encontré las columnas "Unidad" y "Saldo pendiente". Usa la planilla de deudas de Convive.' }] };
+    return { filas: [], errores: [{ fila: 0, hoja: nombreHoja, mensaje: 'No encontré las columnas "Unidad" y "Saldo pendiente". Usa la planilla de deudas de Ayllukuna.' }] };
   }
   const indice: Partial<Record<ClaveDeuda, number>> = {};
   hoja[iTitulos].forEach((t, i) => {
@@ -311,14 +311,14 @@ export function leerDeudas(hoja: unknown[][], corte: Date, nombreHoja?: string):
     const problemas: string[] = [];
     const unidad = celdaTexto(celda("unidad"));
     if (!unidad) problemas.push(`falta la unidad${col("unidad")}`);
-    else if (ES_TOTAL.test(normalizarTitulo(unidad))) problemas.push(`es una fila de totales${col("unidad")}: quítala, Convive suma solo`);
+    else if (ES_TOTAL.test(normalizarTitulo(unidad))) problemas.push(`es una fila de totales${col("unidad")}: quítala, Ayllukuna suma solo`);
     const periodoTxt = celdaTexto(celda("periodo"));
     const periodo = periodoTxt ? leerPeriodo(celda("periodo")) : null;
     if (!periodoTxt) problemas.push(`falta el período${col("periodo")}`);
     else if (!periodo) problemas.push(`no entiendo el período "${periodoTxt}" (usa 09-2026)${col("periodo")}`);
     const concepto = celdaTexto(celda("concepto")) ?? "Gasto común";
     const esTotal = ES_TOTAL.test(normalizarTitulo(concepto));
-    if (esTotal) problemas.push(`parece un total o saldo arrastrado${col("concepto")}: registra cada período y concepto por separado (el total lo calcula Convive)`);
+    if (esTotal) problemas.push(`parece un total o saldo arrastrado${col("concepto")}: registra cada período y concepto por separado (el total lo calcula Ayllukuna)`);
     const montos: Partial<Record<"montoOriginal" | "abonos" | "saldo", number | null>> = {};
     for (const c of ["montoOriginal", "abonos", "saldo"] as const) {
       const t = celdaTexto(celda(c));

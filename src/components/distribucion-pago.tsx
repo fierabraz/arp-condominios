@@ -1,6 +1,6 @@
 "use client";
 
-// FIN-COMP A · Qué avisos paga un pago. Convive propone lo más antiguo primero, pero la
+// FIN-COMP A · Qué avisos paga un pago. Ayllukuna propone lo más antiguo primero, pero la
 // administración ve la propuesta y puede cambiarla antes de confirmar. Lo que no se reparte queda
 // como saldo a favor. Se envía como campo oculto «distribucion» (JSON) y el servidor lo revisa de nuevo.
 

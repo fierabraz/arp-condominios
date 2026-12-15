@@ -25,9 +25,9 @@ const NIVELES: Record<NivelAlerta, { texto: string; fila: string; etiqueta: stri
   },
   informativo: {
     texto: "Informativo",
-    fila: "border-l-4 border-convive bg-white/80",
-    etiqueta: "bg-convive-suave text-convive-oscuro",
-    icono: "text-convive-oscuro",
+    fila: "border-l-4 border-turquesa bg-white/80",
+    etiqueta: "bg-turquesa-suave text-turquesa-oscuro",
+    icono: "text-turquesa-oscuro",
   },
 };
 

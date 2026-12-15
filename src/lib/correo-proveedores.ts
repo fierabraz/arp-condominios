@@ -22,7 +22,7 @@ export function proveedorActivo(env: Entorno = process.env): ProveedorCorreo {
 
 export type Direccion = { nombre?: string; correo: string };
 
-/** "Convive <avisos@dominio.cl>" o solo "avisos@dominio.cl" (toma el nombre por defecto). */
+/** "Ayllukuna <avisos@dominio.cl>" o solo "avisos@dominio.cl" (toma el nombre por defecto). */
 export function leerDireccion(texto: string | undefined, nombrePorDefecto?: string): Direccion | null {
   const t = texto?.trim();
   if (!t) return null;

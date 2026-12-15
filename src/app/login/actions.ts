@@ -68,7 +68,7 @@ export async function iniciarSesion(tipo: TipoSesion, _: EstadoForm, formData: F
     rol: usuario.rol,
     administradoraId: usuario.administradoraId,
   });
-  // PAG-001: si llegó desde el QR de un aviso, vuelve a ese enlace (solo enlaces de pago de Convive).
+  // PAG-001: si llegó desde el QR de un aviso, vuelve a ese enlace (solo enlaces de pago de Ayllukuna).
   redirect(volverPermitido(formData.get("volver")) ?? (tipo === "RESIDENTE" ? "/mi-cuenta" : "/"));
 }
 

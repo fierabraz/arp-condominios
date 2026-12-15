@@ -51,7 +51,7 @@ test("referencia sugerida: corta y sin datos personales", () => {
   assert.equal(referenciaSugerida("101", null), "GC 101");
 });
 
-test("volver después de ingresar: solo a un enlace de pago de Convive", () => {
+test("volver después de ingresar: solo a un enlace de pago de Ayllukuna", () => {
   const codigo = "0123456789abcdef0123456789abcdef";
   assert.equal(volverPermitido(`/pagar/${codigo}`), `/pagar/${codigo}`);
   assert.equal(volverPermitido("https://otro.sitio/pagar/" + codigo), null);

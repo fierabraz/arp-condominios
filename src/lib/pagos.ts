@@ -19,7 +19,7 @@ export const ESTADOS_TRANSFERENCIA: Record<
   EstadoTransferencia,
   { texto: string; tono: "neutro" | "alerta" | "exito" | "peligro"; residente: string }
 > = {
-  // FIN-COMP A: los cinco estados mínimos de un pago informado, con los mismos nombres en todo Convive.
+  // FIN-COMP A: los cinco estados mínimos de un pago informado, con los mismos nombres en todo Ayllukuna.
   INFORMADA: {
     texto: "Pendiente de verificación",
     tono: "alerta",
@@ -134,7 +134,7 @@ export function referenciaSugerida(unidadNumero: string, periodo?: { anio: numbe
 /** Código del QR: 32 caracteres hexadecimales aleatorios (ver AvisoCobro.codigoPago). */
 export const CODIGO_PAGO = /^[0-9a-f]{32}$/;
 
-/** Después de ingresar solo se vuelve a un enlace de pago de Convive (nunca a otro sitio). */
+/** Después de ingresar solo se vuelve a un enlace de pago de Ayllukuna (nunca a otro sitio). */
 export function volverPermitido(ruta: unknown): string | null {
   if (typeof ruta !== "string") return null;
   const m = /^\/pagar\/([0-9a-f]{32})$/.exec(ruta);

@@ -85,7 +85,7 @@ export function FormularioDatosPago({ accion, cuenta, sugerencia }: { accion: Ac
         Usar esta cuenta para los pagos de los residentes
       </label>
       <p className="text-xs text-texto-suave sm:col-span-2">
-        Son los datos que la comunidad entrega para que le transfieran. Convive nunca pide ni guarda claves bancarias. Al
+        Son los datos que la comunidad entrega para que le transfieran. Ayllukuna nunca pide ni guarda claves bancarias. Al
         cambiar cualquier dato hay que volver a verificarlos.
       </p>
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">

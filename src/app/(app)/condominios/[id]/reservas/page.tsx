@@ -86,7 +86,7 @@ export default async function ReservasPage({ params, searchParams }: PageProps<"
 
       {pendientes.length > 0 && (
         <section className="mb-6">
-          <h2 className="mb-2 text-lg font-bold text-convive-oscuro">Por aprobar ({pendientes.length})</h2>
+          <h2 className="mb-2 text-lg font-bold text-turquesa-oscuro">Por aprobar ({pendientes.length})</h2>
           <div className="grid gap-3 md:grid-cols-2">
             {pendientes.map((r) => (
               <Card key={r.id} className="space-y-2">
@@ -124,7 +124,7 @@ export default async function ReservasPage({ params, searchParams }: PageProps<"
             scroll={false}
             aria-current={e.id === espacio.id ? "page" : undefined}
             className={`flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold ${
-              e.id === espacio.id ? "border-convive bg-convive text-white" : "border-borde bg-white text-convive-oscuro hover:bg-convive-suave"
+              e.id === espacio.id ? "border-turquesa bg-turquesa text-white" : "border-borde bg-white text-turquesa-oscuro hover:bg-turquesa-suave"
             }`}
           >
             {e.nombre}
@@ -157,7 +157,7 @@ export default async function ReservasPage({ params, searchParams }: PageProps<"
             <p className="text-sm text-texto-suave">Toca un día del calendario para ver sus reservas o reservar a nombre de una unidad.</p>
           ) : (
             <div className="space-y-4">
-              <h3 className="text-lg font-bold text-convive-oscuro">{formatoDia(fechaDeDia(cal.elegido.dia))}</h3>
+              <h3 className="text-lg font-bold text-turquesa-oscuro">{formatoDia(fechaDeDia(cal.elegido.dia))}</h3>
               {cal.reservasDia.length === 0 ? (
                 <p className="text-sm text-texto-suave">Sin reservas este día.</p>
               ) : (
@@ -207,7 +207,7 @@ export default async function ReservasPage({ params, searchParams }: PageProps<"
       </div>
 
       <section className="mt-8">
-        <h2 className="mb-2 text-lg font-bold text-convive-oscuro">Próximas reservas confirmadas</h2>
+        <h2 className="mb-2 text-lg font-bold text-turquesa-oscuro">Próximas reservas confirmadas</h2>
         {proximas.length === 0 ? (
           <Vacio>No hay reservas confirmadas desde hoy.</Vacio>
         ) : (

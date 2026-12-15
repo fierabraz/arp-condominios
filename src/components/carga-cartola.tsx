@@ -120,7 +120,7 @@ function Pasos({ revisar, confirmar, banco, base, moneda, otraVez }: { revisar: 
           <Link href={`${base}/movimientos`} className="inline-flex min-h-11 items-center rounded-xl bg-marca px-4 text-sm font-semibold text-white hover:bg-marca-oscuro">
             Ver movimientos
           </Link>
-          <Link href={`${base}/importaciones/${estado.importacionId}`} className="inline-flex min-h-11 items-center rounded-xl border border-borde px-4 text-sm font-semibold hover:bg-convive-suave/70">
+          <Link href={`${base}/importaciones/${estado.importacionId}`} className="inline-flex min-h-11 items-center rounded-xl border border-borde px-4 text-sm font-semibold hover:bg-turquesa-suave/70">
             Ver esta importación
           </Link>
           <Boton type="button" variante="secundario" onClick={otraVez}>
@@ -231,11 +231,11 @@ function ZonaArchivo({ archivo, elegir, quitar, deshabilitado }: { archivo: File
         elegir(e.dataTransfer.files?.[0]);
       }}
       className={`flex flex-col items-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center transition md:p-10 ${
-        arrastrando ? "border-marca bg-marca-suave ring-4 ring-convive/30" : "border-convive/50 bg-fondo"
+        arrastrando ? "border-marca bg-marca-suave ring-4 ring-turquesa/30" : "border-turquesa/50 bg-fondo"
       }`}
     >
-      <UploadCloud size={40} className={arrastrando ? "text-marca" : "text-convive-oscuro/70"} aria-hidden="true" />
-      <p className="text-lg font-bold text-convive-oscuro">{arrastrando ? "Suelta el archivo para cargarlo" : "Arrastra aquí tu cartola bancaria"}</p>
+      <UploadCloud size={40} className={arrastrando ? "text-marca" : "text-turquesa-oscuro/70"} aria-hidden="true" />
+      <p className="text-lg font-bold text-turquesa-oscuro">{arrastrando ? "Suelta el archivo para cargarlo" : "Arrastra aquí tu cartola bancaria"}</p>
       <p className="max-w-md text-sm text-texto-suave">
         Excel (.xlsx) o CSV, tal como lo descargaste del banco, hasta 900 KB. No hace falta modificarla.
       </p>
@@ -260,7 +260,7 @@ function ZonaArchivo({ archivo, elegir, quitar, deshabilitado }: { archivo: File
   );
 }
 
-/** Asistente de interpretación: qué campo de Convive es cada columna, formatos y perfil reutilizable. */
+/** Asistente de interpretación: qué campo de Ayllukuna es cada columna, formatos y perfil reutilizable. */
 function Asistente({
   estado,
   banco,
@@ -296,7 +296,7 @@ function Asistente({
       <div>
         <h2 className="text-lg font-bold">¿Qué tiene cada columna?</h2>
         <p className="text-sm text-texto-suave">
-          {estado.archivo.nombre}. Indica a qué campo de Convive corresponde cada columna de la cartola; las que digan «No utilizar» se
+          {estado.archivo.nombre}. Indica a qué campo de Ayllukuna corresponde cada columna de la cartola; las que digan «No utilizar» se
           ignoran. Todavía no se guardó nada.
         </p>
       </div>
@@ -315,7 +315,7 @@ function Asistente({
             <tr>
               <th>Columna de la cartola</th>
               <th>Ejemplos</th>
-              <th>Campo de Convive</th>
+              <th>Campo de Ayllukuna</th>
             </tr>
           </thead>
           <tbody>
@@ -569,7 +569,7 @@ function VistaPrevia({
             type="button"
             onClick={() => setFiltro(clave)}
             aria-pressed={filtro === clave}
-            className={`min-h-9 rounded-full border px-3 text-sm font-semibold ${filtro === clave ? "border-marca bg-marca text-white" : "border-borde bg-white hover:bg-convive-suave"}`}
+            className={`min-h-9 rounded-full border px-3 text-sm font-semibold ${filtro === clave ? "border-marca bg-marca text-white" : "border-borde bg-white hover:bg-turquesa-suave"}`}
           >
             {texto} ({n})
           </button>
@@ -715,7 +715,7 @@ function VistaPrevia({
 }
 
 function Cifra({ etiqueta, valor, tono }: { etiqueta: string; valor: number; tono?: "marca" | "alerta" | "peligro" }) {
-  const color = tono === "marca" ? "text-marca" : tono === "alerta" ? "text-alerta" : tono === "peligro" ? "text-peligro" : "text-convive-oscuro";
+  const color = tono === "marca" ? "text-marca" : tono === "alerta" ? "text-alerta" : tono === "peligro" ? "text-peligro" : "text-turquesa-oscuro";
   return (
     <li className="rounded-xl border border-borde bg-white p-3">
       <p className="text-xs text-texto-suave">{etiqueta}</p>

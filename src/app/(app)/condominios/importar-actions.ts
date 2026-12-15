@@ -179,7 +179,7 @@ const HojaSchema = z.object({
 const NombrePerfil = z.string().trim().min(2, { error: "Ponle un nombre de al menos 2 letras." }).max(60, { error: "El nombre puede tener hasta 60 letras." });
 
 /**
- * Asignar columnas a mano (planilla propia): cada título de columna → un dato de Convive.
+ * Asignar columnas a mano (planilla propia): cada título de columna → un dato de Ayllukuna.
  * Opcionalmente se guarda como perfil de la administradora para que la próxima vez se aplique solo.
  */
 export async function asignarColumnas(condominioId: string, _: EstadoImportacion, formData: FormData): Promise<EstadoImportacion> {
@@ -214,7 +214,7 @@ export async function asignarColumnas(condominioId: string, _: EstadoImportacion
   if (guardar) {
     const nombre = NombrePerfil.safeParse(formData.get("nombrePerfil") ?? "");
     if (!nombre.success) return { etapa: "columnas", ...datos, errores: [{ fila: 0, mensaje: nombre.error.issues[0].message }] };
-    // Se guardan las columnas asignadas a un dato (y las ignoradas que Convive reconocería sola),
+    // Se guardan las columnas asignadas a un dato (y las ignoradas que Ayllukuna reconocería sola),
     // así el perfil calza aunque la próxima planilla traiga otras columnas.
     const columnas = Object.fromEntries(Object.entries(mapeo).filter(([t, d]) => d !== "ignorar" || columnaDe(t)));
     await db.perfilImportacion.upsert({

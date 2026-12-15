@@ -1,5 +1,5 @@
 import "server-only";
-// FIN-COMP · Entrega D · Remuneraciones básicas. Convive no calcula liquidaciones: guarda los montos
+// FIN-COMP · Entrega D · Remuneraciones básicas. Ayllukuna no calcula liquidaciones: guarda los montos
 // que informa el contador y, cada mes, los carga como egresos «por pagar» del gasto común
 // (sueldo líquido e imposiciones por separado). Después se pagan y concilian como cualquier egreso.
 

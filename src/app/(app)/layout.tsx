@@ -58,7 +58,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         })
       : [];
   return (
-    <div className="fondo-convive flex min-h-screen flex-col md:flex-row">
+    <div className="fondo-marca flex min-h-screen flex-col md:flex-row">
       <MenuLateral
         enlaces={enlaces(usuario.rol, usuario.condominioId, esPrincipal(usuario), perfilDe(usuario))}
         subtitulo={usuario.administradora?.nombre ?? "Plataforma"}

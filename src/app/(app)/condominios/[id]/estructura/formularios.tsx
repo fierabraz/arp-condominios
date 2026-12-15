@@ -22,7 +22,7 @@ type Accion = (estado: EstadoForm, formData: FormData) => Promise<EstadoForm>;
 export type Opcion = { id: string; texto: string };
 
 const textarea =
-  "min-h-20 w-full rounded-xl border border-borde bg-white px-3 py-2 text-base focus:border-convive focus:outline-none focus:ring-2 focus:ring-convive/25 md:text-sm";
+  "min-h-20 w-full rounded-xl border border-borde bg-white px-3 py-2 text-base focus:border-turquesa focus:outline-none focus:ring-2 focus:ring-turquesa/25 md:text-sm";
 
 function Opciones({ opciones, vacio }: { opciones: Opcion[]; vacio: string }) {
   return (
@@ -195,7 +195,7 @@ export function EspacioForm({
 
       <fieldset className="grid gap-4 border-t border-borde pt-4 sm:col-span-2 sm:grid-cols-2">
         <legend className="mb-1 sm:col-span-2">
-          <span className="block text-base font-bold text-convive-oscuro">Propiedad</span>
+          <span className="block text-base font-bold text-turquesa-oscuro">Propiedad</span>
           <span className="block text-sm text-texto-suave">De quién es, según la escritura o el reglamento. No es lo mismo que quién lo usa.</span>
         </legend>
         <Campo etiqueta="Condición jurídica" error={e.regimen}>
@@ -234,7 +234,7 @@ export function EspacioForm({
 
       <fieldset className="grid gap-4 border-t border-borde pt-4 sm:col-span-2 sm:grid-cols-2">
         <legend className="mb-1 sm:col-span-2">
-          <span className="block text-base font-bold text-convive-oscuro">Uso</span>
+          <span className="block text-base font-bold text-turquesa-oscuro">Uso</span>
           <span className="block text-sm text-texto-suave">Para qué se destina. Quién lo usa se registra después, en la ficha.</span>
         </legend>
         <Campo etiqueta="Destino" error={e.destino}>

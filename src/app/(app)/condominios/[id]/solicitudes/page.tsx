@@ -71,14 +71,14 @@ export default async function SolicitudesPage({ params }: PageProps<"/condominio
 
       <Card className="mb-6">
         <div className="flex flex-wrap items-start gap-4">
-          <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-convive-suave text-convive-oscuro">
+          <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-turquesa-suave text-turquesa-oscuro">
             <KeyRound size={24} />
           </span>
           <div className="min-w-0 flex-1 space-y-2">
             <h2 className="text-lg font-bold">Código de la comunidad</h2>
             {condominio.codigoIncorporacion ? (
               <>
-                <p className="font-mono text-2xl font-bold tracking-widest text-convive-oscuro">{condominio.codigoIncorporacion}</p>
+                <p className="font-mono text-2xl font-bold tracking-widest text-turquesa-oscuro">{condominio.codigoIncorporacion}</p>
                 <p className="text-sm text-texto-suave">
                   Compártelo con los residentes (diario mural, aviso de cobro, WhatsApp). Con él crean su cuenta y piden acceso a su
                   unidad; tú apruebas cada solicitud. Si se filtra a quien no corresponde, cámbialo: el anterior deja de servir.

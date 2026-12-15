@@ -7,7 +7,7 @@ export default async function CrearCuentaAdministracionPage({ searchParams }: Pa
   return (
     <PantallaIngreso
       titulo="Crear cuenta de administración"
-      descripcion="Durante el piloto, las cuentas de administración se crean con un código de acceso entregado por Convive."
+      descripcion="Durante el piloto, las cuentas de administración se crean con un código de acceso entregado por Ayllukuna."
       pie={[
         { texto: "¿Ya tienes cuenta?", enlace: "Ingresa aquí", href: "/login" },
         { texto: "¿Eres residente o propietario?", enlace: "Crea tu cuenta de residente", href: "/crear-cuenta/residente" },
