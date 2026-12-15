@@ -72,7 +72,7 @@ export function CamposPerfil({
                   name="asignados"
                   value={c.id}
                   defaultChecked={asignados.includes(c.id)}
-                  className="size-4 accent-[var(--color-convive)]"
+                  className="size-4 accent-[var(--color-turquesa)]"
                 />
                 {c.nombre}
               </label>
@@ -92,7 +92,7 @@ export function CamposPerfil({
                   name="permisosExtra"
                   value={clave}
                   defaultChecked={extras.includes(clave)}
-                  className="size-4 accent-[var(--color-convive)]"
+                  className="size-4 accent-[var(--color-turquesa)]"
                 />
                 {texto}
               </label>

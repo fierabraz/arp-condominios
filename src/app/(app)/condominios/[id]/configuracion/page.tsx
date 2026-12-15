@@ -92,7 +92,7 @@ export default async function ConfiguracionPage({ params, searchParams }: PagePr
       </nav>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-convive-oscuro md:text-[2rem]">Configuración</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-turquesa-oscuro md:text-[2rem]">Configuración</h1>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-texto-suave">
             {condominio.nombre}
             <Insignia tono={TONO_ESTADO[datos.estado]}>{ESTADOS[datos.estado].texto}</Insignia>
@@ -149,7 +149,7 @@ export default async function ConfiguracionPage({ params, searchParams }: PagePr
           .map((p) => {
             const i = ICONOS[p.estado];
             return (
-              <li key={p.numero} className="sombra-convive flex flex-wrap items-center gap-4 rounded-2xl border border-borde bg-white p-4">
+              <li key={p.numero} className="sombra-marca flex flex-wrap items-center gap-4 rounded-2xl border border-borde bg-white p-4">
                 <span className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${i.clase}`}>
                   <i.icono size={20} aria-hidden="true" />
                 </span>
@@ -185,7 +185,7 @@ export default async function ConfiguracionPage({ params, searchParams }: PagePr
       </ol>
 
       <section aria-labelledby="activacion">
-        <h2 id="activacion" className="mb-3 text-xl font-bold text-convive-oscuro">
+        <h2 id="activacion" className="mb-3 text-xl font-bold text-turquesa-oscuro">
           08. Validación y activación
         </h2>
         <ol className="mb-4 grid gap-2 sm:grid-cols-3">

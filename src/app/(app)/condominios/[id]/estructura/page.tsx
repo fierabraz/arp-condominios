@@ -81,9 +81,9 @@ export default async function EstructuraPage({ params, searchParams }: PageProps
           ["Bodegas", contar("BODEGA"), "#espacios"],
           ["Instalaciones", instalaciones.length, "#instalaciones"],
         ].map(([texto, n, href]) => (
-          <a key={texto as string} href={href as string} className="sombra-convive rounded-2xl border border-borde bg-white p-5 hover:border-convive">
+          <a key={texto as string} href={href as string} className="sombra-marca rounded-2xl border border-borde bg-white p-5 hover:border-turquesa">
             <p className="text-sm text-texto-suave">{texto}</p>
-            <p className="mt-1 text-2xl font-bold text-convive-oscuro">{n}</p>
+            <p className="mt-1 text-2xl font-bold text-turquesa-oscuro">{n}</p>
           </a>
         ))}
       </div>
@@ -152,7 +152,7 @@ export default async function EstructuraPage({ params, searchParams }: PageProps
                 href={k === "todos" ? `${base}#espacios` : `${base}?filtro=${k}#espacios`}
                 aria-current={filtro === k ? "page" : undefined}
                 className={`rounded-full border px-3 py-1.5 text-sm font-semibold ${
-                  filtro === k ? "border-marca bg-marca text-white" : "border-borde bg-white text-convive-oscuro hover:border-convive"
+                  filtro === k ? "border-marca bg-marca text-white" : "border-borde bg-white text-turquesa-oscuro hover:border-turquesa"
                 }`}
               >
                 {v.texto} ({espacios.filter((e) => v.cumple(e)).length})

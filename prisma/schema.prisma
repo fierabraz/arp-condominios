@@ -117,7 +117,7 @@ enum TipoComunidad {
 }
 
 enum ModalidadIncorporacion {
-  NUEVA // comunidad que parte de cero en Convive
+  NUEVA // comunidad que parte de cero en Ayllukuna
   EXISTENTE // ya funcionaba con otra administración o sistema (migración mixta)
 }
 
@@ -834,7 +834,7 @@ model PerfilImportacion {
   administradoraId String
   administradora   Administradora @relation(fields: [administradoraId], references: [id], onDelete: Cascade)
   nombre           String
-  // Título de columna normalizado → campo de Convive (o "ignorar").
+  // Título de columna normalizado → campo de Ayllukuna (o "ignorar").
   columnas         Json
   creadoPor        String
   creadoEn         DateTime       @default(now())
@@ -851,7 +851,7 @@ model PerfilImportacion {
 enum EstadoApertura {
   BORRADOR
   EN_REVISION
-  // FIN-COMP D: sus saldos ya pasaron a las finanzas de Convive (avisos, saldos a favor, fondos,
+  // FIN-COMP D: sus saldos ya pasaron a las finanzas de Ayllukuna (avisos, saldos a favor, fondos,
   // cuentas y cuentas por pagar). Desde aquí la apertura no se cambia.
   INCORPORADA
 }
@@ -890,7 +890,7 @@ model Apertura {
   administradora   Administradora @relation(fields: [administradoraId], references: [id], onDelete: Cascade)
   condominioId     String         @unique
   condominio       Condominio     @relation(fields: [condominioId], references: [id], onDelete: Cascade)
-  // Último día del sistema anterior; Convive registra desde el día siguiente.
+  // Último día del sistema anterior; Ayllukuna registra desde el día siguiente.
   fechaCorte       DateTime       @db.Date
   estado           EstadoApertura @default(BORRADOR)
   observaciones    String?
@@ -1113,7 +1113,7 @@ enum TipoElementoPlano {
 }
 
 // Ubicación de un registro en la vista en planta. Solo es dibujo: no cambia propiedad,
-// prorrateo ni derechos de uso. Base para la futura vista técnica (Convive Ultra).
+// prorrateo ni derechos de uso. Base para la futura vista técnica (Ayllukuna Ultra).
 model ElementoPlano {
   id               String            @id @default(cuid())
   administradoraId String
@@ -1153,7 +1153,7 @@ model CuentaBancaria {
   banco            String
   // Se reutiliza el tipo de cuenta de la apertura (COM-001): corriente, vista, ahorro.
   tipo             TipoCuentaApertura @default(CORRIENTE)
-  // Últimos 4 dígitos: identifican la cuenta para las cartolas. Convive no guarda claves bancarias.
+  // Últimos 4 dígitos: identifican la cuenta para las cartolas. Ayllukuna no guarda claves bancarias.
   numeroFinal      String
   alias            String?
   activa           Boolean            @default(true)
@@ -1264,7 +1264,7 @@ model PerfilCartola {
   administradora   Administradora @relation(fields: [administradoraId], references: [id], onDelete: Cascade)
   banco            String
   nombre           String
-  // Título de columna normalizado → campo de Convive (o "ignorar").
+  // Título de columna normalizado → campo de Ayllukuna (o "ignorar").
   columnas         Json
   hoja             String?
   formatoFecha     String         @default("AUTO") // AUTO, DMA, MDA, AMD
@@ -1540,7 +1540,7 @@ model Fondo {
   condominioId     String
   nombre           String
   tipo             TipoFondo
-  // Saldo con que se abrió el fondo en Convive (p. ej. el que traía de la administración anterior).
+  // Saldo con que se abrió el fondo en Ayllukuna (p. ej. el que traía de la administración anterior).
   saldoInicial     Decimal           @default(0) @db.Decimal(14, 2)
   activo           Boolean           @default(true)
   creadoPor        String
@@ -1570,7 +1570,7 @@ model MovimientoFondo {
 }
 
 // ── FIN-COMP D · Remuneraciones básicas ──
-// Personal de la comunidad (conserjería, aseo, mantención). Convive NO calcula liquidaciones,
+// Personal de la comunidad (conserjería, aseo, mantención). Ayllukuna NO calcula liquidaciones,
 // imposiciones ni impuestos: registra los montos que informa el contador y los carga cada mes
 // como egresos por pagar del gasto común.
 model Trabajador {

@@ -107,7 +107,7 @@ describe("FIN-COMP D · incorporar la apertura", () => {
     assert.equal(Number((await db.avisoCobro.findUniqueOrThrow({ where: { id: aviso.id } })).saldo), 0);
   });
 
-  test("no se incorpora en borrador, sin habilitación financiera ni con meses de Convive anteriores al corte", async () => {
+  test("no se incorpora en borrador, sin habilitación financiera ni con meses de Ayllukuna anteriores al corte", async () => {
     const e = await escenario("EN_CONFIGURACION");
     await assert.rejects(incorporarApertura(e.autor, e.c.id), /habilitada financieramente/);
 

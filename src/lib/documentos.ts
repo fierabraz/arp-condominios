@@ -89,20 +89,20 @@ export function pdfAviso(d: DatosAviso, enlacePago?: string) {
   });
 }
 
-/** Recuadro con el QR y el enlace a la página de pago de este aviso en Convive. */
+/** Recuadro con el QR y el enlace a la página de pago de este aviso en Ayllukuna. */
 function bloquePago(doc: PDFKit.PDFDocument, enlace: string) {
   const lado = 96;
   const alto = lado + 16;
   if (doc.y + alto + 40 > doc.page.height - MARGEN) doc.addPage();
   const y = doc.y + 4;
-  doc.roundedRect(MARGEN, y, ANCHO, alto, 8).fillAndStroke("#E8F4F1", "#9fd3c7");
+  doc.roundedRect(MARGEN, y, ANCHO, alto, 8).fillAndStroke("#E6F5F4", "#9fd3d2");
   dibujarQr(doc, enlace, MARGEN + 8, y + 8, lado);
   const x = MARGEN + lado + 24;
   const ancho = ANCHO - lado - 36;
   doc.fillColor(COLOR.texto).font("Helvetica-Bold").fontSize(11).text("Paga o informa tu transferencia", x, y + 12, { width: ancho });
   doc.font("Helvetica").fontSize(9).fillColor(COLOR.texto).moveDown(0.3)
-    .text("Escanea el código o abre el enlace para ver tu saldo actualizado, los datos para transferir y avisar que ya pagaste. Convive no cobra ni procesa el pago: la transferencia la haces desde tu banco.", { width: ancho });
-  doc.moveDown(0.4).font("Helvetica-Bold").fillColor("#0F6B63").text(enlace, { width: ancho, link: enlace, underline: true });
+    .text("Escanea el código o abre el enlace para ver tu saldo actualizado, los datos para transferir y avisar que ya pagaste. Ayllukuna no cobra ni procesa el pago: la transferencia la haces desde tu banco.", { width: ancho });
+  doc.moveDown(0.4).font("Helvetica-Bold").fillColor("#026A6C").text(enlace, { width: ancho, link: enlace, underline: true });
   doc.fillColor(COLOR.texto);
   doc.x = MARGEN;
   doc.y = y + alto + 10;

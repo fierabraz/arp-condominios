@@ -102,9 +102,9 @@ export function FormularioInforme({
         <Input name="pagadoPor" maxLength={80} placeholder="Por ejemplo, un familiar o la corredora" />
       </Campo>
       <Campo etiqueta="Comprobante (opcional): PDF o imagen" error={errorArchivo ? [errorArchivo] : e.comprobante}>
-        <span className="flex items-center gap-2 rounded-xl border border-dashed border-convive/50 bg-white px-3 py-2">
+        <span className="flex items-center gap-2 rounded-xl border border-dashed border-turquesa/50 bg-white px-3 py-2">
           <Paperclip size={18} aria-hidden="true" className="shrink-0 text-marca" />
-          <input name="comprobante" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className="min-h-9 w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-convive-suave file:px-3 file:py-1.5 file:font-semibold file:text-convive-oscuro" />
+          <input name="comprobante" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" className="min-h-9 w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-turquesa-suave file:px-3 file:py-1.5 file:font-semibold file:text-turquesa-oscuro" />
         </span>
       </Campo>
       <Campo etiqueta="Observaciones (opcional)" error={e.observaciones}>
@@ -112,7 +112,7 @@ export function FormularioInforme({
           name="observaciones"
           rows={3}
           maxLength={500}
-          className="w-full rounded-xl border border-borde bg-white px-3 py-2 text-base focus:border-convive focus:outline-none focus:ring-2 focus:ring-convive/25 md:text-sm"
+          className="w-full rounded-xl border border-borde bg-white px-3 py-2 text-base focus:border-turquesa focus:outline-none focus:ring-2 focus:ring-turquesa/25 md:text-sm"
           placeholder="Por ejemplo: pago de octubre y noviembre"
         />
       </Campo>

@@ -56,7 +56,7 @@ export function pdfConstancia(d: DatosConstancia, huella: string, enlaceVerifica
       ["Fecha de la transferencia", fechaDia(d.fechaTransferencia)],
       ["Referencia o N° de operación", d.referencia ?? "No indicada"],
       ...(d.bancoOrigen ? ([["Banco de origen", d.bancoOrigen]] as [string, string][]) : []),
-      ["Informado en Convive", formatoFechaHora(new Date(d.informadaEn))],
+      ["Informado en Ayllukuna", formatoFechaHora(new Date(d.informadaEn))],
       ["Monto informado", m(d.montoInformado)],
     ];
     if (d.montoConfirmado !== null) filas.push(["Monto confirmado", m(d.montoConfirmado)]);

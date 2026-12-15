@@ -76,7 +76,7 @@ export function Asistente({ perfil, nombre }: { perfil: PerfilAyuda; nombre: str
           ref={boton}
           type="button"
           onClick={() => setAbierto(true)}
-          className={`fixed right-4 ${abajo} z-30 flex min-h-12 items-center gap-2 rounded-full bg-convive-oscuro px-4 font-semibold text-white shadow-lg hover:bg-convive-oscuro/90 focus-visible:ring-4 focus-visible:ring-convive/50 md:right-6`}
+          className={`fixed right-4 ${abajo} z-30 flex min-h-12 items-center gap-2 rounded-full bg-turquesa-oscuro px-4 font-semibold text-white shadow-lg hover:bg-turquesa-oscuro/90 focus-visible:ring-4 focus-visible:ring-turquesa/50 md:right-6`}
         >
           <MessageCircleQuestion size={22} aria-hidden="true" />
           Ayuda
@@ -90,11 +90,11 @@ export function Asistente({ perfil, nombre }: { perfil: PerfilAyuda; nombre: str
           className="fixed inset-0 z-50 flex flex-col bg-white md:inset-auto md:right-6 md:bottom-6 md:h-[min(40rem,calc(100vh-3rem))] md:w-[26rem] md:rounded-3xl md:border md:border-borde md:shadow-2xl"
         >
           <header className="flex items-center gap-3 border-b border-borde px-4 py-3">
-            <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-convive-suave text-convive-oscuro">
+            <span aria-hidden="true" className="flex size-9 items-center justify-center rounded-full bg-turquesa-suave text-turquesa-oscuro">
               <Sparkles size={19} />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 className="font-bold text-convive-oscuro">Asistente Convive</h2>
+              <h2 className="font-bold text-turquesa-oscuro">Asistente Ayllukuna</h2>
               <p className="text-xs text-texto-suave">Responde con inteligencia artificial. Puede equivocarse.</p>
             </div>
             <button
@@ -110,8 +110,8 @@ export function Asistente({ perfil, nombre }: { perfil: PerfilAyuda; nombre: str
           <div ref={lista} aria-live="polite" className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
             {mensajes.length === 0 && (
               <div className="space-y-3">
-                <p className="rounded-2xl bg-convive-suave/70 px-4 py-3 text-sm">
-                  Hola, {nombre.split(" ")[0]}. Puedo explicarte cómo usar Convive y consultar
+                <p className="rounded-2xl bg-turquesa-suave/70 px-4 py-3 text-sm">
+                  Hola, {nombre.split(" ")[0]}. Puedo explicarte cómo usar Ayllukuna y consultar
                   {perfil === "RESIDENTE" ? " tu estado de cuenta y las novedades de tu comunidad." : " los datos de las comunidades que puedes ver."}{" "}
                   Solo miro: no hago pagos ni cambios.
                 </p>
@@ -122,7 +122,7 @@ export function Asistente({ perfil, nombre }: { perfil: PerfilAyuda; nombre: str
                       <button
                         type="button"
                         onClick={() => enviar(s)}
-                        className="w-full rounded-2xl border border-borde px-4 py-2.5 text-left text-sm font-medium hover:border-convive hover:bg-convive-suave/50"
+                        className="w-full rounded-2xl border border-borde px-4 py-2.5 text-left text-sm font-medium hover:border-turquesa hover:bg-turquesa-suave/50"
                       >
                         {s}
                       </button>
@@ -136,7 +136,7 @@ export function Asistente({ perfil, nombre }: { perfil: PerfilAyuda; nombre: str
                 <p
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm whitespace-pre-wrap ${
                     m.rol === "usuario"
-                      ? "bg-convive-oscuro text-white"
+                      ? "bg-turquesa-oscuro text-white"
                       : m.error
                         ? "bg-naranja-suave text-naranja-texto"
                         : "bg-fondo text-texto"
@@ -149,7 +149,7 @@ export function Asistente({ perfil, nombre }: { perfil: PerfilAyuda; nombre: str
             ))}
             {pendiente && (
               <p className="flex items-center gap-2 text-sm text-texto-suave">
-                <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-convive" />
+                <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-turquesa" />
                 Buscando la respuesta…
               </p>
             )}
@@ -180,13 +180,13 @@ export function Asistente({ perfil, nombre }: { perfil: PerfilAyuda; nombre: str
                 rows={2}
                 maxLength={1000}
                 placeholder="Escribe tu pregunta…"
-                className="min-h-12 flex-1 resize-none rounded-2xl border border-borde px-3 py-2 text-sm focus:border-convive focus:outline-none"
+                className="min-h-12 flex-1 resize-none rounded-2xl border border-borde px-3 py-2 text-sm focus:border-turquesa focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={pendiente || !texto.trim()}
                 aria-label="Enviar pregunta"
-                className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-convive-oscuro text-white disabled:opacity-40"
+                className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-turquesa-oscuro text-white disabled:opacity-40"
               >
                 <SendHorizontal size={20} aria-hidden="true" />
               </button>

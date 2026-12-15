@@ -100,7 +100,7 @@ function Pasos({
           <Link href={`${base}/invitaciones`} className="inline-flex min-h-11 items-center rounded-xl bg-marca px-4 text-sm font-semibold text-white hover:bg-marca-oscuro">
             Invitar a los residentes
           </Link>
-          <Link href={`${base}/unidades`} className="inline-flex min-h-11 items-center rounded-xl border border-borde px-4 text-sm font-semibold hover:bg-convive-suave/70">
+          <Link href={`${base}/unidades`} className="inline-flex min-h-11 items-center rounded-xl border border-borde px-4 text-sm font-semibold hover:bg-turquesa-suave/70">
             Ver unidades
           </Link>
           <Boton type="button" variante="secundario" onClick={otraVez}>
@@ -368,7 +368,7 @@ function Pasos({
 
 type EstadoColumnas = Extract<EstadoImportacion, { etapa: "columnas" | "revision" }>;
 
-/** Planilla propia: el usuario dice qué dato de Convive tiene cada columna. */
+/** Planilla propia: el usuario dice qué dato de Ayllukuna tiene cada columna. */
 function AsignarColumnas({
   estado,
   enviar,
@@ -390,7 +390,7 @@ function AsignarColumnas({
         <h2 className="text-lg font-bold">¿Qué tiene cada columna?</h2>
         <p className="text-sm text-texto-suave">
           {estado.archivo}
-          {estado.nombreHoja !== estado.archivo && <> · hoja «{estado.nombreHoja}»</>}. Elige a qué dato de Convive corresponde cada
+          {estado.nombreHoja !== estado.archivo && <> · hoja «{estado.nombreHoja}»</>}. Elige a qué dato de Ayllukuna corresponde cada
           columna de tu planilla. Las que digan «No usar» se ignoran. Todavía no se guardó nada.
         </p>
       </div>
@@ -406,7 +406,7 @@ function AsignarColumnas({
               <tr>
                 <th>Columna</th>
                 <th>Ejemplos</th>
-                <th>Dato de Convive</th>
+                <th>Dato de Ayllukuna</th>
               </tr>
             </thead>
             <tbody>
@@ -468,7 +468,7 @@ function AsignarColumnas({
             texto={
               estado.hoja
                 ? "No encontré títulos de columnas en la planilla. Agrega una fila de títulos (Unidad, Porcentaje de prorrateo, Nombre…) y súbela otra vez."
-                : "Esta planilla es muy grande para elegir las columnas aquí. Cambia el título de la columna de la unidad a «Unidad» o usa la planilla de Convive."
+                : "Esta planilla es muy grande para elegir las columnas aquí. Cambia el título de la columna de la unidad a «Unidad» o usa la planilla de Ayllukuna."
             }
           />
           <Boton type="button" variante="secundario" onClick={otraVez}>

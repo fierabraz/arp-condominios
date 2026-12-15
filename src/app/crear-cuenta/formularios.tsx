@@ -32,7 +32,7 @@ function RevisaTuCorreo({ estado, ingreso, ayudaSinCorreo }: { estado: EstadoFor
           revisa la carpeta de spam. Si ya tenías una cuenta con ese correo, te enviamos las instrucciones para entrar.
         </p>
       )}
-      <Link href={ingreso} className="flex min-h-11 items-center justify-center rounded-xl bg-convive px-4 font-semibold text-white">
+      <Link href={ingreso} className="flex min-h-11 items-center justify-center rounded-xl bg-turquesa px-4 font-semibold text-white">
         Ir a ingresar
       </Link>
     </div>
@@ -72,7 +72,7 @@ export function RegistroAdministracionForm({ accion, codigo }: { accion: Accion;
       <RevisaTuCorreo
         estado={estado}
         ingreso="/login"
-        ayudaSinCorreo="El envío de correos de Convive todavía no está activo. Avisa a quien te dio el código de acceso para que te envíe tu enlace de confirmación."
+        ayudaSinCorreo="El envío de correos de Ayllukuna todavía no está activo. Avisa a quien te dio el código de acceso para que te envíe tu enlace de confirmación."
       />
     );
   }
@@ -139,7 +139,7 @@ export function RegistroResidenteForm({
     <form action={enviar} className="space-y-4">
       <CamposCuenta estado={estado} />
       <fieldset className="space-y-4 rounded-2xl border border-borde p-4">
-        <legend className="px-1 text-sm font-bold text-convive-oscuro">Tu comunidad</legend>
+        <legend className="px-1 text-sm font-bold text-turquesa-oscuro">Tu comunidad</legend>
         <p className="text-sm text-texto-suave">
           Pide el código a tu administración (suele estar en el aviso de cobro o en el diario mural). Si no lo tienes, déjalo en
           blanco: podrás agregarlo después desde tu cuenta.
@@ -163,7 +163,7 @@ export function RegistroResidenteForm({
           </div>
         </Campo>
         {nombre && (
-          <p className="rounded-xl bg-convive-suave px-3 py-2 text-sm font-semibold text-convive-oscuro">Comunidad: {nombre}</p>
+          <p className="rounded-xl bg-turquesa-suave px-3 py-2 text-sm font-semibold text-turquesa-oscuro">Comunidad: {nombre}</p>
         )}
         {codigo.trim() && (
           <>

@@ -2,15 +2,15 @@
 
 // COM-001-VIS · Vista esquemática en planta (no es un plano a escala). Dibuja torres, casas,
 // estacionamientos, bodegas, accesos e instalaciones; permite seleccionar, mover, acercar,
-// alejar y desplazarse. Los elementos con borde punteado aún no existen en Convive.
+// alejar y desplazarse. Los elementos con borde punteado aún no existen en Ayllukuna.
 
 import { useEffect, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { Maximize2, Minus, Move, Plus } from "lucide-react";
 import { ANCHO_PLANO, cajaDe, type ElementoDibujo, type Marco } from "@/lib/generador";
 
 const COLORES: Record<ElementoDibujo["clase"], { relleno: string; borde: string; texto: string }> = {
-  TORRE: { relleno: "#e8f4f1", borde: "#00666a", texto: "#004b4e" },
-  CASA: { relleno: "#fff3ea", borde: "#d9772f", texto: "#8a3b00" },
+  TORRE: { relleno: "#e6f5f4", borde: "#026a6c", texto: "#014b4d" },
+  CASA: { relleno: "#fbeee6", borde: "#d7784b", texto: "#8f3a17" },
   ESTACIONAMIENTO: { relleno: "#eef1f4", borde: "#64748b", texto: "#334155" },
   BODEGA: { relleno: "#f5efe6", borde: "#8b6b3e", texto: "#5b4526" },
   INSTALACION: { relleno: "#e6f4ea", borde: "#1f6b35", texto: "#1f6b35" },
@@ -36,7 +36,7 @@ export function PlanoComunidad({
   elementos: ElementoDibujo[];
   marcos: Marco[];
   alto: number;
-  /** Claves que ya son registros de Convive (las demás se ven punteadas). */
+  /** Claves que ya son registros de Ayllukuna (las demás se ven punteadas). */
   creados: Set<string>;
   seleccion: string | null;
   onSeleccionar: (clave: string | null) => void;
@@ -257,7 +257,7 @@ export function PlanoComunidad({
           onClick={() => setModoMover((m) => !m)}
           aria-pressed={modoMover}
           className={`absolute bottom-2 right-2 inline-flex min-h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold shadow-sm ${
-            modoMover ? "border-naranja bg-naranja text-white" : "border-borde bg-white text-convive-oscuro"
+            modoMover ? "border-naranja bg-naranja text-texto" : "border-borde bg-white text-turquesa-oscuro"
           }`}
         >
           <Move className="size-4" />
@@ -267,7 +267,7 @@ export function PlanoComunidad({
       <div className="pointer-events-none absolute bottom-2 left-2 flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-white/90 px-2 py-1 text-[11px] text-texto-suave">
         <span>
           <span className="mr-1 inline-block h-2.5 w-4 rounded-sm border border-marca bg-marca-suave align-middle" />
-          Creado en Convive
+          Creado en Ayllukuna
         </span>
         <span>
           <span className="mr-1 inline-block h-2.5 w-4 rounded-sm border border-dashed border-marca align-middle" />
@@ -285,7 +285,7 @@ function BotonPlano({ titulo, onClick, children }: { titulo: string; onClick: ()
       title={titulo}
       aria-label={titulo}
       onClick={onClick}
-      className="inline-flex size-9 items-center justify-center rounded-xl border border-borde bg-white text-convive-oscuro shadow-sm hover:bg-convive-suave"
+      className="inline-flex size-9 items-center justify-center rounded-xl border border-borde bg-white text-turquesa-oscuro shadow-sm hover:bg-turquesa-suave"
     >
       {children}
     </button>

@@ -31,7 +31,7 @@ export default async function RemuneracionesPage({ params }: PageProps<"/condomi
     <>
       <PageHeader titulo="Remuneraciones" descripcion={`${condominio.nombre} · Personal de la comunidad y sus pagos mensuales.`} />
       <p className="mb-6 rounded-xl bg-alerta-suave px-4 py-3 text-sm text-alerta">
-        Convive no calcula liquidaciones de sueldo, imposiciones ni impuestos. Registra los montos que informa el contador y los carga cada mes como
+        Ayllukuna no calcula liquidaciones de sueldo, imposiciones ni impuestos. Registra los montos que informa el contador y los carga cada mes como
         egresos por pagar del gasto común. Las liquidaciones firmadas se adjuntan como respaldo en cada egreso.
       </p>
 

@@ -130,7 +130,7 @@ export default async function PeriodoPage({ params }: PageProps<"/condominios/[i
       </div>
 
       {!abierto && cierre && (
-        <Card className={`mb-6 ${periodo.mesCerradoEn ? "" : "border-convive/40"}`}>
+        <Card className={`mb-6 ${periodo.mesCerradoEn ? "" : "border-turquesa/40"}`}>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-bold">Cierre del mes</h2>
             <Insignia tono={ESTADOS_MES[estadoMes(periodo)].tono}>{ESTADOS_MES[estadoMes(periodo)].texto}</Insignia>
@@ -156,7 +156,7 @@ export default async function PeriodoPage({ params }: PageProps<"/condominios/[i
           ) : (
             <>
               <p className="mb-3 text-sm text-texto-suave">
-                Al cerrar, Convive guarda un resumen fijo (cobrado, recaudado, egresos, banco y fondos) y bloquea todo lo que tenga fecha de este mes.
+                Al cerrar, Ayllukuna guarda un resumen fijo (cobrado, recaudado, egresos, banco y fondos) y bloquea todo lo que tenga fecha de este mes.
               </p>
               {cierre.revision.bloqueos.length > 0 && (
                 <ul className="mb-3 space-y-1 rounded-xl bg-peligro-suave px-3 py-2 text-sm text-peligro">

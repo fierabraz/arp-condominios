@@ -145,7 +145,7 @@ const estadoCuentaUnidad: Herramienta = {
       type: "object",
       properties: {
         comunidad_id: { type: "string", description: "Id de la comunidad (de listar_comunidades)." },
-        unidad: { type: "string", description: "Número de la unidad tal como aparece en Convive, por ejemplo 302 o A-101." },
+        unidad: { type: "string", description: "Número de la unidad tal como aparece en Ayllukuna, por ejemplo 302 o A-101." },
       },
       required: ["comunidad_id", "unidad"],
       additionalProperties: false,

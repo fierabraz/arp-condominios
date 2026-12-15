@@ -21,7 +21,7 @@ import { ESTADOS, MODALIDADES, TIPOS, type Estado, type Modalidad, type Tipo } f
 import { formatoDia, formatoFecha, formatoFechaHora, formatoMoneda, formatoPorcentaje, ETIQUETAS_TIPO_UNIDAD } from "./formato";
 
 export const LEYENDA_INFORME =
-  "Documento de control interno generado por Convive. No constituye acta de asamblea ni reemplaza documentos que requieran otras formalidades.";
+  "Documento de control interno generado por Ayllukuna. No constituye acta de asamblea ni reemplaza documentos que requieran otras formalidades.";
 
 export const AVISO_BORRADOR =
   "BORRADOR SIN APROBAR. La aprobación de la apertura está restringida hasta que se aprueben las reglas de apertura (D-COM-05 a D-COM-08). Estas cifras todavía no cuentan para cobros, pagos ni intereses.";
@@ -107,10 +107,10 @@ export function informeApertura(d: DatosInforme): Informe {
           dos("Tipo", c.tipo ? TIPOS[c.tipo] : "Sin definir"),
           dos("Modalidad", c.modalidad ? MODALIDADES[c.modalidad].texto : "Sin definir"),
           dos("Administración", d.administradora),
-          dos("Estado en Convive", ESTADOS[c.estado].texto),
+          dos("Estado en Ayllukuna", ESTADOS[c.estado].texto),
           dos("Fecha de incorporación", c.fechaIncorporacion ? formatoDia(c.fechaIncorporacion) : "Sin definir"),
           dos("Fecha de corte", `${formatoDia(a.fechaCorte)} (último día del sistema anterior)`),
-          dos("Inicio en Convive", formatoDia(inicio)),
+          dos("Inicio en Ayllukuna", formatoDia(inicio)),
           dos("Estado de la apertura", ESTADOS_APERTURA[a.estado].texto),
         ],
       },
@@ -331,7 +331,7 @@ export function informeApertura(d: DatosInforme): Informe {
   return {
     titulo: "Informe de apertura",
     arriba: `${d.administradora} · ${c.nombre}`,
-    abajo: `Corte al ${formatoFecha(a.fechaCorte)} · Inicio en Convive el ${formatoFecha(inicio)} · ${ESTADOS_APERTURA[a.estado].texto}`,
+    abajo: `Corte al ${formatoFecha(a.fechaCorte)} · Inicio en Ayllukuna el ${formatoFecha(inicio)} · ${ESTADOS_APERTURA[a.estado].texto}`,
     // Mientras no exista la aprobación, todo informe es un borrador.
     aviso: AVISO_BORRADOR,
     secciones,

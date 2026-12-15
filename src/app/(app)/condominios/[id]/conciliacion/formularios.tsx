@@ -68,7 +68,7 @@ export function FormularioCuenta({ accion, sugerida }: { accion: Accion; sugerid
         <Input name="alias" defaultValue={v.alias ?? ""} maxLength={60} placeholder="Ej. Cuenta gastos comunes" />
       </Campo>
       <p className="text-xs text-texto-suave sm:col-span-2">
-        Convive guarda solo el banco, el tipo y los últimos 4 dígitos. Nunca pide ni guarda claves bancarias.
+        Ayllukuna guarda solo el banco, el tipo y los últimos 4 dígitos. Nunca pide ni guarda claves bancarias.
       </p>
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
         <Boton type="submit" disabled={pendiente}>
@@ -130,7 +130,7 @@ export function FormularioPerfil({
         <thead>
           <tr>
             <th>Columna de la cartola (título)</th>
-            <th>Campo de Convive</th>
+            <th>Campo de Ayllukuna</th>
           </tr>
         </thead>
         <tbody>

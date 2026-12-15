@@ -117,7 +117,7 @@ export async function preguntarAlAsistente(
 
       if (respuesta.stop_reason === "refusal") {
         await guardar(true);
-        return { ok: true, texto: "No puedo ayudarte con eso. Prueba con otra pregunta sobre Convive.", restantes: config.limitePersona - usadasPersona - 1 };
+        return { ok: true, texto: "No puedo ayudarte con eso. Prueba con otra pregunta sobre Ayllukuna.", restantes: config.limitePersona - usadasPersona - 1 };
       }
 
       const llamadas = respuesta.content.filter((b): b is Anthropic.Beta.Messages.BetaToolUseBlock => b.type === "tool_use");
@@ -155,7 +155,7 @@ export async function preguntarAlAsistente(
     await guardar(false).catch(() => {});
     if (e instanceof Anthropic.AuthenticationError || e instanceof Anthropic.PermissionDeniedError) {
       console.error("Asistente: la clave ANTHROPIC_API_KEY no es válida o no tiene permiso.", e.status);
-      return { ok: false, error: "El asistente no está bien configurado. Avísale a la administración de Convive." };
+      return { ok: false, error: "El asistente no está bien configurado. Avísale a la administración de Ayllukuna." };
     }
     if (e instanceof Anthropic.RateLimitError) {
       return { ok: false, error: "El asistente está ocupado. Intenta de nuevo en un minuto." };

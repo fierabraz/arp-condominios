@@ -33,9 +33,9 @@ export function estadoCodigo(c: CodigoRegistroDatos, correo: string | null, ahor
 }
 
 export const MENSAJE_CODIGO: Record<Exclude<EstadoCodigo, "VALIDO">, string> = {
-  ANULADO: "Este código de acceso fue anulado. Pide uno nuevo a Convive.",
-  VENCIDO: "Este código de acceso venció. Pide uno nuevo a Convive.",
-  AGOTADO: "Este código de acceso ya se usó. Pide uno nuevo a Convive.",
+  ANULADO: "Este código de acceso fue anulado. Pide uno nuevo a Ayllukuna.",
+  VENCIDO: "Este código de acceso venció. Pide uno nuevo a Ayllukuna.",
+  AGOTADO: "Este código de acceso ya se usó. Pide uno nuevo a Ayllukuna.",
   OTRO_CORREO: "Este código de acceso es para otro correo. Usa el correo al que te lo enviaron.",
 };
 

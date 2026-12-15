@@ -16,7 +16,7 @@ export async function origenDelSitio() {
   return `http://${(await headers()).get("host") ?? "localhost:3000"}`;
 }
 
-/** PAG-001: enlace del QR de un aviso de cobro (abre su página de pago en Convive). */
+/** PAG-001: enlace del QR de un aviso de cobro (abre su página de pago en Ayllukuna). */
 export async function enlacePagoAviso(codigoPago: string) {
   return `${await origenDelSitio()}/pagar/${codigoPago}`;
 }

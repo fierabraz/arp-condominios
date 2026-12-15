@@ -54,7 +54,7 @@ export default async function PagosPage({ params }: PageProps<"/condominios/[id]
     <>
       <PageHeader
         titulo="Recaudación"
-        descripcion={`${condominio.nombre} · Pagos efectivamente registrados. Al registrar uno, Convive propone pagar primero lo más antiguo y puedes elegir otros avisos. Un pago anulado no se borra: queda tachado con su motivo.`}
+        descripcion={`${condominio.nombre} · Pagos efectivamente registrados. Al registrar uno, Ayllukuna propone pagar primero lo más antiguo y puedes elegir otros avisos. Un pago anulado no se borra: queda tachado con su motivo.`}
       />
       {enVerificacion.length > 0 && (
         <Card className="mb-6 border-alerta/40 bg-alerta-suave/40">

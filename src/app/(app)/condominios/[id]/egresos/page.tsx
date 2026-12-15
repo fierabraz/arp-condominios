@@ -31,7 +31,7 @@ export default async function EgresosPage({ params, searchParams }: PageProps<"/
   const visibles = filtro === "por-pagar" ? porPagar : filtro === "sin-cartola" ? sinCartola : filtro === "sin-respaldo" ? sinRespaldo : gastos;
   const tarjeta = (clave: string, titulo: string, lista: typeof gastos, ayuda: string) => (
     <Link href={`?estado=${filtro === clave ? "" : clave}`} className="block">
-      <Card className={filtro === clave ? "border-convive" : lista.length ? "border-alerta/40" : undefined}>
+      <Card className={filtro === clave ? "border-turquesa" : lista.length ? "border-alerta/40" : undefined}>
         <p className="text-sm text-texto-suave">{titulo}</p>
         <p className="mt-1 text-2xl font-bold tabular-nums">{$(suma(lista))}</p>
         <p className="text-sm text-texto-suave">

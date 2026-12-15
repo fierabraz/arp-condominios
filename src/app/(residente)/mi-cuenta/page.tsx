@@ -49,7 +49,7 @@ export default async function InicioResidentePage({ searchParams }: PageProps<"/
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="text-3xl font-bold tracking-tight text-convive-oscuro md:text-4xl">Hola, {usuario.nombre.split(" ")[0]}</h1>
+        <h1 className="text-3xl font-bold tracking-tight text-turquesa-oscuro md:text-4xl">Hola, {usuario.nombre.split(" ")[0]}</h1>
         <p className="mt-1 text-texto-suave">Bienvenido a {MARCA.nombre}, el portal de tu comunidad.</p>
         {/* En pantallas grandes la comunidad y el selector están en la cabecera. */}
         {datos.todas.length > 0 && (
@@ -108,17 +108,17 @@ export default async function InicioResidentePage({ searchParams }: PageProps<"/
           <div className="grid items-start gap-4 md:grid-cols-2">
             <section aria-labelledby="titulo-resumen" className="rounded-3xl border border-borde bg-white p-5">
               <h2 id="titulo-resumen" className="mb-4 flex items-center gap-2 text-lg font-bold">
-                <BarChart3 size={22} aria-hidden="true" className="text-convive-oscuro" /> Resumen de mi comunidad
+                <BarChart3 size={22} aria-hidden="true" className="text-turquesa-oscuro" /> Resumen de mi comunidad
               </h2>
               <ul className="space-y-3">
                 <li>
                   <Link
                     href={enlace("/mi-cuenta/pagar")}
                     className={`flex min-h-16 items-center gap-3 rounded-2xl px-4 py-3 ${
-                      resumen.vencida > 0 ? "bg-naranja-suave" : "bg-convive-suave/70"
+                      resumen.vencida > 0 ? "bg-naranja-suave" : "bg-turquesa-suave/70"
                     }`}
                   >
-                    <Wallet size={24} aria-hidden="true" className={resumen.vencida > 0 ? "text-naranja-texto" : "text-convive-oscuro"} />
+                    <Wallet size={24} aria-hidden="true" className={resumen.vencida > 0 ? "text-naranja-texto" : "text-turquesa-oscuro"} />
                     <span className="flex-1">
                       <span className="block text-sm text-texto-suave">Saldo pendiente</span>
                       <span className={`text-2xl font-bold tabular-nums ${resumen.vencida > 0 ? "text-naranja-texto" : ""}`}>
@@ -136,8 +136,8 @@ export default async function InicioResidentePage({ searchParams }: PageProps<"/
                   </Link>
                 </li>
                 {resumen.proximoVencimiento && (
-                  <li className="flex min-h-16 items-center gap-3 rounded-2xl bg-convive-suave/70 px-4 py-3">
-                    <CalendarDays size={24} aria-hidden="true" className="text-convive-oscuro" />
+                  <li className="flex min-h-16 items-center gap-3 rounded-2xl bg-turquesa-suave/70 px-4 py-3">
+                    <CalendarDays size={24} aria-hidden="true" className="text-turquesa-oscuro" />
                     <span>
                       <span className="block text-sm text-texto-suave">Próximo vencimiento</span>
                       <span className="text-xl font-bold">{formatoFechaLarga(resumen.proximoVencimiento)}</span>
@@ -147,8 +147,8 @@ export default async function InicioResidentePage({ searchParams }: PageProps<"/
                 )}
                 {resumen.proximaVotacion && (
                   <li>
-                    <Link href={enlace("/mi-cuenta/votaciones")} className="flex min-h-16 items-center gap-3 rounded-2xl bg-convive-suave/70 px-4 py-3">
-                      <Vote size={24} aria-hidden="true" className="text-convive-oscuro" />
+                    <Link href={enlace("/mi-cuenta/votaciones")} className="flex min-h-16 items-center gap-3 rounded-2xl bg-turquesa-suave/70 px-4 py-3">
+                      <Vote size={24} aria-hidden="true" className="text-turquesa-oscuro" />
                       <span className="flex-1">
                         <span className="block text-sm text-texto-suave">Votación abierta</span>
                         <span className="font-bold">{resumen.proximaVotacion.titulo}</span>
@@ -163,15 +163,15 @@ export default async function InicioResidentePage({ searchParams }: PageProps<"/
 
             <section aria-labelledby="titulo-actividad" className="rounded-3xl border border-borde bg-white p-5">
               <h2 id="titulo-actividad" className="mb-4 flex items-center gap-2 text-lg font-bold">
-                <Activity size={22} aria-hidden="true" className="text-convive-oscuro" /> Actividad reciente
+                <Activity size={22} aria-hidden="true" className="text-turquesa-oscuro" /> Actividad reciente
               </h2>
               {actividad.length === 0 ? (
                 <p className="text-texto-suave">Aún no hay movimientos.</p>
               ) : (
-                <ol className="relative space-y-1 border-l-2 border-convive-suave pl-5">
+                <ol className="relative space-y-1 border-l-2 border-turquesa-suave pl-5">
                   {actividad.map((e) => (
                     <li key={e.id} className="relative">
-                      <span aria-hidden="true" className="absolute top-4 -left-[1.6rem] h-3 w-3 rounded-full bg-convive" />
+                      <span aria-hidden="true" className="absolute top-4 -left-[1.6rem] h-3 w-3 rounded-full bg-turquesa" />
                       <Link href={e.href} className="block rounded-xl px-2 py-2 hover:bg-fondo">
                         <span className="block font-semibold">{e.texto}</span>
                         <time dateTime={e.fecha.toISOString()} className="text-sm text-texto-suave">

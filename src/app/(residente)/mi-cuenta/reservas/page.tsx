@@ -47,7 +47,7 @@ export default async function ReservasResidentePage({ searchParams }: PageProps<
     return (
       <>
         {encabezado}
-        <Vacio>Tu comunidad todavía no tiene espacios para reservar en Convive. Si quieres reservar, consulta a tu administración.</Vacio>
+        <Vacio>Tu comunidad todavía no tiene espacios para reservar en Ayllukuna. Si quieres reservar, consulta a tu administración.</Vacio>
       </>
     );
   }
@@ -70,7 +70,7 @@ export default async function ReservasResidentePage({ searchParams }: PageProps<
 
       {vigentes.length > 0 && (
         <section className="mb-6" aria-labelledby="mis-reservas">
-          <h2 id="mis-reservas" className="mb-2 text-lg font-bold text-convive-oscuro">
+          <h2 id="mis-reservas" className="mb-2 text-lg font-bold text-turquesa-oscuro">
             Mis reservas
           </h2>
           <ul className="grid gap-3 md:grid-cols-2">
@@ -127,7 +127,7 @@ export default async function ReservasResidentePage({ searchParams }: PageProps<
                   scroll={false}
                   aria-current={e.id === espacio.id ? "page" : undefined}
                   className={`flex min-h-11 items-center rounded-full border px-4 text-sm font-semibold ${
-                    e.id === espacio.id ? "border-convive bg-convive text-white" : "border-borde bg-white text-convive-oscuro hover:bg-convive-suave"
+                    e.id === espacio.id ? "border-turquesa bg-turquesa text-white" : "border-borde bg-white text-turquesa-oscuro hover:bg-turquesa-suave"
                   }`}
                 >
                   {e.nombre}
@@ -139,7 +139,7 @@ export default async function ReservasResidentePage({ searchParams }: PageProps<
 
           <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <Card>
-              <h2 className="mb-1 text-xl font-bold text-convive-oscuro">{espacio.nombre}</h2>
+              <h2 className="mb-1 text-xl font-bold text-turquesa-oscuro">{espacio.nombre}</h2>
               <p className="mb-4 text-sm text-texto-suave">
                 {[
                   espacio.descripcion,
@@ -171,7 +171,7 @@ export default async function ReservasResidentePage({ searchParams }: PageProps<
                   <p className="text-sm text-texto-suave">Ese día ya no tiene turnos libres. Elige otro día.</p>
                 ) : (
                   <div className="space-y-3">
-                    <h3 className="text-lg font-bold text-convive-oscuro">
+                    <h3 className="text-lg font-bold text-turquesa-oscuro">
                       Reservar {espacio.nombre} el {formatoDia(fechaDeDia(cal.elegido.dia))}
                     </h3>
                     {espacio.normas && (
@@ -207,7 +207,7 @@ export default async function ReservasResidentePage({ searchParams }: PageProps<
 
       {anteriores.length > 0 && (
         <section className="mt-8" aria-labelledby="anteriores">
-          <h2 id="anteriores" className="mb-2 text-lg font-bold text-convive-oscuro">
+          <h2 id="anteriores" className="mb-2 text-lg font-bold text-turquesa-oscuro">
             Historial de reservas
           </h2>
           <ul className="space-y-2 text-sm">

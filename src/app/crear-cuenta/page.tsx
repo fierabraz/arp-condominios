@@ -9,7 +9,7 @@ export default function CrearCuentaPage() {
       href: "/crear-cuenta/administracion",
       icono: Building2,
       titulo: "Soy administrador/a",
-      texto: "Administro comunidades. Necesitas el código de acceso que te entregó Convive.",
+      texto: "Administro comunidades. Necesitas el código de acceso que te entregó Ayllukuna.",
     },
     {
       href: "/crear-cuenta/residente",
@@ -32,13 +32,13 @@ export default function CrearCuentaPage() {
           <li key={o.href}>
             <Link
               href={o.href}
-              className="flex min-h-20 items-center gap-4 rounded-2xl border border-borde bg-white p-4 transition hover:border-convive hover:bg-convive-suave focus-visible:ring-2 focus-visible:ring-convive"
+              className="flex min-h-20 items-center gap-4 rounded-2xl border border-borde bg-white p-4 transition hover:border-turquesa hover:bg-turquesa-suave focus-visible:ring-2 focus-visible:ring-turquesa"
             >
-              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-convive-suave text-convive-oscuro">
+              <span aria-hidden="true" className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-turquesa-suave text-turquesa-oscuro">
                 <o.icono size={24} />
               </span>
               <span className="flex-1">
-                <span className="block font-bold text-convive-oscuro">{o.titulo}</span>
+                <span className="block font-bold text-turquesa-oscuro">{o.titulo}</span>
                 <span className="block text-sm text-texto-suave">{o.texto}</span>
               </span>
               <ChevronRight size={20} aria-hidden="true" className="text-texto-suave" />

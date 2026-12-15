@@ -43,7 +43,7 @@ export const TIPOS: Record<Tipo, string> = {
 };
 
 export const MODALIDADES: Record<Modalidad, { texto: string; ayuda: string }> = {
-  NUEVA: { texto: "Comunidad nueva", ayuda: "Parte de cero en Convive, sin deudas ni saldos anteriores." },
+  NUEVA: { texto: "Comunidad nueva", ayuda: "Parte de cero en Ayllukuna, sin deudas ni saldos anteriores." },
   EXISTENTE: {
     texto: "Comunidad existente",
     ayuda: "Ya funcionaba con otra administración o sistema: tiene deudas, fondos o saldos que traer (migración mixta).",
@@ -70,7 +70,7 @@ export type DatosConfiguracion = {
   unidades: number;
   sumaAlicuotas: number;
   unidadesSinPropietario: number;
-  /** Avisos de cobro ya emitidos en Convive. */
+  /** Avisos de cobro ya emitidos en Ayllukuna. */
   cobrosEmitidos: number;
   /** Estructura física registrada (COM-001 · Entrega 2). Es opcional: no todas las propiedades la necesitan. */
   estructura?: { agrupaciones: number; espacios: number; instalaciones: number };
@@ -338,7 +338,7 @@ export function revisarCambio(d: DatosConfiguracion, destino: Estado, revisionAp
   if (ORDEN_ESTADOS.indexOf(destino) < ORDEN_ESTADOS.indexOf(d.estado)) {
     // Una comunidad que ya cobró no puede dejar de registrar pagos: sus residentes tienen deudas vivas.
     if (d.estado === "HABILITADA_FINANCIERA" && d.cobrosEmitidos > 0) {
-      bloqueos.push("Ya emitió cobros en Convive: no puede dejar de estar habilitada financieramente.");
+      bloqueos.push("Ya emitió cobros en Ayllukuna: no puede dejar de estar habilitada financieramente.");
     }
     return { ok: bloqueos.length === 0, bloqueos, advertencias };
   }

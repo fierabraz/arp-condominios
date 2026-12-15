@@ -32,7 +32,7 @@ export async function MisSolicitudes({ usuarioId }: { usuarioId: string }) {
                 <Card>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-bold text-convive-oscuro">{s.condominio.nombre}</p>
+                      <p className="font-bold text-turquesa-oscuro">{s.condominio.nombre}</p>
                       <p className="text-sm text-texto-suave">
                         Unidad: {s.unidad?.numero ?? s.unidadTexto} · {RELACIONES[s.relacion].texto} · enviada el {formatoFechaHora(s.creadoEn)}
                       </p>

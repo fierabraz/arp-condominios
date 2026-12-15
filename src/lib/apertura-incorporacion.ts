@@ -1,5 +1,5 @@
 import "server-only";
-// FIN-COMP · Entrega D · Incorporar la apertura de una comunidad existente a las finanzas de Convive.
+// FIN-COMP · Entrega D · Incorporar la apertura de una comunidad existente a las finanzas de Ayllukuna.
 //
 // Hasta aquí la apertura era solo un registro de saldos. Al incorporarla (una sola vez, con la
 // apertura «Lista para revisión» y la comunidad habilitada para finanzas) se crea, en una sola
@@ -63,7 +63,7 @@ export async function incorporarApertura(autor: Autor, condominioId: string) {
       });
       if (conflicto) {
         throw new ErrorIncorporacion(
-          `Convive ya tiene ${nombrePeriodo(conflicto.anio, conflicto.mes)}, que es anterior o igual a la fecha de corte. La apertura tiene que ser anterior al primer mes cobrado en Convive.`,
+          `Ayllukuna ya tiene ${nombrePeriodo(conflicto.anio, conflicto.mes)}, que es anterior o igual a la fecha de corte. La apertura tiene que ser anterior al primer mes cobrado en Ayllukuna.`,
         );
       }
       const ahora = new Date();

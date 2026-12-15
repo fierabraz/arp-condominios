@@ -12,7 +12,7 @@ export function motivosParaNoEliminar(u: UsoPersona): string[] {
   } else if (u.unidades > 0) {
     motivos.push(`Está asociada a ${u.unidades === 1 ? "una unidad" : `${u.unidades} unidades`}. Quítala primero de la unidad.`);
   }
-  if (u.tieneCuenta) motivos.push("Tiene una cuenta para entrar a Convive. Primero quita la cuenta en Permisos (lo hace el administrador principal).");
+  if (u.tieneCuenta) motivos.push("Tiene una cuenta para entrar a Ayllukuna. Primero quita la cuenta en Permisos (lo hace el administrador principal).");
   return motivos;
 }
 

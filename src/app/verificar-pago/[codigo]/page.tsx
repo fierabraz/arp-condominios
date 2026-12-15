@@ -22,7 +22,7 @@ export default async function VerificarPagoPage({ params }: PageProps<"/verifica
   return (
     <PantallaIngreso publico="residentes" titulo={`Constancia ${formatoFolio(c.folio)}`} descripcion={c.comunidad}>
       <p className="mb-3 flex items-center gap-2 text-sm text-texto-suave">
-        <ShieldCheck size={18} aria-hidden="true" className="text-marca" /> Documento emitido por Convive. Estado vigente:
+        <ShieldCheck size={18} aria-hidden="true" className="text-marca" /> Documento emitido por Ayllukuna. Estado vigente:
       </p>
       <p className="mb-3 rounded-lg px-3 py-2 text-center font-bold text-white" style={{ backgroundColor: estado.color }}>
         {estado.titulo}
@@ -55,7 +55,7 @@ export default async function VerificarPagoPage({ params }: PageProps<"/verifica
         ))}
       </ul>
       <p className="text-xs text-texto-suave">
-        Si el código impreso en tu documento no aparece en esta lista, el documento no fue emitido por Convive. Si aparece pero no es la última versión, el estado
+        Si el código impreso en tu documento no aparece en esta lista, el documento no fue emitido por Ayllukuna. Si aparece pero no es la última versión, el estado
         vigente es el que se muestra arriba.
       </p>
     </PantallaIngreso>

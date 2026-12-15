@@ -64,27 +64,27 @@ export function TarjetaAccesos({
 
   const encabezado = (
     <>
-      <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-convive text-white shadow-sm">
+      <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-turquesa text-white shadow-sm">
         <Icono size={28} />
       </span>
       <span className="min-w-0 flex-1 text-left">
-        <span className="block text-xl leading-tight font-bold text-convive-oscuro md:text-2xl">{titulo}</span>
+        <span className="block text-xl leading-tight font-bold text-turquesa-oscuro md:text-2xl">{titulo}</span>
         <span className="mt-1 block text-sm text-texto-suave">{descripcion}</span>
       </span>
     </>
   );
 
   return (
-    <section aria-label={titulo} className="flex flex-col rounded-3xl border border-convive/30 bg-white/90 p-4 shadow-sm md:p-5">
+    <section aria-label={titulo} className="flex flex-col rounded-3xl border border-turquesa/30 bg-white/90 p-4 shadow-sm md:p-5">
       <button
         type="button"
         onClick={() => setAbierta((a) => !a)}
         aria-expanded={abierta}
         aria-controls={idLista}
-        className="flex w-full items-center gap-3 rounded-2xl text-left focus-visible:ring-2 focus-visible:ring-convive md:hidden"
+        className="flex w-full items-center gap-3 rounded-2xl text-left focus-visible:ring-2 focus-visible:ring-turquesa md:hidden"
       >
         {encabezado}
-        <ChevronDown size={22} aria-hidden="true" className={`shrink-0 text-convive-oscuro transition ${abierta ? "rotate-180" : ""}`} />
+        <ChevronDown size={22} aria-hidden="true" className={`shrink-0 text-turquesa-oscuro transition ${abierta ? "rotate-180" : ""}`} />
       </button>
       <h2 className="hidden items-center gap-3 md:flex">{encabezado}</h2>
 
@@ -96,12 +96,12 @@ export function TarjetaAccesos({
               <li key={a.texto}>
                 <Link
                   href={a.href!}
-                  className="flex min-h-12 items-center gap-3 rounded-2xl bg-convive-suave/60 px-4 py-2 font-semibold text-texto hover:bg-convive-suave focus-visible:ring-2 focus-visible:ring-convive"
+                  className="flex min-h-12 items-center gap-3 rounded-2xl bg-turquesa-suave/60 px-4 py-2 font-semibold text-texto hover:bg-turquesa-suave focus-visible:ring-2 focus-visible:ring-turquesa"
                 >
-                  <I size={20} aria-hidden="true" className="shrink-0 text-convive-oscuro" />
+                  <I size={20} aria-hidden="true" className="shrink-0 text-turquesa-oscuro" />
                   <span className="flex-1">{a.texto}</span>
                   {a.insignia && <span className="rounded-full bg-naranja px-2 py-0.5 text-xs font-bold whitespace-nowrap text-texto">{a.insignia}</span>}
-                  <ChevronRight size={20} aria-hidden="true" className="shrink-0 text-convive-oscuro" />
+                  <ChevronRight size={20} aria-hidden="true" className="shrink-0 text-turquesa-oscuro" />
                 </Link>
               </li>
             );

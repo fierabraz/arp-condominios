@@ -36,7 +36,7 @@ export function NavegacionResidente({ variante }: { variante: "lateral" | "infer
               href={enlace(e.href)}
               aria-current={activo ? "page" : undefined}
               className={`flex min-h-11 items-center gap-3 rounded-xl px-3 font-semibold ${
-                activo ? "bg-convive-suave text-convive-oscuro" : "text-texto hover:bg-white"
+                activo ? "bg-turquesa-suave text-turquesa-oscuro" : "text-texto hover:bg-white"
               }`}
             >
               <e.icono size={20} aria-hidden="true" /> {e.texto}
@@ -60,7 +60,7 @@ export function NavegacionResidente({ variante }: { variante: "lateral" | "infer
             href={enlace(e.href)}
             aria-current={activo ? "page" : undefined}
             className={`flex min-h-12 flex-col items-center justify-center gap-1 text-xs ${
-              activo ? "font-bold text-convive-oscuro" : "font-medium text-texto-suave"
+              activo ? "font-bold text-turquesa-oscuro" : "font-medium text-texto-suave"
             }`}
           >
             <e.icono size={22} aria-hidden="true" />
@@ -87,19 +87,19 @@ export function SelectorUnidad({ unidades, compacto = false }: { unidades: Opcio
   if (unidades.length <= 1) {
     return (
       <span className={`flex min-w-0 items-center gap-2 ${texto}`}>
-        {!compacto && <Building2 size={20} aria-hidden="true" className="shrink-0 text-convive-oscuro" />}
+        {!compacto && <Building2 size={20} aria-hidden="true" className="shrink-0 text-turquesa-oscuro" />}
         <span className="truncate">{nombre}</span>
       </span>
     );
   }
   return (
     <label className={`relative flex min-w-0 items-center gap-2 ${texto}`}>
-      {!compacto && <Building2 size={20} aria-hidden="true" className="shrink-0 text-convive-oscuro" />}
+      {!compacto && <Building2 size={20} aria-hidden="true" className="shrink-0 text-turquesa-oscuro" />}
       <span className="sr-only">Elegir unidad</span>
       <select
         value={elegida?.id ?? ""}
         onChange={(ev) => router.push(ev.target.value ? `${ruta}?unidad=${encodeURIComponent(ev.target.value)}` : ruta)}
-        className="min-h-11 min-w-0 max-w-full cursor-pointer appearance-none truncate rounded-xl bg-transparent py-1 pr-7 pl-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-convive"
+        className="min-h-11 min-w-0 max-w-full cursor-pointer appearance-none truncate rounded-xl bg-transparent py-1 pr-7 pl-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-turquesa"
       >
         <option value="">{comunidades.length === 1 ? `${comunidades[0]} · todas mis unidades` : "Todas mis unidades"}</option>
         {unidades.map((u) => (

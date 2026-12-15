@@ -41,7 +41,7 @@ const valoresDe = (f: FormData, campos: string[]) =>
 
 function respuesta(r: ResultadoRegistro, valores: Record<string, string>): EstadoForm {
   if (!r.ok) return { errores: r.errores, mensaje: r.mensaje, valores };
-  // Sin servicio de correo (o si falló), el enlace no llega: la persona debe pedirlo a Convive o a
+  // Sin servicio de correo (o si falló), el enlace no llega: la persona debe pedirlo a Ayllukuna o a
   // su administración. El enlace nunca se muestra aquí, porque eso saltaría la verificación.
   const sinCorreo = r.envio === "SIMULADO" || r.envio === "ERROR";
   return { ok: true, valores: { correo: r.correo, sinCorreo: sinCorreo ? "1" : "" } };

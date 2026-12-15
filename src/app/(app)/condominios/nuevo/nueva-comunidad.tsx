@@ -16,8 +16,8 @@ export function NuevaComunidad({ accion }: { accion: (estado: EstadoForm, formDa
   return (
     <form action={enviar} className="grid gap-5">
       <fieldset>
-        <legend className="mb-1 text-base font-bold text-convive-oscuro">¿Cómo está compuesta la comunidad?</legend>
-        <p className="mb-3 text-sm text-texto-suave">Elige una opción. Según tu elección, Convive te hará solo las preguntas que corresponden.</p>
+        <legend className="mb-1 text-base font-bold text-turquesa-oscuro">¿Cómo está compuesta la comunidad?</legend>
+        <p className="mb-3 text-sm text-texto-suave">Elige una opción. Según tu elección, Ayllukuna te hará solo las preguntas que corresponden.</p>
         <div className="grid gap-3 md:grid-cols-3">
           {(Object.keys(TIPOS_GENERADOR) as TipoGenerador[]).map((t, i) => {
             const Icono = ICONOS[t];
@@ -25,17 +25,17 @@ export function NuevaComunidad({ accion }: { accion: (estado: EstadoForm, formDa
             return (
               <label
                 key={t}
-                className={`flex cursor-pointer flex-col gap-3 rounded-2xl border p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-convive ${
-                  activo ? "border-marca bg-marca-suave ring-2 ring-marca/30" : "border-borde bg-white hover:border-convive"
+                className={`flex cursor-pointer flex-col gap-3 rounded-2xl border p-4 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-turquesa ${
+                  activo ? "border-marca bg-marca-suave ring-2 ring-marca/30" : "border-borde bg-white hover:border-turquesa"
                 }`}
               >
                 <input type="radio" name="tipo" value={t} checked={activo} onChange={() => setTipo(t)} className="sr-only" />
-                <span className={`flex size-12 items-center justify-center rounded-xl ${activo ? "bg-marca text-white" : "bg-convive-suave text-marca"}`}>
+                <span className={`flex size-12 items-center justify-center rounded-xl ${activo ? "bg-marca text-white" : "bg-turquesa-suave text-marca"}`}>
                   <Icono className="size-6" />
                 </span>
                 <span>
                   <span className="block text-xs font-bold text-texto-suave">{String.fromCharCode(65 + i)}.</span>
-                  <span className="block font-bold text-convive-oscuro">{TIPOS_GENERADOR[t].texto}</span>
+                  <span className="block font-bold text-turquesa-oscuro">{TIPOS_GENERADOR[t].texto}</span>
                   <span className="block text-sm text-texto-suave">{TIPOS_GENERADOR[t].ayuda}</span>
                 </span>
               </label>

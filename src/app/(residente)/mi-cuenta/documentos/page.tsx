@@ -20,7 +20,7 @@ export default async function DocumentosPage({ searchParams }: PageProps<"/mi-cu
       {rendiciones.length === 0 ? (
         <Vacio>Todavía no hay rendiciones. Aparecen cuando la administración cierra cada mes.</Vacio>
       ) : (
-        <ul className="sombra-convive divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-white">
+        <ul className="sombra-marca divide-y divide-borde overflow-hidden rounded-2xl border border-borde bg-white">
           {rendiciones.map((r) => (
             <li key={r.id}>
               <a
@@ -33,7 +33,7 @@ export default async function DocumentosPage({ searchParams }: PageProps<"/mi-cu
                   <span className="font-semibold">Rendición de {nombrePeriodo(r.anio, r.mes).toLowerCase()}</span>
                   {condominioIds.length > 1 && <span className="block text-sm text-texto-suave">{r.condominio.nombre}</span>}
                 </span>
-                <Download size={20} className="shrink-0 text-convive-oscuro" aria-label="Descargar PDF" />
+                <Download size={20} className="shrink-0 text-turquesa-oscuro" aria-label="Descargar PDF" />
               </a>
             </li>
           ))}

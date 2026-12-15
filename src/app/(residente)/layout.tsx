@@ -24,10 +24,10 @@ export default async function ResidenteLayout({ children }: LayoutProps<"/">) {
   const unidades = datos.todas.map((u) => ({ id: u.id, nombre: u.nombre, condominioNombre: u.condominioNombre }));
 
   return (
-    <div className="fondo-convive min-h-screen">
+    <div className="fondo-marca min-h-screen">
       <header className="sticky top-0 z-30 border-b border-borde bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 px-4 md:gap-5">
-          <Link href="/mi-cuenta" aria-label="Inicio" className="shrink-0 rounded-xl focus-visible:ring-2 focus-visible:ring-convive">
+          <Link href="/mi-cuenta" aria-label="Inicio" className="shrink-0 rounded-xl focus-visible:ring-2 focus-visible:ring-turquesa">
             <LogoResidente />
           </Link>
           <span aria-hidden="true" className="hidden h-8 w-px bg-borde md:block" />
@@ -51,14 +51,14 @@ export default async function ResidenteLayout({ children }: LayoutProps<"/">) {
             </Link>
             <details className="group relative">
               <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl px-2 hover:bg-fondo [&::-webkit-details-marker]:hidden">
-                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-convive-suave text-sm font-bold text-convive-oscuro">
+                <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-full bg-turquesa-suave text-sm font-bold text-turquesa-oscuro">
                   {iniciales(usuario.nombre)}
                 </span>
                 <span className="hidden max-w-40 truncate font-medium md:inline">{usuario.nombre}</span>
                 <span className="sr-only md:hidden">Mi cuenta de usuario</span>
                 <ChevronDown size={18} aria-hidden="true" className="hidden transition group-open:rotate-180 md:block" />
               </summary>
-              <div className="absolute right-0 mt-2 w-56 sombra-convive rounded-2xl border border-borde bg-white p-2 shadow-lg">
+              <div className="absolute right-0 mt-2 w-56 sombra-marca rounded-2xl border border-borde bg-white p-2 shadow-lg">
                 <p className="truncate px-3 py-2 text-sm text-texto-suave">{usuario.correo}</p>
                 <Link href="/mi-cuenta/perfil" className="flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold hover:bg-fondo">
                   <UserRound size={18} aria-hidden="true" /> Mi perfil

@@ -50,7 +50,7 @@ export function revisarCierre(d: {
   if (!d.emitido) bloqueos.push("Primero hay que emitir los avisos de cobro del mes.");
   if (d.anterioresSinCerrar.length) bloqueos.push(`Cierra antes los meses anteriores: ${d.anterioresSinCerrar.join(", ")}.`);
   if (d.movimientosSinConciliar) {
-    bloqueos.push(`Hay ${d.movimientosSinConciliar} movimiento(s) de la cartola del mes sin conciliar. Concílialos para que el banco cuadre con Convive.`);
+    bloqueos.push(`Hay ${d.movimientosSinConciliar} movimiento(s) de la cartola del mes sin conciliar. Concílialos para que el banco cuadre con Ayllukuna.`);
   }
   if (d.movimientosDelMes === 0) advertencias.push("No hay movimientos bancarios importados de este mes: el cierre no queda comparado con el banco.");
   if (d.transferenciasPendientes) {

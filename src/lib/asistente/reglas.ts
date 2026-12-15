@@ -1,4 +1,4 @@
-// IA-002 · Asistente de ayuda de Convive: reglas puras (sin base de datos ni red) para poder probarlas.
+// IA-002 · Asistente de ayuda de Ayllukuna: reglas puras (sin base de datos ni red) para poder probarlas.
 // Configuración por variables de entorno, límites de uso, limpieza de la conversación y costo estimado.
 
 /** Modelo por omisión. Se puede cambiar sin tocar el código con la variable ASISTENTE_MODELO. */

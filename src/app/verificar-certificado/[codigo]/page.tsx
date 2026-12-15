@@ -18,7 +18,7 @@ export default async function VerificarCertificadoPage({ params }: PageProps<"/v
   return (
     <PantallaIngreso publico="residentes" titulo={`Certificado ${formatoFolioCertificado(c.folio)}`} descripcion={c.comunidad}>
       <p className="mb-3 flex items-center gap-2 font-semibold text-exito">
-        <ShieldCheck size={20} aria-hidden="true" /> Certificado auténtico emitido por Convive
+        <ShieldCheck size={20} aria-hidden="true" /> Certificado auténtico emitido por Ayllukuna
       </p>
       <dl className="mb-4 grid grid-cols-2 gap-x-3 gap-y-1 text-sm">
         <dt className="text-texto-suave">Unidad</dt>

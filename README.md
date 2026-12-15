@@ -1,4 +1,4 @@
-# Convive (ERP de condominios)
+# Ayllukuna (ERP de condominios)
 
 Sistema web para que administradoras de edificios y condominios gestionen sus comunidades y cobren gastos comunes. Cada administradora tiene su propio espacio con sus datos separados, así que un mismo sistema sirve a muchos clientes.
 
@@ -33,7 +33,7 @@ Los avisos de cobro, las invitaciones a residentes y los enlaces para recuperar 
 2. **Resend** (100 al día gratis, exige verificar un dominio propio): `RESEND_API_KEY`.
 3. **Cualquier servidor SMTP**: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`.
 
-En todos los casos, `CORREO_REMITENTE` es el remitente (`Convive <avisos@tudominio.cl>` o solo el correo) y tiene que estar verificado en el servicio. `CORREO_RESPONDER_A` es opcional: a dónde llegan las respuestas. `SMTP_FROM` se sigue aceptando como remitente.
+En todos los casos, `CORREO_REMITENTE` es el remitente (`Ayllukuna <avisos@tudominio.cl>` o solo el correo) y tiene que estar verificado en el servicio. `CORREO_RESPONDER_A` es opcional: a dónde llegan las respuestas. `SMTP_FROM` se sigue aceptando como remitente.
 
 Mientras no haya ninguno, el sistema funciona en modo de prueba: no envía nada y guarda una copia de cada correo en la carpeta `correos-simulados/`. La cuenta de plataforma ve el servicio activo y puede mandar un correo de prueba en **Correo** (`/plataforma/correo`).
 

@@ -133,7 +133,7 @@ export default async function ConciliacionPage({ params, searchParams }: PagePro
                   <Link
                     href={`${base}?cuenta=${c.id}`}
                     aria-current={elegida ? "true" : undefined}
-                    className={`flex h-full items-start gap-3 rounded-2xl border p-4 transition ${elegida ? "border-marca bg-marca-suave ring-2 ring-convive/30" : "border-borde bg-white hover:border-convive"}`}
+                    className={`flex h-full items-start gap-3 rounded-2xl border p-4 transition ${elegida ? "border-marca bg-marca-suave ring-2 ring-turquesa/30" : "border-borde bg-white hover:border-turquesa"}`}
                   >
                     <Landmark size={24} className="mt-0.5 shrink-0 text-marca" aria-hidden="true" />
                     <span className="min-w-0">
@@ -215,7 +215,7 @@ async function DetalleCuenta({
           <p className="mt-4 flex items-start gap-2 text-xs text-texto-suave">
             <ShieldCheck size={16} className="mt-0.5 shrink-0 text-marca" aria-hidden="true" />
             <span>
-              El archivo no se guarda: Convive lee solo los valores de las celdas (no ejecuta fórmulas, macros ni conexiones) y conserva su
+              El archivo no se guarda: Ayllukuna lee solo los valores de las celdas (no ejecuta fórmulas, macros ni conexiones) y conserva su
               huella digital para demostrar de qué archivo salió cada movimiento. Nada se envía a otros servicios.
             </span>
           </p>
@@ -229,9 +229,9 @@ async function DetalleCuenta({
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {(Object.keys(ESTADOS_CONCILIACION) as EstadoConciliacion[]).map((e) => (
             <li key={e}>
-              <Link href={`${base}/movimientos?cuenta=${cuenta.id}&estado=${e}`} className="block rounded-xl border border-borde bg-white p-3 hover:border-convive">
+              <Link href={`${base}/movimientos?cuenta=${cuenta.id}&estado=${e}`} className="block rounded-xl border border-borde bg-white p-3 hover:border-turquesa">
                 <span className="block text-xs text-texto-suave">{ESTADOS_CONCILIACION[e].texto}</span>
-                <span className="text-2xl font-bold text-convive-oscuro">{conteo(e)}</span>
+                <span className="text-2xl font-bold text-turquesa-oscuro">{conteo(e)}</span>
               </Link>
             </li>
           ))}

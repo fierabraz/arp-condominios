@@ -12,7 +12,7 @@ import { conUnidad } from "../../../datos-residente";
 import { avisoDeUnidad, cuentaDeUnidad, unidadAPagar } from "../datos";
 
 // PAG-001 · Botón «Pagar» (primera etapa): datos de la cuenta de la comunidad para transferir
-// desde el banco del residente. Convive no ejecuta ni recibe la transferencia.
+// desde el banco del residente. Ayllukuna no ejecuta ni recibe la transferencia.
 
 export default async function TransferirPage({ searchParams }: PageProps<"/mi-cuenta/pagar/transferir">) {
   const usuario = await requirePermiso("portal.residente");
@@ -45,8 +45,8 @@ export default async function TransferirPage({ searchParams }: PageProps<"/mi-cu
             <Info size={20} aria-hidden="true" className="text-alerta" /> Datos para transferir no disponibles
           </p>
           <p className="text-sm">
-            Tu comunidad todavía no tiene publicados y verificados en Convive los datos de su cuenta bancaria. Consulta a tu
-            administración cómo pagar. Por seguridad, Convive no muestra datos incompletos.
+            Tu comunidad todavía no tiene publicados y verificados en Ayllukuna los datos de su cuenta bancaria. Consulta a tu
+            administración cómo pagar. Por seguridad, Ayllukuna no muestra datos incompletos.
           </p>
         </Card>
       ) : (
@@ -74,12 +74,12 @@ export default async function TransferirPage({ searchParams }: PageProps<"/mi-cu
             </dl>
           </Card>
           <div className="space-y-4">
-            <Card className="bg-convive-suave/60">
+            <Card className="bg-turquesa-suave/60">
               <dl className="space-y-3">
                 <div className="flex items-center justify-between gap-3">
                   <div>
                     <dt className="text-xs text-texto-suave">Monto adeudado</dt>
-                    <dd className="text-2xl font-bold tabular-nums text-convive-oscuro">{formatoMoneda(monto, moneda)}</dd>
+                    <dd className="text-2xl font-bold tabular-nums text-turquesa-oscuro">{formatoMoneda(monto, moneda)}</dd>
                   </div>
                   {monto > 0 && <BotonCopiar valor={String(Math.round(monto))} etiqueta="monto" />}
                 </div>
@@ -101,10 +101,10 @@ export default async function TransferirPage({ searchParams }: PageProps<"/mi-cu
               <ol className="list-decimal space-y-1 pl-5 text-sm">
                 <li>Entra a tu banco y haz la transferencia con estos datos.</li>
                 <li>Escribe la referencia sugerida en el comentario.</li>
-                <li>Vuelve a Convive y pulsa «Ya realicé la transferencia».</li>
+                <li>Vuelve a Ayllukuna y pulsa «Ya realicé la transferencia».</li>
               </ol>
               <p className="mt-3 text-xs text-texto-suave">
-                Convive no realiza ni recibe el pago: solo te muestra los datos de tu comunidad.
+                Ayllukuna no realiza ni recibe el pago: solo te muestra los datos de tu comunidad.
               </p>
               <BotonLink href={informar} className="mt-4 w-full">
                 <Send size={18} aria-hidden="true" /> Ya realicé la transferencia

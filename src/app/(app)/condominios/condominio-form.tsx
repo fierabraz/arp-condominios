@@ -46,7 +46,7 @@ function Grupo({ titulo, descripcion, children }: { titulo: string; descripcion?
   return (
     <fieldset className="grid gap-4 border-t border-borde pt-5 first:border-t-0 first:pt-0 sm:col-span-2 sm:grid-cols-2">
       <legend className="mb-1 sm:col-span-2">
-        <span className="block text-base font-bold text-convive-oscuro">{titulo}</span>
+        <span className="block text-base font-bold text-turquesa-oscuro">{titulo}</span>
         {descripcion && <span className="block text-sm text-texto-suave">{descripcion}</span>}
       </legend>
       {children}
@@ -55,7 +55,7 @@ function Grupo({ titulo, descripcion, children }: { titulo: string; descripcion?
 }
 
 const textarea =
-  "min-h-24 w-full rounded-xl border border-borde bg-white px-3 py-2 text-base focus:border-convive focus:outline-none focus:ring-2 focus:ring-convive/25 md:text-sm";
+  "min-h-24 w-full rounded-xl border border-borde bg-white px-3 py-2 text-base focus:border-turquesa focus:outline-none focus:ring-2 focus:ring-turquesa/25 md:text-sm";
 
 export function CondominioForm({
   accion,
@@ -130,7 +130,7 @@ export function CondominioForm({
       </Grupo>
 
       <Grupo titulo="Antecedentes administrativos" descripcion="Lo que tengas a mano; se puede completar después.">
-        <Campo etiqueta="Fecha de incorporación a Convive" error={e.fechaIncorporacion}>
+        <Campo etiqueta="Fecha de incorporación a Ayllukuna" error={e.fechaIncorporacion}>
           <Input name="fechaIncorporacion" type="date" defaultValue={valores.fechaIncorporacion ?? ""} />
         </Campo>
         <Campo etiqueta="Cantidad total de unidades" error={e.totalUnidades}>

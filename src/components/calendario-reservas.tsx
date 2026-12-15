@@ -50,15 +50,15 @@ export function CalendarioReservas({
     <div>
       <div className="mb-3 flex items-center justify-between gap-2">
         {hrefMesAnterior ? (
-          <Link href={hrefMesAnterior} scroll={false} className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-borde bg-white hover:bg-convive-suave" aria-label="Mes anterior">
+          <Link href={hrefMesAnterior} scroll={false} className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-borde bg-white hover:bg-turquesa-suave" aria-label="Mes anterior">
             <ChevronLeft size={20} aria-hidden="true" />
           </Link>
         ) : (
           <span className="min-w-11" />
         )}
-        <h3 className="text-lg font-bold text-convive-oscuro">{nombrePeriodo(anio, mes)}</h3>
+        <h3 className="text-lg font-bold text-turquesa-oscuro">{nombrePeriodo(anio, mes)}</h3>
         {hrefMesSiguiente ? (
-          <Link href={hrefMesSiguiente} scroll={false} className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-borde bg-white hover:bg-convive-suave" aria-label="Mes siguiente">
+          <Link href={hrefMesSiguiente} scroll={false} className="flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-borde bg-white hover:bg-turquesa-suave" aria-label="Mes siguiente">
             <ChevronRight size={20} aria-hidden="true" />
           </Link>
         ) : (
@@ -82,7 +82,7 @@ export function CalendarioReservas({
                 if (!d) return <td key={j} />;
                 const etiqueta = d.estado === "parcial" ? textoParcial(d) : TEXTO_ESTADO_DIA[d.estado];
                 const clases = `flex aspect-square min-h-11 w-full flex-col items-center justify-center rounded-xl border text-sm font-bold ${ESTILO[d.estado]} ${
-                  d.dia === elegido ? "ring-2 ring-convive-oscuro ring-offset-1" : ""
+                  d.dia === elegido ? "ring-2 ring-turquesa-oscuro ring-offset-1" : ""
                 } ${d.hoy ? "underline decoration-2 underline-offset-4" : ""}`;
                 const abrible = d.estado === "libre" || d.estado === "parcial" || (abrirOcupados && d.estado === "ocupado");
                 return (

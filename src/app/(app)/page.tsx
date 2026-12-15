@@ -54,7 +54,7 @@ export default async function InicioPage() {
 
       <section aria-labelledby="mis-propiedades" className="mt-8">
         <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
-          <h2 id="mis-propiedades" className="text-xl font-bold text-convive-oscuro">
+          <h2 id="mis-propiedades" className="text-xl font-bold text-turquesa-oscuro">
             {principal ? "Mis propiedades" : "Propiedades asignadas"}
           </h2>
           {principal && <BotonLink href="/condominios/nuevo">Nueva comunidad</BotonLink>}

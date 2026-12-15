@@ -22,7 +22,7 @@ export default async function PruebaPage({ params }: PageProps<"/condominios/[id
   });
   const paso = (n: number, texto: React.ReactNode) => (
     <li className="flex gap-3">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-convive-suave text-sm font-bold text-convive-oscuro">{n}</span>
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-turquesa-suave text-sm font-bold text-turquesa-oscuro">{n}</span>
       <span className="pt-0.5">{texto}</span>
     </li>
   );
@@ -54,11 +54,11 @@ export default async function PruebaPage({ params }: PageProps<"/condominios/[id
             {paso(3, <>Pulsa <strong>Ya realicé la transferencia</strong> e informa <strong>$50.000</strong> con la fecha de hoy.</>)}
             {paso(4, <>Verás «Pago pendiente de verificación» y la deuda sigue en $105.000. Sal de la cuenta, vuelve a entrar: sigue igual.</>)}
             {paso(5, <>Como administración: en {enlace(`${base}/conciliacion`, "Conciliación bancaria")} carga la <strong>cartola 1</strong>. La transferencia sigue pendiente (no aparece en la cartola).</>)}
-            {paso(6, <>Carga la <strong>cartola 2</strong>. Convive dice que 5 movimientos ya estaban registrados y agrega solo 1 nuevo: el de $50.000.</>)}
+            {paso(6, <>Carga la <strong>cartola 2</strong>. Ayllukuna dice que 5 movimientos ya estaban registrados y agrega solo 1 nuevo: el de $50.000.</>)}
             {paso(7, <>En {enlace(`${base}/transferencias`, "Transferencias informadas")} abre la de $50.000, elige el movimiento sugerido, revisa qué aviso paga y confirma.</>)}
             {paso(8, <>Como residente: la deuda ahora es $55.000 y la transferencia dice «Verificado y conciliado». En {enlace(`${base}/pagos`, "Recaudación")} hay un solo pago de $50.000.</>)}
             {paso(9, <>Vuelve a cargar la cartola 2: no se agrega nada (ya estaba importada) y no aparece otro pago.</>)}
-            {paso(10, <>Otros casos: en {enlace(`${base}/conciliacion/movimientos?tipo=abono`, "Movimientos")} concilia el abono de la unidad 102 (Convive la sugiere), registra los intereses como «otro ingreso», y prueba «Reversar este pago» en la transferencia.</>)}
+            {paso(10, <>Otros casos: en {enlace(`${base}/conciliacion/movimientos?tipo=abono`, "Movimientos")} concilia el abono de la unidad 102 (Ayllukuna la sugiere), registra los intereses como «otro ingreso», y prueba «Reversar este pago» en la transferencia.</>)}
           </ol>
         </Card>
         <div className="space-y-6">

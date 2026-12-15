@@ -547,7 +547,7 @@ export function validarPlan(plan: Plan): string[] {
   return errores;
 }
 
-// ── Comparación con lo que ya existe en Convive ────────────────────────────
+// ── Comparación con lo que ya existe en Ayllukuna ────────────────────────────
 
 export type Existentes = {
   agrupaciones: { id: string; tipo: TipoAgrupacion; nombre: string; padreId: string | null }[];
@@ -663,7 +663,7 @@ export function comparar(plan: Plan, ex: Existentes, registros: Registros): Comp
   ].filter((n) => ocupados.has(n.toLowerCase()));
   if (choques.length) {
     res.errores.push(
-      `Ya existen en Convive unidades con los números ${choques.slice(0, 8).join(", ")}${choques.length > 8 ? "…" : ""} que el plan no reconoce como suyas. Cambia la numeración o corrige esas unidades en Unidades.`,
+      `Ya existen en Ayllukuna unidades con los números ${choques.slice(0, 8).join(", ")}${choques.length > 8 ? "…" : ""} que el plan no reconoce como suyas. Cambia la numeración o corrige esas unidades en Unidades.`,
     );
   }
   const ocupE = new Set(res.fuera.espacios.map((e) => `${e.clase}:${e.codigo.toLowerCase()}`));

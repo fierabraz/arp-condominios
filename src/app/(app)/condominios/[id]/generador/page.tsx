@@ -28,7 +28,7 @@ export default async function GeneradorPage({ params, searchParams }: PageProps<
       </nav>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-convive-oscuro md:text-[2rem]">Generador visual</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-turquesa-oscuro md:text-[2rem]">Generador visual</h1>
           <p className="mt-1 flex flex-wrap items-center gap-2 text-sm text-texto-suave">
             {condominio.nombre}
             <Insignia tono={TONO_ESTADO[condominio.estado]}>{ESTADOS[condominio.estado].texto}</Insignia>

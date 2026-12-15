@@ -102,7 +102,7 @@ export function ListaUnidades({ unidades, base, editable }: { unidades: FilaUnid
                   </span>
                 </>
               );
-              const clase = "flex flex-col gap-1.5 sombra-convive rounded-2xl border border-borde bg-white p-4";
+              const clase = "flex flex-col gap-1.5 sombra-marca rounded-2xl border border-borde bg-white p-4";
               return (
                 <li key={u.id}>
                   {editable ? (

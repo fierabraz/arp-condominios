@@ -73,7 +73,7 @@ export function VotacionForm({
                   type="button"
                   onClick={() => setOpciones(opciones.filter((x) => x.id !== o.id))}
                   aria-label={`Quitar opción ${i + 1}`}
-                  className="rounded p-1.5 text-texto-suave hover:bg-convive-suave/70"
+                  className="rounded p-1.5 text-texto-suave hover:bg-turquesa-suave/70"
                 >
                   <X size={16} />
                 </button>

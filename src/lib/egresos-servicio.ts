@@ -241,7 +241,7 @@ export async function asegurarFondoReserva(condominioId: string, administradoraI
   return db.fondo.upsert({
     where: { condominioId_nombre: { condominioId, nombre: "Fondo de reserva" } },
     update: {},
-    create: { administradoraId, condominioId, nombre: "Fondo de reserva", tipo: "RESERVA", creadoPor: "Convive" },
+    create: { administradoraId, condominioId, nombre: "Fondo de reserva", tipo: "RESERVA", creadoPor: "Ayllukuna" },
   });
 }
 

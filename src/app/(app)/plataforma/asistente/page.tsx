@@ -95,12 +95,12 @@ export default async function AsistentePlataformaPage() {
           <dl className="grid grid-cols-2 gap-4 text-sm">
             <div>
               <dt className="text-texto-suave">Preguntas hoy</dt>
-              <dd className="mt-1 text-2xl font-bold text-convive-oscuro">{miles(hoyR.consultas)}</dd>
+              <dd className="mt-1 text-2xl font-bold text-turquesa-oscuro">{miles(hoyR.consultas)}</dd>
               <dd className="text-texto-suave">≈ {dolares(hoyR.costo)}</dd>
             </div>
             <div>
               <dt className="text-texto-suave">Preguntas este mes</dt>
-              <dd className="mt-1 text-2xl font-bold text-convive-oscuro">{miles(mesR.consultas)}</dd>
+              <dd className="mt-1 text-2xl font-bold text-turquesa-oscuro">{miles(mesR.consultas)}</dd>
               <dd className="text-texto-suave">≈ {dolares(mesR.costo)}</dd>
             </div>
             <div>
@@ -117,7 +117,7 @@ export default async function AsistentePlataformaPage() {
           </p>
         </Card>
       </div>
-      <h2 className="mt-8 mb-3 text-xl font-bold text-convive-oscuro">Uso por administradora este mes</h2>
+      <h2 className="mt-8 mb-3 text-xl font-bold text-turquesa-oscuro">Uso por administradora este mes</h2>
       {filas.length === 0 ? (
         <Vacio>Todavía nadie ha usado el asistente este mes.</Vacio>
       ) : (

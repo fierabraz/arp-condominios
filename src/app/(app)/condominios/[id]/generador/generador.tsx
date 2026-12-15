@@ -105,7 +105,7 @@ export function Generador({ condominioId, financiera, editable, inicial, registr
     if (tipo === r.tipo) return;
     if (comp.reutilizar.unidades > 0 || generadoEn) {
       const ok = window.confirm(
-        `Esta comunidad ya tiene ${comp.reutilizar.unidades + comp.fuera.unidades.length} unidades en Convive. Cambiar el tipo no borra nada: las unidades que no correspondan quedarán "fuera del plan" y se conservan con su historial. ¿Cambiar el tipo?`,
+        `Esta comunidad ya tiene ${comp.reutilizar.unidades + comp.fuera.unidades.length} unidades en Ayllukuna. Cambiar el tipo no borra nada: las unidades que no correspondan quedarán "fuera del plan" y se conservan con su historial. ¿Cambiar el tipo?`,
       );
       if (!ok) return;
     }
@@ -156,7 +156,7 @@ export function Generador({ condominioId, financiera, editable, inicial, registr
       <div className="order-1 min-w-0 lg:order-2">
         <div className="lg:sticky lg:top-4">
           <div className="mb-2 flex flex-wrap items-center gap-2 text-sm">
-            <span className="font-semibold text-convive-oscuro">Vista en planta</span>
+            <span className="font-semibold text-turquesa-oscuro">Vista en planta</span>
             <span className="text-texto-suave">
               {[
                 resumen.torres && `${resumen.torres} ${resumen.torres === 1 ? "torre" : "torres"}`,
@@ -224,7 +224,7 @@ export function Generador({ condominioId, financiera, editable, inicial, registr
               onClick={() => setPaso(i)}
               aria-current={paso === i ? "step" : undefined}
               className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold disabled:opacity-40 ${
-                paso === i ? "border-marca bg-marca text-white" : "border-borde bg-white text-convive-oscuro hover:border-convive"
+                paso === i ? "border-marca bg-marca text-white" : "border-borde bg-white text-turquesa-oscuro hover:border-turquesa"
               }`}
             >
               {i + 1}. {p}
@@ -232,7 +232,7 @@ export function Generador({ condominioId, financiera, editable, inicial, registr
           ))}
         </nav>
 
-        <div className="sombra-convive rounded-2xl border border-borde bg-white p-5">
+        <div className="sombra-marca rounded-2xl border border-borde bg-white p-5">
           <fieldset disabled={!editable} className="grid gap-5">
             {paso === 0 && <PasoTipo r={r} elegir={elegirTipo} />}
             {paso === 1 && <PasoEstructura r={r} cambiar={cambiar} />}
@@ -297,7 +297,7 @@ export function Generador({ condominioId, financiera, editable, inicial, registr
 function Pregunta({ titulo, ayuda, children }: { titulo: string; ayuda?: string; children: ReactNode }) {
   return (
     <div>
-      <p className="font-semibold text-convive-oscuro">{titulo}</p>
+      <p className="font-semibold text-turquesa-oscuro">{titulo}</p>
       {ayuda && <p className="mb-2 text-xs text-texto-suave">{ayuda}</p>}
       <div className={ayuda ? "" : "mt-2"}>{children}</div>
     </div>
@@ -340,7 +340,7 @@ function Numero({
           if (e.target.value !== "" && Number.isFinite(n)) onCambio(Math.min(max, Math.max(min, Math.trunc(n))));
         }}
         onBlur={() => setTexto(String(valor))}
-        className={`min-h-11 rounded-xl border border-borde bg-white px-3 text-base text-texto focus:border-convive focus:outline-none focus:ring-2 focus:ring-convive/25 md:text-sm ${ancho}`}
+        className={`min-h-11 rounded-xl border border-borde bg-white px-3 text-base text-texto focus:border-turquesa focus:outline-none focus:ring-2 focus:ring-turquesa/25 md:text-sm ${ancho}`}
       />
     </label>
   );
@@ -355,7 +355,7 @@ function Texto({ valor, onCambio, etiqueta, ancho = "w-28", max = 40, placeholde
         maxLength={max}
         placeholder={placeholder}
         onChange={(e) => onCambio(e.target.value)}
-        className={`min-h-11 rounded-xl border border-borde bg-white px-3 text-base text-texto focus:border-convive focus:outline-none focus:ring-2 focus:ring-convive/25 md:text-sm ${ancho}`}
+        className={`min-h-11 rounded-xl border border-borde bg-white px-3 text-base text-texto focus:border-turquesa focus:outline-none focus:ring-2 focus:ring-turquesa/25 md:text-sm ${ancho}`}
       />
     </label>
   );
@@ -372,7 +372,7 @@ function Opciones<T extends string>({ valor, opciones, onCambio }: { valor: T; o
           aria-checked={valor === o.valor}
           onClick={() => onCambio(o.valor)}
           className={`min-h-11 rounded-xl border px-3 py-2 text-left text-sm ${
-            valor === o.valor ? "border-marca bg-marca-suave font-semibold text-marca" : "border-borde bg-white text-texto hover:border-convive"
+            valor === o.valor ? "border-marca bg-marca-suave font-semibold text-marca" : "border-borde bg-white text-texto hover:border-turquesa"
           }`}
         >
           {o.texto}
@@ -400,14 +400,14 @@ function PasoTipo({ r, elegir }: { r: Respuestas; elegir: (t: TipoGenerador) => 
               onClick={() => elegir(t)}
               aria-pressed={activo}
               className={`flex items-center gap-4 rounded-2xl border p-4 text-left transition ${
-                activo ? "border-marca bg-marca-suave ring-2 ring-marca/30" : "border-borde bg-white hover:border-convive"
+                activo ? "border-marca bg-marca-suave ring-2 ring-marca/30" : "border-borde bg-white hover:border-turquesa"
               }`}
             >
-              <span className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${activo ? "bg-marca text-white" : "bg-convive-suave text-marca"}`}>
+              <span className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${activo ? "bg-marca text-white" : "bg-turquesa-suave text-marca"}`}>
                 <Icono className="size-6" />
               </span>
               <span>
-                <span className="block font-bold text-convive-oscuro">{TIPOS_GENERADOR[t].texto}</span>
+                <span className="block font-bold text-turquesa-oscuro">{TIPOS_GENERADOR[t].texto}</span>
                 <span className="block text-sm text-texto-suave">{TIPOS_GENERADOR[t].ayuda}</span>
               </span>
             </button>
@@ -423,7 +423,7 @@ function PasoEstructura({ r, cambiar }: { r: Respuestas; cambiar: Cambiar }) {
   const edificios = r.tipo === "EDIFICIOS" || r.tipo === "MIXTA";
   return (
     <>
-      <h2 className="text-lg font-bold text-convive-oscuro">Grupo A · Estructura general</h2>
+      <h2 className="text-lg font-bold text-turquesa-oscuro">Grupo A · Estructura general</h2>
       {casas && <EstructuraCasas r={r} cambiar={cambiar} />}
       {casas && edificios && <hr className="border-borde" />}
       {edificios && <EstructuraEdificios r={r} cambiar={cambiar} />}
@@ -529,7 +529,7 @@ function EstructuraEdificios({ r, cambiar }: { r: Respuestas; cambiar: Cambiar }
         </Pregunta>
       )}
       <div className="grid gap-2">
-        <p className="text-sm font-semibold text-convive-oscuro">{e.iguales ? "Nombre de cada torre y excepciones" : "Cada torre"}</p>
+        <p className="text-sm font-semibold text-turquesa-oscuro">{e.iguales ? "Nombre de cada torre y excepciones" : "Cada torre"}</p>
         {e.torres.map((t, i) => (
           <details key={i} className="rounded-xl bg-fondo p-2" open={!e.iguales && e.torres.length <= 3}>
             <summary className="cursor-pointer text-sm font-semibold">
@@ -585,7 +585,7 @@ function PasoNumeracion({ r, cambiar, plan }: { r: Respuestas; cambiar: Cambiar;
   const ne = r.edificios.numeracion;
   return (
     <>
-      <h2 className="text-lg font-bold text-convive-oscuro">Grupo B · Numeración automática</h2>
+      <h2 className="text-lg font-bold text-turquesa-oscuro">Grupo B · Numeración automática</h2>
       <p className="-mt-3 text-xs text-texto-suave">
         El número visible se puede cambiar después sin perder el historial: cada unidad tiene además un identificador interno permanente.
       </p>
@@ -678,7 +678,7 @@ function PasoNumeracion({ r, cambiar, plan }: { r: Respuestas; cambiar: Cambiar;
 
 function Vista({ children }: { children: ReactNode }) {
   return (
-    <div className="rounded-xl border border-dashed border-convive/50 bg-convive-suave/50 p-3">
+    <div className="rounded-xl border border-dashed border-turquesa/50 bg-turquesa-suave/50 p-3">
       <p className="mb-1 text-xs font-bold uppercase tracking-wide text-marca">Vista previa</p>
       <ul className="grid gap-1 text-sm">{children}</ul>
     </div>
@@ -730,7 +730,7 @@ function PasoEspacios({ r, cambiar }: { r: Respuestas; cambiar: Cambiar }) {
   ];
   return (
     <>
-      <h2 className="text-lg font-bold text-convive-oscuro">Grupo C · Estacionamientos y bodegas</h2>
+      <h2 className="text-lg font-bold text-turquesa-oscuro">Grupo C · Estacionamientos y bodegas</h2>
       <BloqueEspacios titulo={`¿Los ${unidad}s tienen estacionamiento?`} clase="ESTACIONAMIENTO" unidad={unidad} resp={r.estacionamientos} actualizar={(f) => cambiar((x) => (f(x.estacionamientos), x))} />
       <hr className="border-borde" />
       <BloqueEspacios titulo={`¿Los ${unidad}s tienen bodega?`} clase="BODEGA" unidad={unidad} resp={r.bodegas} actualizar={(f) => cambiar((x) => (f(x.bodegas), x))} />
@@ -752,7 +752,7 @@ function PasoEspacios({ r, cambiar }: { r: Respuestas; cambiar: Cambiar }) {
 function PasoInstalaciones({ r, cambiar }: { r: Respuestas; cambiar: Cambiar }) {
   return (
     <>
-      <h2 className="text-lg font-bold text-convive-oscuro">Espacios comunes e instalaciones</h2>
+      <h2 className="text-lg font-bold text-turquesa-oscuro">Espacios comunes e instalaciones</h2>
       <p className="-mt-3 text-xs text-texto-suave">
         Marca lo que tiene la comunidad. Cada uno queda como un registro en Estructura física; sus antecedentes técnicos se completan después. Los estacionamientos de visitas están en el paso anterior.
       </p>
@@ -823,7 +823,7 @@ function PasoRevisar({
   );
   return (
     <div className="grid gap-4">
-      <h2 className="text-lg font-bold text-convive-oscuro">Revisar y crear</h2>
+      <h2 className="text-lg font-bold text-turquesa-oscuro">Revisar y crear</h2>
       <table className="w-full text-sm">
         <thead className="text-xs text-texto-suave">
           <tr>
@@ -938,7 +938,7 @@ function PasoRevisar({
       {porCrear + porCambiar === 0 && plan.unidades.length > 0 && (
         <p className="text-sm text-exito">
           <Check className="mr-1 inline size-4" />
-          Todo lo del plan ya existe en Convive. Volver a confirmar no duplica nada.
+          Todo lo del plan ya existe en Ayllukuna. Volver a confirmar no duplica nada.
         </p>
       )}
     </div>
@@ -1027,12 +1027,12 @@ function Ficha({
   const deptosPiso = torre ? plan.unidades.filter((u) => u.grupo === clave && u.piso === piso) : [];
 
   return (
-    <div className="sombra-convive mt-3 rounded-2xl border border-borde bg-white p-4">
+    <div className="sombra-marca mt-3 rounded-2xl border border-borde bg-white p-4">
       <div className="flex items-start justify-between gap-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-texto-suave">{titulo}</p>
-          <p className="text-lg font-bold text-convive-oscuro">{etiqueta}</p>
-          <p className="mt-0.5">{id ? <Insignia tono="exito">Creado en Convive</Insignia> : <Insignia tono="alerta">Propuesto: aún no se crea</Insignia>}</p>
+          <p className="text-lg font-bold text-turquesa-oscuro">{etiqueta}</p>
+          <p className="mt-0.5">{id ? <Insignia tono="exito">Creado en Ayllukuna</Insignia> : <Insignia tono="alerta">Propuesto: aún no se crea</Insignia>}</p>
         </div>
         <button type="button" onClick={onCerrar} className="text-sm text-texto-suave underline">
           Cerrar

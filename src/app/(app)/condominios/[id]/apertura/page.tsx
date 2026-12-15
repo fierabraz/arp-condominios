@@ -137,7 +137,7 @@ export default async function AperturaPage({ params }: PageProps<"/condominios/[
         </div>
         {ap && (
           <p className="mb-4 text-sm text-texto-suave">
-            Corte el {formatoFecha(ap.apertura.fechaCorte)}: Convive registra desde el{" "}
+            Corte el {formatoFecha(ap.apertura.fechaCorte)}: Ayllukuna registra desde el{" "}
             {formatoFecha(new Date(ap.apertura.fechaCorte.getTime() + 86_400_000))}. Preparada por {ap.apertura.preparadoPor}.
           </p>
         )}
@@ -188,9 +188,9 @@ export default async function AperturaPage({ params }: PageProps<"/condominios/[
               ["Bancos y caja (ajustado)", $(r.bancos.ajustado), `Cartola: ${$(r.bancos.cartola)}`],
               ["Diferencia banco − fondos", $(r.cuadre.diferencia), r.cuadre.nivel === "cuadra" ? "Cuadra" : r.cuadre.nivel === "menor" ? "Menor al umbral" : "Mayor al umbral"],
             ].map(([t, v, s]) => (
-              <div key={t} className="sombra-convive rounded-2xl border border-borde bg-white p-4">
+              <div key={t} className="sombra-marca rounded-2xl border border-borde bg-white p-4">
                 <p className="text-sm text-texto-suave">{t}</p>
-                <p className="mt-1 text-xl font-bold text-convive-oscuro">{v}</p>
+                <p className="mt-1 text-xl font-bold text-turquesa-oscuro">{v}</p>
                 <p className="text-xs text-texto-suave">{s}</p>
               </div>
             ))}
@@ -257,7 +257,7 @@ export default async function AperturaPage({ params }: PageProps<"/condominios/[
         </section>
 
         {/* ── Deudas ── */}
-        <Seccion id="deudas" titulo="Deudas por unidad" ayuda="Desglosadas por mes y concepto. El total de cada unidad lo calcula Convive; nunca se registra como una deuda más.">
+        <Seccion id="deudas" titulo="Deudas por unidad" ayuda="Desglosadas por mes y concepto. El total de cada unidad lo calcula Ayllukuna; nunca se registra como una deuda más.">
           {apertura.deudas.length === 0 ? (
             <Vacio>Aún no hay deudas registradas.</Vacio>
           ) : (
