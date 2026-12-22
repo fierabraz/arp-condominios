@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requirePermiso } from "@/lib/auth";
-import { aprobarSolicitud, enlaceVerificacionDeSolicitud, rechazarSolicitud, renovarCodigoComunidad } from "@/lib/cuentas";
+import { aprobarSolicitud, codigoVerificacionDeSolicitud, rechazarSolicitud, renovarCodigoComunidad } from "@/lib/cuentas";
 import { ORDEN_RELACIONES } from "@/lib/cuentas-reglas";
 import { db } from "@/lib/db";
 import { aTexto, type EstadoForm } from "@/lib/forms";
@@ -43,10 +43,10 @@ export async function rechazar(condominioId: string, solicitudId: string, _: Est
   return { ok: true, mensaje: "Solicitud rechazada." };
 }
 
-/** Enlace para confirmar el correo de un solicitante, para mandárselo si el correo no llega. */
-export async function enlaceConfirmacion(solicitudId: string) {
+/** Código para confirmar el correo de un solicitante, para mandárselo si el correo no llega. */
+export async function codigoConfirmacion(solicitudId: string) {
   const usuario = await requirePermiso("solicitudes.revisar");
-  return enlaceVerificacionDeSolicitud(usuario, solicitudId);
+  return codigoVerificacionDeSolicitud(usuario, solicitudId);
 }
 
 export async function cambiarCodigoComunidad(condominioId: string) {

@@ -1,5 +1,5 @@
 import { PantallaIngreso } from "@/app/login/pantalla-ingreso";
-import { crearCuentaAdministracion } from "../actions";
+import { confirmarConCodigoCorreo, crearCuentaAdministracion, reenviarCodigoCorreo } from "../actions";
 import { RegistroAdministracionForm } from "../formularios";
 
 export default async function CrearCuentaAdministracionPage({ searchParams }: PageProps<"/crear-cuenta/administracion">) {
@@ -13,7 +13,10 @@ export default async function CrearCuentaAdministracionPage({ searchParams }: Pa
         { texto: "¿Eres residente o propietario?", enlace: "Crea tu cuenta de residente", href: "/crear-cuenta/residente" },
       ]}
     >
-      <RegistroAdministracionForm accion={crearCuentaAdministracion} codigo={typeof codigo === "string" ? codigo : undefined} />
+      <RegistroAdministracionForm
+        accion={crearCuentaAdministracion}
+        confirmar={confirmarConCodigoCorreo}
+        reenviar={reenviarCodigoCorreo} codigo={typeof codigo === "string" ? codigo : undefined} />
     </PantallaIngreso>
   );
 }

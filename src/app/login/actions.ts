@@ -45,13 +45,14 @@ export async function iniciarSesion(tipo: TipoSesion, _: EstadoForm, formData: F
   if (!usuario.activo) return { mensaje: "Esta cuenta está desactivada. Pide a la administración que la active." };
   // PILOTO-001: una cuenta creada por la propia persona entra solo después de confirmar su correo.
   if (!usuario.correoVerificadoEn) {
+    // Ya demostró que conoce la contraseña: se le envía un código nuevo (salvo que ya tenga varios)
+    // y pasa a la pantalla donde se escribe.
     const envio = await enviarVerificacion(usuario);
-    return {
-      mensaje:
-        envio === "LIMITE"
-          ? `Aún no confirmas tu correo. Ya te enviamos varios enlaces a ${usuario.correo}: revisa tu bandeja de entrada y la carpeta de spam.`
-          : `Aún no confirmas tu correo. Te enviamos un enlace nuevo a ${usuario.correo}: ábrelo y vuelve a ingresar.`,
-    };
+    const params = new URLSearchParams({ correo: usuario.correo });
+    if (envio === "ENVIADO") params.set("enviado", "1");
+    if (envio === "SIMULADO" || envio === "ERROR") params.set("sincorreo", "1");
+    if (tipoDeRol(usuario.rol) === "RESIDENTE") params.set("residente", "1");
+    redirect(`/verificar?${params}`);
   }
 
   // Cada tipo de cuenta entra por su propia puerta.

@@ -54,11 +54,16 @@ export function PantallaIngreso({
   publico?: "administracion" | "residentes";
 }) {
   const d = DESTACADOS[publico];
+  // El logo vuelve al ingreso de cada público (sin sesión no hay otro inicio).
+  const inicio = publico === "residentes" ? "/login/residentes" : "/login";
+  const claseInicio = "inline-block rounded-xl focus-visible:ring-2 focus-visible:ring-turquesa";
   return (
     <main className="fondo-marca flex min-h-screen items-center justify-center p-4 md:p-8">
       <div className="grid w-full max-w-5xl items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
         <section aria-label={`Bienvenida a ${MARCA.nombre}`} className="hidden lg:block">
-          <LogoCompleto className="w-full max-w-md" />
+          <Link href={inicio} aria-label="Ir al inicio" className={`${claseInicio} w-full max-w-md`}>
+            <LogoCompleto className="w-full" />
+          </Link>
           <h2 className="mt-8 max-w-md text-4xl leading-tight font-bold tracking-tight text-turquesa-oscuro">{d.titulo}</h2>
           <p className="mt-3 max-w-md text-lg text-texto-suave">{d.texto}</p>
           <ul className="mt-8 grid max-w-md gap-3">
@@ -91,7 +96,9 @@ export function PantallaIngreso({
         <div className="mx-auto w-full max-w-md">
           <div className="sombra-marca rounded-3xl border border-borde bg-white p-6 sm:p-8">
             <div className="lg:hidden">
-              <Logo tamano="lg" />
+              <Link href={inicio} aria-label="Ir al inicio" className={claseInicio}>
+                <Logo tamano="lg" />
+              </Link>
             </div>
             <h1 className="mt-6 text-2xl font-bold tracking-tight text-turquesa-oscuro lg:mt-0">{titulo}</h1>
             {descripcion && <p className="mt-1 text-texto-suave">{descripcion}</p>}

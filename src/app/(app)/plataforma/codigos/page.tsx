@@ -4,8 +4,8 @@ import { Card, Insignia, PageHeader, Tabla, Vacio } from "@/components/ui";
 import { correoConfigurado } from "@/lib/correo";
 import { estadoCodigo } from "@/lib/cuentas-reglas";
 import { formatoFechaHora } from "@/lib/formato";
-import { anularCodigo, crearCodigo, enlaceVerificacionPlataforma } from "./actions";
-import { CodigoForm, EnlaceVerificacion } from "./formularios";
+import { anularCodigo, codigoVerificacionPlataforma, crearCodigo } from "./actions";
+import { CodigoForm, CodigoVerificacion } from "./formularios";
 
 const TEXTO_ESTADO = {
   VALIDO: { texto: "Vigente", tono: "exito" },
@@ -96,8 +96,8 @@ export default async function CodigosPage() {
       <h2 className="mt-8 mb-1 text-lg font-bold">Cuentas que aún no confirman su correo</h2>
       <p className="mb-3 text-sm text-texto-suave">
         {correoConfigurado()
-          ? "Ya se les envió el correo de confirmación. Si no les llegó, puedes obtener su enlace y entregárselo solo a esa persona."
-          : "El envío de correos no está activo, así que no reciben el enlace de confirmación. Obténlo aquí y entrégaselo solo a esa persona (por ejemplo, por WhatsApp)."}
+          ? "Ya se les envió el código de confirmación por correo. Si no les llegó, puedes obtener un código nuevo y entregárselo solo a esa persona."
+          : "El envío de correos no está activo, así que no reciben el código de confirmación. Obténlo aquí y entrégaselo solo a esa persona (por ejemplo, por WhatsApp)."}
       </p>
       {sinConfirmar.length === 0 ? (
         <Vacio>No hay cuentas pendientes de confirmar.</Vacio>
@@ -121,7 +121,7 @@ export default async function CodigosPage() {
                 <td>{u.rol === "RESIDENTE" ? "Residente" : "Administración"}</td>
                 <td>{formatoFechaHora(u.creadoEn)}</td>
                 <td className="min-w-64">
-                  <EnlaceVerificacion generar={enlaceVerificacionPlataforma.bind(null, u.id)} />
+                  <CodigoVerificacion generar={codigoVerificacionPlataforma.bind(null, u.id)} />
                 </td>
               </tr>
             ))}

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState, useState, useTransition } from "react";
 import { MailCheck } from "lucide-react";
 import { Boton, Campo, Input, Mensaje, Select } from "@/components/ui";
@@ -9,8 +8,88 @@ import { ORDEN_RELACIONES, RELACIONES } from "@/lib/cuentas-reglas";
 
 type Accion = (estado: EstadoForm, formData: FormData) => Promise<EstadoForm>;
 
-/** Después de registrarse: revisar el correo. Nunca muestra el enlace de verificación. */
-function RevisaTuCorreo({ estado, ingreso, ayudaSinCorreo }: { estado: EstadoForm; ingreso: string; ayudaSinCorreo: string }) {
+/**
+ * Escribir el código de 6 dígitos que llegó por correo. Si el correo ya se conoce (recién creada la
+ * cuenta) no se vuelve a pedir. Nunca muestra el código: solo llega al correo de la persona.
+ */
+export function CodigoCorreoForm({
+  accion,
+  reenviar,
+  correo,
+  correoInicial,
+}: {
+  accion: Accion;
+  reenviar: (correo: string) => Promise<EstadoForm>;
+  /** Correo ya conocido (recién creada la cuenta): no se pide. */
+  correo?: string;
+  /** Correo para rellenar el campo (viene en el enlace del correo). */
+  correoInicial?: string;
+}) {
+  const [estado, enviar, pendiente] = useActionState(accion, {});
+  const [aviso, setAviso] = useState<EstadoForm>({});
+  const [reenviando, empezar] = useTransition();
+  const [correoEscrito, setCorreoEscrito] = useState(correo ?? correoInicial ?? "");
+  const e = estado.errores ?? {};
+  return (
+    <form action={enviar} className="space-y-4">
+      {correo ? (
+        <input type="hidden" name="correo" value={correo} />
+      ) : (
+        <Campo etiqueta="Correo con el que creaste la cuenta" error={e.correo}>
+          <Input
+            name="correo"
+            type="email"
+            autoComplete="email"
+            required
+            value={correoEscrito}
+            onChange={(ev) => setCorreoEscrito(ev.target.value)}
+          />
+        </Campo>
+      )}
+      <Campo etiqueta="Código de 6 números" error={e.codigo}>
+        <Input
+          name="codigo"
+          required
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          pattern="[0-9 ]{6,7}"
+          maxLength={7}
+          placeholder="000000"
+          autoFocus
+          className="min-h-12 w-full rounded-xl border border-borde bg-white px-3 py-2 text-center font-mono text-2xl tracking-[0.4em]"
+        />
+      </Campo>
+      <Mensaje texto={estado.mensaje} />
+      <Boton type="submit" disabled={pendiente} className="w-full">
+        {pendiente ? "Confirmando…" : "Confirmar mi cuenta"}
+      </Boton>
+      <div className="space-y-2 text-center text-sm">
+        <button
+          type="button"
+          disabled={reenviando}
+          onClick={() => empezar(async () => setAviso(await reenviar(correo ?? correoEscrito)))}
+          className="min-h-11 font-semibold text-marca hover:underline disabled:opacity-60"
+        >
+          {reenviando ? "Enviando…" : "No me llegó: enviar un código nuevo"}
+        </button>
+        <Mensaje texto={aviso.mensaje} tipo={aviso.ok ? "ok" : undefined} />
+      </div>
+    </form>
+  );
+}
+
+/** Después de registrarse: escribir aquí mismo el código que llegó al correo. */
+function RevisaTuCorreo({
+  estado,
+  ayudaSinCorreo,
+  confirmar,
+  reenviar,
+}: {
+  estado: EstadoForm;
+  ayudaSinCorreo: string;
+  confirmar: Accion;
+  reenviar: (correo: string) => Promise<EstadoForm>;
+}) {
   const correo = estado.valores?.correo;
   const sinCorreo = estado.valores?.sinCorreo === "1";
   return (
@@ -28,13 +107,11 @@ function RevisaTuCorreo({ estado, ingreso, ayudaSinCorreo }: { estado: EstadoFor
         <p className="rounded-xl bg-alerta-suave px-3 py-2 text-sm text-alerta">{ayudaSinCorreo}</p>
       ) : (
         <p className="text-sm text-texto-suave">
-          Te enviamos un enlace a ese correo. Ábrelo para confirmar tu cuenta y después ingresa. Si no llega en unos minutos,
-          revisa la carpeta de spam. Si ya tenías una cuenta con ese correo, te enviamos las instrucciones para entrar.
+          Te enviamos un código de 6 números a ese correo. Escríbelo aquí. Si no llega en unos minutos, revisa la carpeta de spam.
+          Si ya tenías una cuenta con ese correo, te enviamos las instrucciones para entrar.
         </p>
       )}
-      <Link href={ingreso} className="flex min-h-11 items-center justify-center rounded-xl bg-turquesa px-4 font-semibold text-white">
-        Ir a ingresar
-      </Link>
+      <CodigoCorreoForm accion={confirmar} reenviar={reenviar} correo={correo} />
     </div>
   );
 }
@@ -65,14 +142,17 @@ function CamposCuenta({ estado }: { estado: EstadoForm }) {
   );
 }
 
-export function RegistroAdministracionForm({ accion, codigo }: { accion: Accion; codigo?: string }) {
+type Confirmacion = { confirmar: Accion; reenviar: (correo: string) => Promise<EstadoForm> };
+
+export function RegistroAdministracionForm({ accion, codigo, confirmar, reenviar }: { accion: Accion; codigo?: string } & Confirmacion) {
   const [estado, enviar, pendiente] = useActionState(accion, {});
   if (estado.ok) {
     return (
       <RevisaTuCorreo
         estado={estado}
-        ingreso="/login"
-        ayudaSinCorreo="El envío de correos de Ayllukuna todavía no está activo. Avisa a quien te dio el código de acceso para que te envíe tu enlace de confirmación."
+        confirmar={confirmar}
+        reenviar={reenviar}
+        ayudaSinCorreo="El envío de correos de Ayllukuna todavía no está activo. Avisa a quien te dio el código de acceso para que te dé tu código de confirmación."
       />
     );
   }
@@ -110,7 +190,9 @@ export function RegistroResidenteForm({
   consultar,
   comunidad,
   nombreComunidad,
-}: {
+  confirmar,
+  reenviar,
+}: Confirmacion & {
   accion: Accion;
   consultar: (codigo: string) => Promise<string | null>;
   comunidad?: string;
@@ -125,8 +207,9 @@ export function RegistroResidenteForm({
     return (
       <RevisaTuCorreo
         estado={estado}
-        ingreso="/login/residentes"
-        ayudaSinCorreo="El envío de correos todavía no está activo. Pide a la administración de tu comunidad tu enlace de confirmación: lo ve junto a tu solicitud."
+        confirmar={confirmar}
+        reenviar={reenviar}
+        ayudaSinCorreo="El envío de correos todavía no está activo. Pide a la administración de tu comunidad tu código de confirmación: lo obtiene junto a tu solicitud."
       />
     );
   }

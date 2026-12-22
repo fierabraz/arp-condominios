@@ -15,12 +15,24 @@ import { randomBytes, randomInt } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import type { UsuarioActual } from "@/lib/auth";
-import { enviarCorreo, escaparHtml } from "@/lib/correo";
+import { correoConfigurado, enviarCorreo, escaparHtml } from "@/lib/correo";
 import { operaAdministracion, type Estado } from "@/lib/configuracion";
 import { hoyDia } from "@/lib/estructura";
 import { MARCA } from "@/lib/marca";
 import { puede, esPermisoAsignable } from "@/lib/permisos";
-import { crearToken, hashToken, HORAS_VERIFICACION, SOLICITUDES_POR_HORA, DIAS_INVITACION } from "@/lib/recuperacion";
+import { anotarIntento, bloqueoVigente } from "@/lib/intentos";
+import {
+  anularVerificaciones,
+  confirmarConCodigo,
+  crearCodigoVerificacion,
+  crearToken,
+  DIAS_INVITACION,
+  FALLOS_POR_CODIGO,
+  hashToken,
+  HORAS_VERIFICACION,
+  SOLICITUDES_POR_HORA,
+  verificacionPendiente,
+} from "@/lib/recuperacion";
 import { registrar, registrarEn } from "@/lib/registro";
 import { origenDelSitio } from "@/lib/sitio";
 import { crearVinculo } from "@/lib/vinculos-servicio";
@@ -60,31 +72,86 @@ export type ResultadoEnvio = "ENVIADO" | "SIMULADO" | "ERROR" | "LIMITE";
 // ---------------------------------------------------------------------------
 // Verificación de correo
 
-/** Crea un enlace de verificación nuevo (los anteriores dejan de servir) y devuelve el enlace. */
-export async function nuevoEnlaceVerificacion(usuarioId: string) {
-  await db.tokenRecuperacion.updateMany({
-    where: { usuarioId, tipo: "VERIFICACION", usadoEn: null },
-    data: { usadoEn: new Date() },
-  });
-  const token = await crearToken(usuarioId, "VERIFICACION");
-  return `${await origenDelSitio()}/verificar/${token}`;
+/**
+ * Código de 6 dígitos para confirmar el correo de una cuenta nueva (los anteriores dejan de servir).
+ * Lo usa el correo y, si el correo no llega, la plataforma o la administración para dictárselo.
+ */
+export const nuevoCodigoVerificacion = (usuarioId: string) => crearCodigoVerificacion(usuarioId);
+
+/** Dirección de la pantalla donde se escribe el código. */
+export async function paginaConfirmar(correo?: string) {
+  return `${await origenDelSitio()}/verificar${correo ? `?correo=${encodeURIComponent(correo)}` : ""}`;
 }
 
-/** Envía el correo para confirmar la cuenta. Máximo SOLICITUDES_POR_HORA por hora y cuenta. */
+/** El código en el correo: grande, separado y fácil de copiar. */
+const cajaCodigo = (codigo: string) =>
+  `<p style="margin:16px 0;font-size:32px;font-weight:700;letter-spacing:8px;font-family:monospace;color:#026A6C">${escaparHtml(codigo)}</p>`;
+
+/** Envía el código para confirmar la cuenta. Máximo SOLICITUDES_POR_HORA por hora y cuenta. */
 export async function enviarVerificacion(usuario: { id: string; nombre: string; correo: string }): Promise<ResultadoEnvio> {
   const recientes = await db.tokenRecuperacion.count({
     where: { usuarioId: usuario.id, tipo: "VERIFICACION", creadoEn: { gte: new Date(Date.now() - 3_600_000) } },
   });
   if (recientes >= SOLICITUDES_POR_HORA) return "LIMITE";
-  const enlace = await nuevoEnlaceVerificacion(usuario.id);
+  // Sin servicio de correo el código no llegaría, y uno nuevo anularía el que la administración
+  // ya le haya dictado a la persona.
+  if (!correoConfigurado()) return "SIMULADO";
+  const codigo = await nuevoCodigoVerificacion(usuario.id);
+  const pagina = await paginaConfirmar(usuario.correo);
   const nombre = primerNombre(usuario.nombre);
   const envio = await enviarCorreo({
     para: usuario.correo,
-    asunto: `Confirma tu correo en ${MARCA.nombre}`,
-    texto: `Hola, ${nombre}:\n\nPara terminar de crear tu cuenta en ${MARCA.nombre}, confirma tu correo con este enlace (sirve una sola vez y durante ${HORAS_VERIFICACION} horas):\n\n${enlace}\n\nSi no creaste una cuenta, ignora este correo: sin confirmar, nadie puede usarla.`,
-    html: `<p>Hola, ${escaparHtml(nombre)}:</p><p>Para terminar de crear tu cuenta en ${escaparHtml(MARCA.nombre)}, confirma tu correo (el enlace sirve una sola vez y durante ${HORAS_VERIFICACION} horas):</p>${boton(enlace, "Confirmar mi correo")}<p>Si no creaste una cuenta, ignora este correo: sin confirmar, nadie puede usarla.</p>`,
+    asunto: `Tu código para crear tu cuenta en ${MARCA.nombre}: ${codigo}`,
+    texto: `Hola, ${nombre}:\n\nPara terminar de crear tu cuenta en ${MARCA.nombre}, escribe este código en la pantalla de confirmación:\n\n${codigo}\n\nSirve una sola vez y durante ${HORAS_VERIFICACION} horas. Si cerraste la pantalla, ábrela aquí: ${pagina}\n\nNo compartas este código. Si no creaste una cuenta, ignora este correo: sin confirmar, nadie puede usarla.`,
+    html: `<p>Hola, ${escaparHtml(nombre)}:</p><p>Para terminar de crear tu cuenta en ${escaparHtml(MARCA.nombre)}, escribe este código en la pantalla de confirmación:</p>${cajaCodigo(codigo)}<p>Sirve una sola vez y durante ${HORAS_VERIFICACION} horas. Si cerraste la pantalla, puedes volver a abrirla:</p>${boton(pagina, "Escribir mi código")}<p>No compartas este código. Si no creaste una cuenta, ignora este correo: sin confirmar, nadie puede usarla.</p>`,
   });
   return envio.estado;
+}
+
+export type ResultadoCodigo = { ok: true; rol: UsuarioActual["rol"] } | { ok: false; mensaje: string };
+
+const MENSAJE_CODIGO_MALO = "Ese código no es correcto o ya venció. Revisa el último correo que te enviamos o pide un código nuevo.";
+
+/**
+ * Confirma el correo con el código. Frena a quien prueba números: 5 fallos seguidos bloquean
+ * 15 minutos (igual que el ingreso) y, con 5 fallos sobre el mismo código, ese código se anula.
+ * Los mensajes no dicen si existe una cuenta con ese correo.
+ */
+export async function verificarConCodigo(correo: string, codigo: string, ip: string | null): Promise<ResultadoCodigo> {
+  const clave = `verificacion:${correo}`;
+  const minutos = await bloqueoVigente(clave, ip);
+  if (minutos > 0) {
+    return { ok: false, mensaje: `Hubo demasiados intentos. Espera ${minutos} ${minutos === 1 ? "minuto" : "minutos"} y vuelve a intentarlo.` };
+  }
+  const usuario = await db.usuario.findUnique({
+    where: { correo },
+    select: { id: true, nombre: true, rol: true, activo: true, correoVerificadoEn: true, administradoraId: true },
+  });
+  if (usuario?.activo && !usuario.correoVerificadoEn && (await confirmarConCodigo(usuario.id, codigo))) {
+    await anotarIntento(clave, ip, true);
+    await registrar(usuario, "Confirmó su correo con el código al crear la cuenta", `${usuario.nombre} (${correo})`);
+    return { ok: true, rol: usuario.rol };
+  }
+  await anotarIntento(clave, ip, false);
+  if (usuario && !usuario.correoVerificadoEn) {
+    // Fallos sobre el código vigente: al quinto se anula y hay que pedir otro.
+    const pendiente = await verificacionPendiente(usuario.id);
+    if (pendiente) {
+      const fallos = await db.intentoIngreso.count({ where: { correo: clave, exitoso: false, creadoEn: { gte: pendiente.creadoEn } } });
+      if (fallos >= FALLOS_POR_CODIGO) {
+        await anularVerificaciones(usuario.id);
+        return { ok: false, mensaje: "Ese código se anuló por demasiados intentos. Pide un código nuevo." };
+      }
+    }
+  }
+  return { ok: false, mensaje: MENSAJE_CODIGO_MALO };
+}
+
+/** Pide un código nuevo. No dice si el correo tiene una cuenta pendiente. */
+export async function reenviarCodigo(correo: string): Promise<ResultadoEnvio | null> {
+  const usuario = await db.usuario.findUnique({ where: { correo }, select: { id: true, nombre: true, correo: true, activo: true, correoVerificadoEn: true } });
+  if (!usuario?.activo || usuario.correoVerificadoEn) return null;
+  return enviarVerificacion(usuario);
 }
 
 /** Aviso a quien ya tiene cuenta cuando alguien intenta registrarse otra vez con su correo. */
@@ -427,13 +494,16 @@ export async function rechazarSolicitud(autor: UsuarioActual, solicitudId: strin
   return null;
 }
 
-/** La administración genera el enlace de confirmación de correo de quien pidió unirse a su comunidad. */
-export async function enlaceVerificacionDeSolicitud(autor: UsuarioActual, solicitudId: string) {
+/**
+ * La administración genera un código de confirmación para quien pidió unirse a su comunidad, cuando
+ * el correo no le llega. Se lo entrega solo a esa persona (por WhatsApp, por ejemplo).
+ */
+export async function codigoVerificacionDeSolicitud(autor: UsuarioActual, solicitudId: string) {
   const s = await solicitudRevisable(autor, solicitudId);
   if (!s || s.estado !== "PENDIENTE" || s.usuario.correoVerificadoEn) return null;
-  const enlace = await nuevoEnlaceVerificacion(s.usuario.id);
-  await registrar(autor, "Generó el enlace para confirmar el correo de un solicitante", `${s.usuario.nombre} (${s.usuario.correo})`, s.condominioId);
-  return { enlace, telefono: s.usuario.telefono, nombre: s.usuario.nombre };
+  const codigo = await nuevoCodigoVerificacion(s.usuario.id);
+  await registrar(autor, "Generó el código para confirmar el correo de un solicitante", `${s.usuario.nombre} (${s.usuario.correo})`, s.condominioId);
+  return { codigo, pagina: await paginaConfirmar(s.usuario.correo), telefono: s.usuario.telefono, nombre: s.usuario.nombre };
 }
 
 /** Crea (o cambia) el código de incorporación de una comunidad. El anterior deja de servir. */

@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash, randomBytes } from "node:crypto";
+import { createHash, randomBytes, randomInt } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import type { TipoToken } from "@/generated/prisma/enums";
@@ -7,8 +7,12 @@ import type { TipoToken } from "@/generated/prisma/enums";
 export const MINUTOS_VALIDEZ = 60;
 /** Días que dura una invitación: el residente puede tardar en verla. */
 export const DIAS_INVITACION = 7;
-/** PILOTO-001: horas que dura el enlace para confirmar el correo de una cuenta nueva. */
+/** PILOTO-001: horas que dura el código (o el enlace) para confirmar el correo de una cuenta nueva. */
 export const HORAS_VERIFICACION = 48;
+/** PILOTO-001: dígitos del código para confirmar el correo al crear la cuenta. */
+export const DIGITOS_CODIGO = 6;
+/** Intentos fallidos con un mismo código antes de anularlo (hay que pedir otro). */
+export const FALLOS_POR_CODIGO = 5;
 /** Solicitudes de enlace permitidas por cuenta en una hora. */
 export const SOLICITUDES_POR_HORA = 3;
 
@@ -83,9 +87,20 @@ export async function canjearToken(token: string, tipo: TipoToken, claveNueva: s
   return t.usuario;
 }
 
+/** Marca el correo como confirmado y deja sin uso los demás enlaces y códigos de verificación. */
+async function marcarVerificado(t: { usuarioId: string; usuario: { correoVerificadoEn: Date | null } }, ahora: Date) {
+  await db.$transaction([
+    db.usuario.update({ where: { id: t.usuarioId }, data: { correoVerificadoEn: t.usuario.correoVerificadoEn ?? ahora } }),
+    db.tokenRecuperacion.updateMany({
+      where: { usuarioId: t.usuarioId, tipo: "VERIFICACION", usadoEn: null },
+      data: { usadoEn: ahora },
+    }),
+  ]);
+}
+
 /**
- * PILOTO-001: confirma el correo con el enlace de verificación. Devuelve el usuario, o null si el
- * enlace ya se usó o venció. No cambia la contraseña ni los demás enlaces pendientes.
+ * PILOTO-001: confirma el correo con el enlace de verificación (los enlaces enviados antes de que
+ * existiera el código siguen sirviendo). Devuelve el usuario, o null si el enlace ya se usó o venció.
  */
 export async function confirmarCorreo(token: string) {
   const t = await tokenVigente(token, "VERIFICACION");
@@ -96,12 +111,68 @@ export async function confirmarCorreo(token: string) {
     data: { usadoEn: ahora },
   });
   if (count === 0) return null;
-  await db.$transaction([
-    db.usuario.update({ where: { id: t.usuarioId }, data: { correoVerificadoEn: t.usuario.correoVerificadoEn ?? ahora } }),
-    db.tokenRecuperacion.updateMany({
-      where: { usuarioId: t.usuarioId, tipo: "VERIFICACION", usadoEn: null },
-      data: { usadoEn: ahora },
-    }),
-  ]);
+  await marcarVerificado(t, ahora);
   return t.usuario;
+}
+
+// ---------------------------------------------------------------------------
+// Código de confirmación por correo (6 dígitos)
+
+/**
+ * El resumen del código incluye la cuenta: así dos cuentas pueden tener el mismo número sin chocar
+ * y el código de una nunca sirve para otra.
+ */
+export const hashCodigoVerificacion = (usuarioId: string, codigo: string) => hashToken(`verificacion:${usuarioId}:${codigo}`);
+
+/** Crea un código nuevo de 6 dígitos (los enlaces y códigos anteriores dejan de servir) y lo devuelve. */
+export async function crearCodigoVerificacion(usuarioId: string) {
+  const ahora = new Date();
+  await db.tokenRecuperacion.updateMany({
+    where: { usuarioId, tipo: "VERIFICACION", usadoEn: null },
+    data: { usadoEn: ahora },
+  });
+  const codigo = String(randomInt(0, 10 ** DIGITOS_CODIGO)).padStart(DIGITOS_CODIGO, "0");
+  await db.tokenRecuperacion.create({
+    data: {
+      usuarioId,
+      tipo: "VERIFICACION",
+      tokenHash: hashCodigoVerificacion(usuarioId, codigo),
+      expiraEn: new Date(ahora.getTime() + VALIDEZ_MS.VERIFICACION),
+    },
+  });
+  return codigo;
+}
+
+/** Último código o enlace de verificación sin usar de la cuenta (para contar los intentos fallidos). */
+export function verificacionPendiente(usuarioId: string) {
+  return db.tokenRecuperacion.findFirst({
+    where: { usuarioId, tipo: "VERIFICACION", usadoEn: null, expiraEn: { gt: new Date() } },
+    orderBy: { creadoEn: "desc" },
+  });
+}
+
+/** Deja sin uso los códigos y enlaces pendientes (por ejemplo, tras demasiados intentos fallidos). */
+export async function anularVerificaciones(usuarioId: string) {
+  await db.tokenRecuperacion.updateMany({
+    where: { usuarioId, tipo: "VERIFICACION", usadoEn: null },
+    data: { usadoEn: new Date() },
+  });
+}
+
+/**
+ * Confirma el correo con el código. Devuelve true si el código era el vigente de esa cuenta.
+ * El código se marca como usado antes de confirmar, para que no sirva dos veces.
+ */
+export async function confirmarConCodigo(usuarioId: string, codigo: string) {
+  const tokenHash = hashCodigoVerificacion(usuarioId, codigo);
+  const t = await db.tokenRecuperacion.findUnique({
+    where: { tokenHash },
+    include: { usuario: { select: { correoVerificadoEn: true, activo: true } } },
+  });
+  const ahora = new Date();
+  if (!t || t.usuarioId !== usuarioId || t.tipo !== "VERIFICACION" || t.usadoEn || t.expiraEn < ahora || !t.usuario.activo) return false;
+  const { count } = await db.tokenRecuperacion.updateMany({ where: { tokenHash, usadoEn: null }, data: { usadoEn: ahora } });
+  if (count === 0) return false;
+  await marcarVerificado(t, ahora);
+  return true;
 }

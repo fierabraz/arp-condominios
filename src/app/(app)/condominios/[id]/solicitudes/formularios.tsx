@@ -112,13 +112,11 @@ export function RechazarForm({ accion }: { accion: Accion }) {
   );
 }
 
-/** Enlace de confirmación de correo, para cuando el correo no llega (sin servicio de correo). */
-export function EnlaceConfirmacion({
-  generar,
-}: {
-  generar: () => Promise<{ enlace: string; telefono: string | null; nombre: string } | null>;
-}) {
-  const [r, setR] = useState<{ enlace: string; telefono: string | null; nombre: string } | null>(null);
+type CodigoGenerado = { codigo: string; pagina: string; telefono: string | null; nombre: string };
+
+/** Código de confirmación de correo, para cuando el correo no llega (sin servicio de correo). */
+export function CodigoConfirmacion({ generar }: { generar: () => Promise<CodigoGenerado | null> }) {
+  const [r, setR] = useState<CodigoGenerado | null>(null);
   const [error, setError] = useState<string>();
   const [pendiente, iniciar] = useTransition();
   if (!r) {
@@ -132,22 +130,25 @@ export function EnlaceConfirmacion({
             iniciar(async () => {
               const x = await generar();
               if (x) setR(x);
-              else setError("No se pudo generar el enlace.");
+              else setError("No se pudo generar el código.");
             })
           }
         >
-          {pendiente ? "Generando…" : "Obtener su enlace de confirmación"}
+          {pendiente ? "Generando…" : "Obtener su código de confirmación"}
         </Boton>
         <Mensaje texto={error} />
       </div>
     );
   }
-  const mensaje = `Hola, ${r.nombre.split(" ")[0]}. Confirma tu correo en Ayllukuna con este enlace: ${r.enlace}`;
+  const mensaje = `Hola, ${r.nombre.split(" ")[0]}. Tu código para confirmar tu cuenta en Ayllukuna es ${r.codigo}. Escríbelo aquí: ${r.pagina}`;
   const numero = (r.telefono ?? "").replace(/\D/g, "");
   return (
     <div className="space-y-2 rounded-xl border border-marca-suave bg-marca-suave/40 p-3 text-sm">
-      <p>Envíaselo solo a esa persona (por ejemplo, por WhatsApp a su número). Sirve una vez y por 48 horas.</p>
-      <input readOnly value={r.enlace} aria-label="Enlace de confirmación" className="min-h-10 w-full rounded-lg border border-borde bg-white px-2 font-mono text-xs" />
+      <p>Envíaselo solo a esa persona (por ejemplo, por WhatsApp a su número). Sirve una vez y por 48 horas. Los códigos anteriores dejan de servir.</p>
+      <p className="font-mono text-2xl font-bold tracking-[0.3em]" aria-label="Código de confirmación">{r.codigo}</p>
+      <p className="text-texto-suave">
+        Lo escribe en <span className="font-mono">{r.pagina}</span>
+      </p>
       <a
         href={`https://wa.me/${numero.length === 9 ? `56${numero}` : numero}?text=${encodeURIComponent(mensaje)}`}
         target="_blank"

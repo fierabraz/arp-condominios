@@ -316,9 +316,10 @@ export function MenuLateral({
   return (
     <aside className="sticky top-0 z-30 border-b border-borde bg-white/95 text-texto backdrop-blur md:flex md:h-screen md:w-72 md:shrink-0 md:flex-col md:border-r md:border-b-0">
       <div className="flex h-20 items-center justify-between gap-3 px-5">
-        <div className="min-w-0">
+        {/* El logo lleva al inicio, como en el portal del residente. */}
+        <Link href="/" aria-label="Ir al inicio" className="min-w-0 rounded-xl focus-visible:ring-2 focus-visible:ring-turquesa">
           <Logo subtitulo={subtitulo} />
-        </div>
+        </Link>
         <button
           type="button"
           onClick={() => setAbierto(!abierto)}
