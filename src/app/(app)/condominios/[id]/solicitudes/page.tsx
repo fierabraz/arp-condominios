@@ -8,8 +8,8 @@ import { ETIQUETAS_TIPO_UNIDAD, formatoFechaHora } from "@/lib/formato";
 import { puede } from "@/lib/permisos";
 import { origenDelSitio } from "@/lib/sitio";
 import { condominioVisible } from "../condominio-actual";
-import { aprobar, cambiarCodigoComunidad, enlaceConfirmacion, rechazar } from "../../solicitudes-actions";
-import { AprobarForm, CopiarTexto, EnlaceConfirmacion, RechazarForm } from "./formularios";
+import { aprobar, cambiarCodigoComunidad, codigoConfirmacion, rechazar } from "../../solicitudes-actions";
+import { AprobarForm, CodigoConfirmacion, CopiarTexto, RechazarForm } from "./formularios";
 
 // PILOTO-001: solicitudes de residentes para vincularse con una unidad, y el código de la comunidad.
 export default async function SolicitudesPage({ params }: PageProps<"/condominios/[id]/solicitudes">) {
@@ -175,7 +175,7 @@ export default async function SolicitudesPage({ params }: PageProps<"/condominio
                         Podrás aprobarla cuando confirme su correo. Así sabemos que el correo es suyo.
                       </p>
                       <div className="flex flex-wrap items-start gap-3">
-                        <EnlaceConfirmacion generar={enlaceConfirmacion.bind(null, s.id)} />
+                        <CodigoConfirmacion generar={codigoConfirmacion.bind(null, s.id)} />
                         <RechazarForm accion={rechazar.bind(null, id, s.id)} />
                       </div>
                     </div>

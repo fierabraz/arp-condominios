@@ -1,6 +1,6 @@
 import { PantallaIngreso } from "@/app/login/pantalla-ingreso";
 import { comunidadPorCodigo } from "@/lib/cuentas";
-import { consultarComunidad, crearCuentaResidente } from "../actions";
+import { confirmarConCodigoCorreo, consultarComunidad, crearCuentaResidente, reenviarCodigoCorreo } from "../actions";
 import { RegistroResidenteForm } from "../formularios";
 
 export default async function CrearCuentaResidentePage({ searchParams }: PageProps<"/crear-cuenta/residente">) {
@@ -18,6 +18,8 @@ export default async function CrearCuentaResidentePage({ searchParams }: PagePro
       ]}
     >
       <RegistroResidenteForm
+        confirmar={confirmarConCodigoCorreo}
+        reenviar={reenviarCodigoCorreo}
         accion={crearCuentaResidente}
         consultar={consultarComunidad}
         comunidad={codigo}

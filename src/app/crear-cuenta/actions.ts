@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { aTexto, erroresDe, type EstadoForm } from "@/lib/forms";
 import { anotarIntento, bloqueoVigente, ipCliente } from "@/lib/intentos";
-import { comunidadPorCodigo, registrarAdministrador, registrarResidente, type ResultadoRegistro } from "@/lib/cuentas";
+import { comunidadPorCodigo, reenviarCodigo, registrarAdministrador, registrarResidente, verificarConCodigo, type ResultadoRegistro } from "@/lib/cuentas";
 import { ORDEN_RELACIONES } from "@/lib/cuentas-reglas";
 import { confirmarCorreo } from "@/lib/recuperacion";
 import { LOGIN, tipoDeRol } from "@/lib/session";
@@ -144,4 +144,39 @@ export async function confirmarMiCorreo(token: string): Promise<EstadoForm> {
   const usuario = await confirmarCorreo(token);
   if (!usuario) return { mensaje: "Este enlace ya se usó o venció. Ingresa con tu correo y contraseña: si aún falta confirmar, te enviaremos uno nuevo." };
   redirect(`${LOGIN[tipoDeRol(usuario.rol)]}?verificado=1`);
+}
+
+const CodigoSchema = z.object({
+  correo: CorreoSchema,
+  codigo: z
+    .string({ error: "Escribe el código que te enviamos." })
+    .transform((c) => c.replace(/\D/g, ""))
+    .pipe(z.string().length(6, { error: "El código tiene 6 números." })),
+});
+
+/** Confirmar el correo con el código de 6 dígitos que llegó por correo. */
+export async function confirmarConCodigoCorreo(_: EstadoForm, formData: FormData): Promise<EstadoForm> {
+  const valores = { correo: String(formData.get("correo") ?? "") };
+  const datos = CodigoSchema.safeParse({ correo: aTexto(formData.get("correo")), codigo: aTexto(formData.get("codigo")) });
+  if (!datos.success) return { ...erroresDe(datos.error), valores };
+  const r = await verificarConCodigo(datos.data.correo, datos.data.codigo, await ipCliente());
+  if (!r.ok) return { mensaje: r.mensaje, valores };
+  redirect(`${LOGIN[tipoDeRol(r.rol)]}?verificado=1`);
+}
+
+/** Pedir otro código. La respuesta es la misma exista o no una cuenta pendiente con ese correo. */
+export async function reenviarCodigoCorreo(correo: string): Promise<EstadoForm> {
+  const ip = await ipCliente();
+  const freno = await frenado(ip);
+  if (freno) return { mensaje: freno };
+  const c = CorreoSchema.safeParse(correo);
+  if (!c.success) return { mensaje: "Escribe tu correo para enviarte un código nuevo." };
+  const envio = await reenviarCodigo(c.data);
+  // Cuenta como intento: así nadie usa esta pantalla para llenar de correos a otra persona.
+  await anotarIntento(`registro:${ip ?? "?"}`, null, false);
+  if (envio === "LIMITE") return { mensaje: "Ya te enviamos varios códigos en la última hora. Revisa tu bandeja de entrada y la carpeta de spam, o espera un rato." };
+  if (envio === "SIMULADO" || envio === "ERROR") {
+    return { mensaje: "El envío de correos no está activo. Pide tu código a la administración de tu comunidad o a quien te dio el código de acceso." };
+  }
+  return { ok: true, mensaje: "Si hay una cuenta pendiente con ese correo, te enviamos un código nuevo. Usa siempre el último que llegue." };
 }

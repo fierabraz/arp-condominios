@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requirePermiso } from "@/lib/auth";
-import { crearCodigoRegistro, nuevoEnlaceVerificacion } from "@/lib/cuentas";
+import { crearCodigoRegistro, nuevoCodigoVerificacion, paginaConfirmar } from "@/lib/cuentas";
 import { db } from "@/lib/db";
 import { aNumero, aTexto, erroresDe, type EstadoForm } from "@/lib/forms";
 import { registrar } from "@/lib/registro";
@@ -41,15 +41,15 @@ export async function anularCodigo(id: string) {
   revalidatePath("/plataforma/codigos");
 }
 
-/** Enlace de confirmación de correo de una cuenta nueva, para entregarlo a mano si el correo no llega. */
-export async function enlaceVerificacionPlataforma(usuarioId: string): Promise<string | null> {
+/** Código de confirmación de correo de una cuenta nueva, para entregarlo a mano si el correo no llega. */
+export async function codigoVerificacionPlataforma(usuarioId: string): Promise<{ codigo: string; pagina: string } | null> {
   const autor = await requirePermiso("plataforma");
   const u = await db.usuario.findFirst({
     where: { id: usuarioId, correoVerificadoEn: null, activo: true, rol: { not: "SUPERADMIN" } },
     select: { id: true, nombre: true, correo: true },
   });
   if (!u) return null;
-  const enlace = await nuevoEnlaceVerificacion(u.id);
-  await registrar(autor, "Generó un enlace para confirmar el correo de una cuenta", `${u.nombre} (${u.correo})`);
-  return enlace;
+  const codigo = await nuevoCodigoVerificacion(u.id);
+  await registrar(autor, "Generó un código para confirmar el correo de una cuenta", `${u.nombre} (${u.correo})`);
+  return { codigo, pagina: await paginaConfirmar(u.correo) };
 }

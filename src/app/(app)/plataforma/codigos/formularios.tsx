@@ -68,14 +68,16 @@ export function CodigoForm({ accion }: { accion: (e: EstadoCodigo, f: FormData) 
   );
 }
 
-export function EnlaceVerificacion({ generar }: { generar: () => Promise<string | null> }) {
-  const [enlace, setEnlace] = useState<string | null>(null);
+export function CodigoVerificacion({ generar }: { generar: () => Promise<{ codigo: string; pagina: string } | null> }) {
+  const [r, setR] = useState<{ codigo: string; pagina: string } | null>(null);
   const [pendiente, iniciar] = useTransition();
-  if (enlace) {
+  if (r) {
+    const texto = `Tu código para confirmar tu cuenta en Ayllukuna es ${r.codigo}. Escríbelo aquí: ${r.pagina}`;
     return (
       <div className="space-y-1">
-        <input readOnly value={enlace} aria-label="Enlace de confirmación" className="min-h-10 w-full rounded-lg border border-borde bg-white px-2 font-mono text-xs" />
-        <Copiar texto={enlace} etiqueta="Copiar" />
+        <p className="font-mono text-xl font-bold tracking-[0.3em]" aria-label="Código de confirmación">{r.codigo}</p>
+        <p className="text-xs text-texto-suave">Sirve una vez y por 48 horas. Se escribe en {r.pagina}</p>
+        <Copiar texto={texto} etiqueta="Copiar mensaje" />
       </div>
     );
   }
@@ -83,10 +85,10 @@ export function EnlaceVerificacion({ generar }: { generar: () => Promise<string 
     <button
       type="button"
       disabled={pendiente}
-      onClick={() => iniciar(async () => setEnlace(await generar()))}
+      onClick={() => iniciar(async () => setR(await generar()))}
       className="min-h-11 text-sm font-semibold text-marca hover:underline"
     >
-      {pendiente ? "Generando…" : "Obtener enlace de confirmación"}
+      {pendiente ? "Generando…" : "Obtener código de confirmación"}
     </button>
   );
 }

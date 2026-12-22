@@ -11,14 +11,15 @@ import {
   aprobarSolicitud,
   crearCodigoRegistro,
   crearSolicitud,
-  nuevoEnlaceVerificacion,
+  nuevoCodigoVerificacion,
   rechazarSolicitud,
   registrarAdministrador,
   registrarResidente,
   renovarCodigoComunidad,
+  verificarConCodigo,
 } from "../src/lib/cuentas";
 import { invitarPersona } from "../src/lib/invitaciones";
-import { canjearToken, confirmarCorreo, crearToken, hashToken, tokenVigente } from "../src/lib/recuperacion";
+import { canjearToken, confirmarConCodigo, confirmarCorreo, crearToken, hashCodigoVerificacion, hashToken, tokenVigente } from "../src/lib/recuperacion";
 
 if (/neon\.tech|vercel/i.test(process.env.DATABASE_URL ?? "")) {
   throw new Error("Estas pruebas crean y borran datos: no se ejecutan contra una base de Neon o Vercel.");
@@ -65,7 +66,8 @@ async function sesionDe(usuarioId: string): Promise<UsuarioActual> {
   };
 }
 
-const tokenDe = (enlace: string) => enlace.split("/").pop()!;
+/** Confirma el correo como lo hace la persona: con el código de 6 números que le llega. */
+const confirmar = async (usuarioId: string) => confirmarConCodigo(usuarioId, await nuevoCodigoVerificacion(usuarioId));
 
 async function nuevoCodigo(d: Partial<{ correo: string | null; usos: number; dias: number }> = {}) {
   const r = await crearCodigoRegistro(plataforma, { etiqueta: `Prueba ${sufijo}`, correo: null, usos: 1, dias: 7, ...d });
@@ -82,7 +84,7 @@ async function administrador(nombre: string) {
   const u = await db.usuario.findUniqueOrThrow({ where: { correo: correo(nombre) } });
   usuarios.push(u.id);
   administradoras.push(u.administradoraId!);
-  assert.ok(await confirmarCorreo(tokenDe(await nuevoEnlaceVerificacion(u.id))));
+  assert.ok(await confirmar(u.id));
   return sesionDe(u.id);
 }
 
@@ -117,22 +119,55 @@ describe("registro de administradores con código de acceso", () => {
     assert.equal(repetido.ok, false, "un código de un uso no sirve dos veces");
   });
 
-  test("el enlace de confirmación sirve una vez; uno vencido no sirve", async () => {
+  test("el código de confirmación sirve una vez, solo para su cuenta; uno vencido no sirve", async () => {
     const codigo = await nuevoCodigo();
     await registrarAdministrador({ codigo, nombre: "Vence", correo: correo("vence"), telefono: null, clave: "clave-segura-1", administracion: null });
     const u = await db.usuario.findUniqueOrThrow({ where: { correo: correo("vence") } });
     usuarios.push(u.id);
     administradoras.push(u.administradoraId!);
-    const token = tokenDe(await nuevoEnlaceVerificacion(u.id));
-    await db.tokenRecuperacion.update({ where: { tokenHash: hashToken(token) }, data: { expiraEn: new Date(Date.now() - 1000) } });
-    assert.equal(await confirmarCorreo(token), null, "vencido");
-    const bueno = tokenDe(await nuevoEnlaceVerificacion(u.id));
-    assert.ok(await confirmarCorreo(bueno));
-    assert.equal(await confirmarCorreo(bueno), null, "ya usado");
-    // Un enlace de confirmación no sirve para cambiar la contraseña.
+    const viejo = await nuevoCodigoVerificacion(u.id);
+    assert.match(viejo, /^\d{6}$/, "6 números");
+    await db.tokenRecuperacion.update({ where: { tokenHash: hashCodigoVerificacion(u.id, viejo) }, data: { expiraEn: new Date(Date.now() - 1000) } });
+    assert.equal(await confirmarConCodigo(u.id, viejo), false, "vencido");
+
+    const bueno = await nuevoCodigoVerificacion(u.id);
+    const otraCuenta = await db.usuario.create({ data: { nombre: "Otra", correo: correo("otra-cuenta"), claveHash: "x", rol: "RESIDENTE", correoVerificadoEn: null } });
+    usuarios.push(otraCuenta.id);
+    assert.equal(await confirmarConCodigo(otraCuenta.id, bueno), false, "el código de una cuenta no sirve para otra");
+    const reemplazado = bueno;
+    const ultimo = await nuevoCodigoVerificacion(u.id);
+    if (ultimo !== reemplazado) assert.equal(await confirmarConCodigo(u.id, reemplazado), false, "un código nuevo anula el anterior");
+    assert.equal(await confirmarConCodigo(u.id, ultimo), true);
+    assert.ok((await db.usuario.findUniqueOrThrow({ where: { id: u.id } })).correoVerificadoEn, "correo confirmado");
+    assert.equal(await confirmarConCodigo(u.id, ultimo), false, "ya usado");
+
+    // Los enlaces enviados antes del código siguen sirviendo, pero nunca para cambiar la contraseña.
     const otro = await crearToken(u.id, "VERIFICACION");
     assert.equal(await canjearToken(otro, "RECUPERACION", "otra-clave-123"), null);
     assert.equal(await tokenVigente(otro, "INVITACION"), null);
+    assert.ok(await confirmarCorreo(otro));
+  });
+
+  test("probar códigos al azar: al quinto fallo el código se anula y el correo queda frenado", async () => {
+    const cuenta = await db.usuario.create({ data: { nombre: "Adivina", correo: correo("adivina"), claveHash: "x", rol: "RESIDENTE", correoVerificadoEn: null } });
+    usuarios.push(cuenta.id);
+    const real = await nuevoCodigoVerificacion(cuenta.id);
+    const malo = real === "000000" ? "111111" : "000000";
+    for (let i = 1; i <= 4; i++) {
+      const r = await verificarConCodigo(cuenta.correo, malo, null);
+      assert.equal(r.ok, false);
+      assert.match(r.ok ? "" : r.mensaje, /no es correcto/);
+    }
+    const quinto = await verificarConCodigo(cuenta.correo, malo, null);
+    assert.match(quinto.ok ? "" : quinto.mensaje, /anuló/);
+    const despues = await verificarConCodigo(cuenta.correo, real, null);
+    assert.equal(despues.ok, false, "ni el código correcto sirve después");
+    assert.equal((await db.usuario.findUniqueOrThrow({ where: { id: cuenta.id } })).correoVerificadoEn, null);
+    assert.equal(await confirmarConCodigo(cuenta.id, real), false, "quedó anulado");
+    // Un correo sin cuenta responde igual que uno con cuenta.
+    const nadie = await verificarConCodigo(correo("nadie"), "123456", null);
+    assert.match(nadie.ok ? "" : nadie.mensaje, /no es correcto/);
+    await db.intentoIngreso.deleteMany({ where: { correo: { endsWith: `${sufijo}@prueba.test` } } });
   });
 
   test("dos administradores no ven las comunidades del otro", async () => {
@@ -180,7 +215,7 @@ describe("registro de residentes y solicitudes de vínculo", () => {
     const solicitud = await db.solicitudVinculo.findFirstOrThrow({ where: { usuarioId: cuenta.id } });
     const decision = { unidadId: u302.id, personaId: ficha.id, relacion: "ARRENDATARIO" as const };
     assert.match((await aprobarSolicitud(adm, solicitud.id, decision)) ?? "", /confirma su correo/, "sin correo confirmado no se aprueba");
-    assert.ok(await confirmarCorreo(tokenDe(await nuevoEnlaceVerificacion(cuenta.id))));
+    assert.ok(await confirmar(cuenta.id));
 
     assert.equal(await aprobarSolicitud(otraAdm, solicitud.id, decision), "Solicitud no encontrada.", "otra administración no la ve");
     assert.match((await aprobarSolicitud(adm, solicitud.id, { ...decision, personaId: "NUEVA" })) ?? "", /Ya existe la ficha/, "no duplica a la persona");
@@ -228,7 +263,7 @@ describe("registro de residentes y solicitudes de vínculo", () => {
       });
       const u = await db.usuario.findUniqueOrThrow({ where: { correo: correo(n) } });
       usuarios.push(u.id);
-      await confirmarCorreo(tokenDe(await nuevoEnlaceVerificacion(u.id)));
+      await confirmar(u.id);
       const s = await db.solicitudVinculo.findFirstOrThrow({ where: { usuarioId: u.id } });
       assert.equal(await aprobarSolicitud(adm, s.id, { unidadId: unidad.id, personaId: "NUEVA", relacion }), null);
       ids[n] = (await db.usuario.findUniqueOrThrow({ where: { id: u.id } })).personaId!;
