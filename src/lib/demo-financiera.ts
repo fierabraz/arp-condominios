@@ -13,7 +13,8 @@ import { db } from "@/lib/db";
 import type { UsuarioActual } from "@/lib/auth";
 import { emitirPeriodo, registrarPago } from "@/lib/cobro-servicio";
 import { sincronizarConstanciaEn } from "@/lib/constancias-servicio";
-import { cargarRemuneraciones } from "@/lib/remuneraciones-servicio";
+import { cargarRemuneraciones, guardarLiquidacion } from "@/lib/remuneraciones-servicio";
+import { MONTOS_EN_CERO } from "@/lib/liquidaciones";
 import { registrarEn } from "@/lib/registro";
 
 /** true en la vista previa o en local; false en producción. */
@@ -103,11 +104,13 @@ export async function crearComunidadDemo(usuario: UsuarioActual) {
         documento: `F-${sufijo}-B`, monto: 180_000, fecha, fondoId: reserva.id, estadoPago: "PAGADO", fechaPago: fecha, medioPago: "TRANSFERENCIA", pagadoPor: usuario.nombre,
       },
     });
-    for (const [nombre, cargo, liquido, imposiciones] of [
-      ["Conserje Ficticio Uno", "Conserje", 650_000, 180_000],
-      ["Auxiliar Ficticia de Aseo", "Aseo", 520_000, 140_000],
+    for (const [nombre, cargo, liquido, imposiciones, rut] of [
+      ["Conserje Ficticio Uno", "Conserje", 650_000, 180_000, "11.111.111-1"],
+      ["Auxiliar Ficticia de Aseo", "Aseo", 520_000, 140_000, "22.222.222-2"],
     ] as const) {
-      await tx.trabajador.create({ data: { administradoraId, condominioId: c.id, nombre, cargo, liquido, imposiciones, creadoPor: usuario.nombre } });
+      await tx.trabajador.create({
+        data: { administradoraId, condominioId: c.id, nombre, cargo, liquido, imposiciones, rut, tipoContrato: "INDEFINIDO", afp: "AFP ficticia", salud: "Fonasa", creadoPor: usuario.nombre },
+      });
     }
     datosDemo = { residenteId };
     await tx.cuentaBancaria.create({
@@ -160,6 +163,15 @@ export async function crearComunidadDemo(usuario: UsuarioActual) {
   });
   // Mes actual abierto, con las remuneraciones cargadas como egresos por pagar.
   const actual = await db.periodo.create({ data: { administradoraId, condominioId: c.id, anio: ahora.getUTCFullYear(), mes: ahora.getUTCMonth() + 1 } });
+  // REM-002: liquidaciones ficticias del mes en el libro de remuneraciones (montos inventados).
+  const LIQUIDACIONES_DEMO = {
+    "11.111.111-1": { sueldoBase: 539_000, gratificacion: 134_750, colacion: 30_000, movilizacion: 25_000, afp: 70_474, salud: 47_163, seguroCesantia: 4_043, aportesEmpleador: 39_549 },
+    "22.222.222-2": { sueldoBase: 500_000, gratificacion: 125_000, colacion: 25_000, movilizacion: 20_000, afp: 65_375, salud: 43_750, seguroCesantia: 3_750, aportesEmpleador: 36_688 },
+  } as const;
+  for (const t of await db.trabajador.findMany({ where: { condominioId: c.id, administradoraId }, select: { id: true, rut: true } })) {
+    const m = LIQUIDACIONES_DEMO[t.rut as keyof typeof LIQUIDACIONES_DEMO];
+    if (m) await guardarLiquidacion(usuario, { periodoId: actual.id, trabajadorId: t.id, datos: { diasTrabajados: 30, montos: { ...MONTOS_EN_CERO, ...m } } });
+  }
   await cargarRemuneraciones(usuario, actual.id);
   return c;
 }
