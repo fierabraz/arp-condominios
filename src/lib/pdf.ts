@@ -8,9 +8,9 @@ export const MARGEN = 50;
 export const ANCHO = 595.28 - MARGEN * 2; // A4
 
 /** Crea un PDF A4, deja que `dibujar` lo llene y devuelve el archivo. */
-export function generarPdf(titulo: string, dibujar: (doc: Pdf) => void): Promise<Buffer> {
+export function generarPdf(titulo: string, dibujar: (doc: Pdf) => void, { horizontal = false }: { horizontal?: boolean } = {}): Promise<Buffer> {
   return new Promise((resolve, reject) => {
-    const doc = new PDFDocument({ size: "A4", margin: MARGEN, info: { Title: titulo } });
+    const doc = new PDFDocument({ size: "A4", layout: horizontal ? "landscape" : "portrait", margin: MARGEN, info: { Title: titulo } });
     const partes: Buffer[] = [];
     doc.on("data", (p: Buffer) => partes.push(p));
     doc.on("end", () => resolve(Buffer.concat(partes)));

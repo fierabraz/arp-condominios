@@ -546,8 +546,9 @@ model Periodo {
   // sistema anterior; nace emitido y cerrado.
   deApertura       Boolean        @default(false)
 
-  gastos Gasto[]
-  avisos AvisoCobro[]
+  gastos        Gasto[]
+  liquidaciones LiquidacionSueldo[]
+  avisos        AvisoCobro[]
 
   @@unique([condominioId, anio, mes])
   @@index([administradoraId])
@@ -1574,18 +1575,72 @@ model MovimientoFondo {
 // imposiciones ni impuestos: registra los montos que informa el contador y los carga cada mes
 // como egresos por pagar del gasto común.
 model Trabajador {
-  id               String   @id @default(cuid())
+  id               String              @id @default(cuid())
   administradoraId String
   condominioId     String
   nombre           String
   cargo            String
   // Montos mensuales informados por el contador (referencia para cargar el mes).
-  liquido          Decimal  @db.Decimal(14, 2)
-  imposiciones     Decimal  @default(0) @db.Decimal(14, 2)
-  activo           Boolean  @default(true)
+  liquido          Decimal             @db.Decimal(14, 2)
+  imposiciones     Decimal             @default(0) @db.Decimal(14, 2)
+  activo           Boolean             @default(true)
   creadoPor        String
-  creadoEn         DateTime @default(now())
+  creadoEn         DateTime            @default(now())
   gastos           Gasto[]
+  // REM-002 · Libro de remuneraciones: datos del trabajador que pide el libro (opcionales).
+  rut              String?
+  fechaIngreso     DateTime?           @db.Date
+  tipoContrato     TipoContrato?
+  afp              String?
+  salud            String?
+  liquidaciones    LiquidacionSueldo[]
 
+  @@index([condominioId])
+}
+
+enum TipoContrato {
+  INDEFINIDO
+  PLAZO_FIJO
+  POR_OBRA
+}
+
+// REM-002 · Liquidación de sueldo de un trabajador en un mes: los montos que informa el contador
+// (Ayllukuna no calcula cotizaciones ni impuestos). Una por trabajador y mes. Los totales se
+// calculan al guardar (src/lib/liquidaciones.ts) y la base exige que cuadren.
+model LiquidacionSueldo {
+  id                String     @id @default(cuid())
+  administradoraId  String
+  condominioId      String
+  periodoId         String
+  periodo           Periodo    @relation(fields: [periodoId], references: [id], onDelete: Restrict)
+  trabajadorId      String
+  trabajador        Trabajador @relation(fields: [trabajadorId], references: [id], onDelete: Restrict)
+  // Cargo del trabajador ese mes (el libro no cambia si después cambia de cargo).
+  cargo             String
+  diasTrabajados    Int        @default(30)
+  sueldoBase        Decimal    @default(0) @db.Decimal(14, 0)
+  gratificacion     Decimal    @default(0) @db.Decimal(14, 0)
+  horasExtra        Decimal    @default(0) @db.Decimal(14, 0)
+  bonosImponibles   Decimal    @default(0) @db.Decimal(14, 0)
+  colacion          Decimal    @default(0) @db.Decimal(14, 0)
+  movilizacion      Decimal    @default(0) @db.Decimal(14, 0)
+  otrosNoImponibles Decimal    @default(0) @db.Decimal(14, 0)
+  afp               Decimal    @default(0) @db.Decimal(14, 0)
+  salud             Decimal    @default(0) @db.Decimal(14, 0)
+  seguroCesantia    Decimal    @default(0) @db.Decimal(14, 0)
+  impuestoUnico     Decimal    @default(0) @db.Decimal(14, 0)
+  otrosDescuentos   Decimal    @default(0) @db.Decimal(14, 0)
+  aportesEmpleador  Decimal    @default(0) @db.Decimal(14, 0)
+  totalImponible    Decimal    @db.Decimal(14, 0)
+  totalHaberes      Decimal    @db.Decimal(14, 0)
+  totalDescuentos   Decimal    @db.Decimal(14, 0)
+  liquido           Decimal    @db.Decimal(14, 0)
+  observaciones     String?
+  creadoPor         String
+  creadoEn          DateTime   @default(now())
+  actualizadoPor    String
+  actualizadoEn     DateTime   @updatedAt
+
+  @@unique([periodoId, trabajadorId])
   @@index([condominioId])
 }

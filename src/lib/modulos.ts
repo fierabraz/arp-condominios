@@ -68,7 +68,7 @@ export const GRUPOS_MODULOS: GrupoModulos[] = [
     texto: "Remuneraciones",
     icono: "remuneraciones",
     modulos: [
-      { clave: "remuneraciones", texto: "Remuneraciones", ruta: "/remuneraciones", soloAdmin: true, descripcion: "Personal de la comunidad y carga mensual de sueldos e imposiciones como egresos (sin cálculo de liquidaciones)." },
+      { clave: "remuneraciones", texto: "Remuneraciones", ruta: "/remuneraciones", soloAdmin: true, descripcion: "Personal de la comunidad, libro de remuneraciones del mes con la liquidación de cada trabajador, y carga de sueldos e imposiciones como egresos (con los montos del contador)." },
     ],
   },
 ];

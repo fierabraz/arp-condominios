@@ -39,7 +39,7 @@ Para administradores (ingresan en /login):
 - Transferencias informadas: las que informan los residentes. Quedan "Pendiente de verificación" y NO descuentan deuda hasta que la administración las verifica con la cartola y las registra como pago. Estados: pendiente de verificación, en revisión, verificado y conciliado, rechazado o con diferencias, anulado o reversado.
 - Conciliación bancaria: cuentas bancarias de la comunidad, carga de cartolas del banco (Excel o CSV, arrastrando el archivo), detección de movimientos repetidos y conciliación de abonos con pagos y de cargos con egresos.
 - Cierre del mes: dentro del período, "Cerrar el mes" revisa que todo cuadre, guarda un resumen fijo y bloquea cambios con fecha de ese mes. Los pagos que llegan después se registran con su fecha real. Se puede reabrir dejando registro del motivo.
-- Remuneraciones: personal de la comunidad y carga mensual de sueldos e imposiciones como egresos (no calcula liquidaciones).
+- Remuneraciones: personal de la comunidad, libro de remuneraciones de cada mes (liquidación de cada trabajador con haberes, descuentos y líquido, escrita a mano o cargada desde la planilla Excel del contador; libro en PDF y Excel, liquidación en PDF) y carga mensual de sueldo líquido, imposiciones (Previred) e impuesto único como egresos. No calcula cotizaciones ni impuestos: usa los montos del contador.
 - Solicitudes de residentes: código de la comunidad para que los residentes creen su cuenta, y aprobación de quién accede a cada unidad.
 - Morosidad: unidades con cobros vencidos sin pagar, de mayor a menor deuda.
 - Egresos: todos los gastos registrados. Fondos: fondo de reserva cobrado mes a mes. Rendiciones: rendición mensual en PDF de cada mes cerrado.
